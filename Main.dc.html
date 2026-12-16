@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Thai Therapist Jobs — Homepage (Desktop)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="/runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0B2D5B}a:hover{color:#0F766E}
+.mt-btn{transition:background-color .15s ease, box-shadow .15s ease, border-color .15s ease, transform .1s ease}
+.mt-btn:active{transform:translateY(1px)}
+.mt-primary:hover{background:#123E78 !important;box-shadow:0 6px 16px rgba(11,45,91,.22) !important}
+.mt-outline:hover{background:#F1F5F9 !important;border-color:#0B2D5B !important}
+.mt-onnavy:hover{background:rgba(255,255,255,0.1) !important;border-color:#FFFFFF !important}
+.mt-teal:hover{background:#2DD4BF !important}
+.mt-ghost:hover{background:#F1F5F9 !important}
+.mt-navlink:hover{color:#0F766E !important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.mt-card{transition:box-shadow .2s ease, border-color .2s ease, transform .2s ease}
+.mt-bm{transition:transform .15s ease}
+.mt-bm:hover{transform:scale(1.08)}
+.mt-card:hover{box-shadow:0 14px 32px rgba(11,45,91,.10) !important;border-color:#CBD5E1 !important;transform:translateY(-2px)}
+.mt-chip:hover{border-color:#14BBA6 !important;color:#0F766E !important}
+.mt-footlink:hover{color:#FFFFFF !important}
+.mt-field:focus{outline:none;border-color:#14BBA6 !important;box-shadow:0 0 0 3px rgba(20,187,166,.18)}
+:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+.mt-nav-mob{display:none}
+.mt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mt-sb-field:focus-within{background:#F8FAFC;border-radius:12px}
+.mt-field:focus{box-shadow:none !important}
+@media (max-width: 1059px){
+.mt-hero{padding-top:32px !important;padding-bottom:40px !important}
+.mt-hero-photo{position:relative !important;top:0 !important;right:0 !important;left:0 !important;width:100% !important;height:380px !important;object-position:72% 30% !important}
+.mt-hero-fade{display:none !important}
+.mt-searchbar{flex-direction:column;align-items:stretch !important;padding:12px !important;gap:10px}
+.mt-sb-field{flex:1 1 auto !important;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC}
+.mt-sb-div{display:none !important}
+.mt-search-btn{flex:1 1 auto !important;margin:0 !important;min-height:56px}
+.mt-hero-deco{width:320px;height:320px;left:-60px !important;bottom:-40px !important}
+}
+@media (max-width: 1279px){
+.mt-header{gap:20px !important;padding-left:24px !important;padding-right:24px !important}
+.mt-logo-title{font-size:16px !important}
+.mt-logo-tag{font-size:11px !important}
+nav.mt-nav-desk{gap:18px !important}
+.mt-nav-desk .mt-navlink{font-size:14px !important}
+.mt-globe{display:none}
+.mt-nav-desk .mt-ghost{padding:0 10px !important;font-size:14px !important}
+.mt-nav-desk .mt-primary{padding:0 16px !important;font-size:14px !important}
+}
+@media (max-width: 1059px){
+.mt-nav-desk{display:none !important}
+.mt-nav-mob{display:flex !important}
+}
+@media (max-width: 959px){
+}
+@media (max-width: 767px){
+.mt-desk-only{display:none !important}
+.mt-wrap{padding-left:20px !important;padding-right:20px !important}
+.mt-hero{padding-top:24px !important;padding-bottom:32px !important;gap:24px !important}
+.mt-hero-photo{height:300px !important}
+.mt-hero-fade{display:none !important}
+.mt-searchbar{flex-direction:column;align-items:stretch !important;padding:12px !important;gap:10px}
+.mt-sb-field{flex:1 1 auto !important;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC}
+.mt-sb-div{display:none !important}
+.mt-search-btn{margin-left:0 !important}
+.mt-h1{font-size:34px !important;line-height:1.12 !important}
+.mt-lead{font-size:17px !important}
+.mt-seg{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch;box-sizing:border-box}
+.mt-seg > button{padding:0 10px !important;font-size:15px !important}
+.mt-hero-img{border-radius:20px !important}
+.mt-search{margin-top:0 !important;background:#F8FAFC;padding-bottom:32px}
+.mt-search-card{padding:20px !important;border-radius:18px !important}
+.mt-tabs{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.mt-tabs > button{justify-content:center;padding:0 8px !important}
+.mt-search-btn{flex:1 1 100% !important;height:54px !important}
+.mt-field{font-size:16px !important}
+.mt-trust{padding:32px 0 8px !important}
+.mt-sec{padding-top:48px !important;padding-bottom:48px !important}
+.mt-sec-b{padding-bottom:40px !important}
+.mt-cand{padding:28px !important;gap:28px !important;border-radius:24px !important}
+.mt-emp{padding-top:48px !important;padding-bottom:48px !important;gap:28px !important}
+.mt-how-card{padding:24px !important}
+.mt-foot{padding-top:40px !important;padding-bottom:28px !important}
+}
+.mt-searchbar > sc-if{display:contents}
+
+.mh-link:hover{color:#0F766E !important}
+.mh-mi:hover,.mh-acct:hover,.mh-bell:hover{background:#F1F5F9 !important}
+.mh-primary:hover{background:#123E78 !important}
+.mh-ghost:hover{background:#FFFFFF !important;border-color:rgba(11,45,91,0.45) !important}
+.mh button svg,.mh a svg{pointer-events:none}
+.mh-row > sc-if,.mh-right > sc-if{display:contents}
+@media (max-width: 1279px){
+.mh-tag,.mh-xl,.mh-name{display:none !important}
+.mh-nav{gap:18px !important}
+.mh-row{gap:16px !important}
+}
+@media (max-width: 1059px){
+.mh-nav,.mh-desk{display:none !important}
+.mh-burger{display:inline-flex !important}
+.mh-panel{display:flex !important}
+}
+@media (max-width: 767px){
+.mh-row{padding:10px 14px !important;gap:8px !important}
+.mh-word{font-size:15px !important;letter-spacing:0.04em !important}
+.mh-lang{display:none !important}
+.mh-right{gap:4px !important}
+.mh-primary{height:40px !important;padding:0 14px !important;font-size:14px !important}
+}
+@media (max-width: 359px){.mh-word{display:none !important}}
+sc-if[data-cta]{display:contents}
+@media (max-width: 479px){.rg-logo-word,.cp-logo-word,.mh-word,.pf-logo-word{font-size:14px !important;letter-spacing:0.02em !important}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; font-family: Inter, 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; background: #FFFFFF; -webkit-font-smoothing: antialiased">
+
+<!-- SECTION 1: Header -->
+<header class="mh" style="position: sticky; top: 0; z-index: 45; margin-bottom: -77px; background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(226,232,240,0.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px)"><div class="mh-row" style="max-width: 1264px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 24px"><a href="#top" data-route="/" onClick="{{ hd.closeAll }}" aria-label="Thai Therapist Jobs home" style="flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B2D5B; white-space: nowrap"><svg  width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c-4.2 5.4-4.2 13.6 0 21 4.2-7.4 4.2-15.6 0-21z" fill="#14BBA6"></path><path d="M19.5 24.5C13.6 22.6 9 17.4 8.2 9.6c6 1.2 10.2 6.4 11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20.5 24.5c5.9-1.9 10.5-7.1 11.3-14.9-6 1.2-10.2 6.4-11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20 25.5C13 25.8 6.4 22.6 2.4 16.6c6.2-1.3 12.8 2 17.6 8.9z" fill="#0B2D5B"></path><path d="M20 25.5c7 .3 13.6-2.9 17.6-8.9-6.2-1.3-12.8 2-17.6 8.9z" fill="#0B2D5B"></path><rect x="9" y="28" width="22" height="2" rx="1" fill="#0B2D5B"></rect></svg><span style="display: flex; flex-direction: column; line-height: 1.1"><span class="mh-word" style="font-size: 18px; font-weight: 800; letter-spacing: 0.06em">THAI THERAPIST JOBS</span><span class="mh-tag" style="font-size: 11.5px; font-weight: 500; color: #64748B; letter-spacing: 0.01em; margin-top: 3px">{{ hd.t.tag }}</span></span></a><nav class="mh-nav" aria-label="Main" style="display: flex; flex-wrap: nowrap; align-items: center; gap: 24px; white-space: nowrap"><a class="mh-link" href="#top" data-route="/" aria-current="{{ hd.cur0 }}" onClick="{{ hd.closeAll }}" style="{{ hd.nav0 }}">{{ hd.t.n0 }}</a><a class="mh-link" href="Jobs.dc.html" data-route="/jobs" aria-current="{{ hd.cur1 }}" onClick="{{ hd.closeAll }}" style="{{ hd.nav1 }}">{{ hd.t.n1 }}</a><a class="mh-link" href="#employers" data-route="/employers" aria-current="{{ hd.cur3 }}" onClick="{{ hd.closeAll }}" style="{{ hd.nav3 }}">{{ hd.t.n3 }}</a><a class="mh-link mh-xl" href="About.dc.html" data-route="/about" aria-current="{{ hd.cur4 }}" onClick="{{ hd.closeAll }}" style="{{ hd.nav4 }}">{{ hd.t.n4 }}</a><a class="mh-link mh-xl" href="#contact" data-route="/contact" aria-current="{{ hd.cur5 }}" onClick="{{ hd.closeAll }}" style="{{ hd.nav5 }}">{{ hd.t.n5 }}</a></nav><div class="mh-right" style="flex: none; display: flex; align-items: center; gap: 10px; white-space: nowrap"><div class="mh-lang" role="group" aria-label="Language" style="display: flex; align-items: center; padding: 0 2px"><button type="button" onClick="{{ hd.setEn }}" aria-pressed="{{ hd.enPressed }}" style="{{ hd.enStyle }}">EN</button><span aria-hidden="true" style="color: #94A3B8; font-size: 14px">|</span><button type="button" onClick="{{ hd.setTh }}" aria-pressed="{{ hd.thPressed }}" style="{{ hd.thStyle }}">TH</button></div><sc-if value="{{ hd.hdOut }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 10px"><a class="mh-btn mh-ghost mh-desk" href="Login.dc.html" data-route="/login" style="display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgba(11,45,91,0.22); background: rgba(255,255,255,0.6); box-sizing: border-box; font-size: 15px; font-weight: 600; color: #0B2D5B; text-decoration: none; white-space: nowrap">{{ hd.t.login }}</a><a class="mh-btn mh-primary" href="Register.dc.html" data-route="/register" style="display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #FFFFFF; background: #0B2D5B; text-decoration: none; box-shadow: 0 2px 6px rgba(11,45,91,0.18); white-space: nowrap; box-sizing: border-box">{{ hd.t.register }}</a></span></sc-if><sc-if value="{{ hd.loggedIn }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px"><a class="mh-bell" href="Dashboard.dc.html" data-route="/dashboard#notifications" onClick="{{ hd.goNotif }}" aria-label="{{ hd.bellLabel }}" title="{{ hd.bellLabel }}" style="position: relative; flex: none; width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #0B2D5B; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><sc-if value="{{ hd.unread }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 6px; right: 5px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; border: 2px solid #FFFFFF; background: #DC2626; color: #FFFFFF; font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{ hd.unread }}</span></sc-if></a><span class="mh-desk" style="position: relative"><button type="button" class="mh-acct" onClick="{{ hd.toggleAcct }}" aria-haspopup="menu" aria-expanded="{{ hd.acctAttr }}" aria-label="{{ hd.t.account }}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 10px 0 4px; border: 1px solid transparent; border-radius: 999px; background: transparent; font: inherit; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">AS</span><span class="mh-name" style="font-size: 15px; font-weight: 700; color: #0B2D5B">Anong S.</span><span style="display: inline-flex; color: #64748B; transform: {{ hd.chev }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button><sc-if value="{{ hd.acct }}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="{{ hd.t.account }}" style="position: absolute; right: 0; top: 56px; width: 264px; padding: 8px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 18px 44px rgba(15,23,42,0.16); display: flex; flex-direction: column; gap: 2px; z-index: 60"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 10px 14px; margin-bottom: 4px; border-bottom: 1px solid #F1F5F9"><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">AS</span><div style="min-width: 0"><div style="font-size: 15px; font-weight: 800; color: #0F172A">Anong Srisuk</div><div style="font-size: 13px; color: #64748B">anong.s@example.com</div></div></div><a role="menuitem" class="mh-mi" href="Dashboard.dc.html" data-route="/dashboard" onClick="{{ hd.goDash }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>{{ hd.t.dash }}</a><a role="menuitem" class="mh-mi" href="Profile.dc.html" data-route="/profile" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>{{ hd.t.profile }}</a><a role="menuitem" class="mh-mi" href="Dashboard.dc.html" data-route="/dashboard#applications" onClick="{{ hd.goApps }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>{{ hd.t.apps }}</a><a role="menuitem" class="mh-mi" href="Dashboard.dc.html" data-route="/dashboard#saved" onClick="{{ hd.goSaved }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg>{{ hd.t.saved }}</a><a role="menuitem" class="mh-mi" href="Settings.dc.html" data-route="/account/settings" onClick="{{ hd.goSet }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>{{ hd.t.settings }}</a><div style="height: 1px; background: #F1F5F9; margin: 4px 0"></div><a role="menuitem" class="mh-mi" href="Main.dc.html" data-route="/logout" onClick="{{ hd.logout }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #B91C1C; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>{{ hd.t.logout }}</a></div></sc-if></span></span></sc-if><sc-if value="{{ hd.emp }}" hint-placeholder-val="{{ false }}"><span class="mh-desk" style="position: relative; display: flex; align-items: center; gap: 8px"><a class="mh-btn mh-primary" href="CompanyProfile.dc.html" data-route="/employer" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #FFFFFF; background: #0B2D5B; text-decoration: none; white-space: nowrap; box-sizing: border-box">{{ hd.t.ePortal }}</a><button type="button" class="mh-acct" onClick="{{ hd.toggleEmp }}" aria-haspopup="menu" aria-expanded="{{ hd.empAcctAttr }}" aria-label="{{ hd.t.eAcct }}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px 0 4px; border: 1px solid transparent; border-radius: 999px; background: transparent; font: inherit; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 38px; height: 38px; border-radius: 10px; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{ hd.empIni }}</span><span style="display: inline-flex; color: #64748B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button><sc-if value="{{ hd.empAcct }}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="{{ hd.t.eAcct }}" style="position: absolute; right: 0; top: 56px; width: 280px; padding: 8px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 18px 44px rgba(15,23,42,0.16); display: flex; flex-direction: column; gap: 2px; z-index: 60"><div style="display: flex; align-items: center; gap: 12px; padding: 10px 10px 14px; margin-bottom: 4px; border-bottom: 1px solid #F1F5F9"><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 10px; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800">{{ hd.empIni }}</span><div style="min-width: 0"><div style="font-size: 15px; font-weight: 800; color: #0F172A">{{ hd.empName }}</div><div style="font-size: 13px; color: #64748B">nino@silkroadspa.ge</div><span style="display: inline-flex; margin-top: 5px; padding: 2px 8px; border-radius: 999px; background: #F0FDFA; color: #0F766E; font-size: 12px; font-weight: 700">{{ hd.t.eAcct }}</span></div></div><a role="menuitem" class="mh-mi" href="EmployerDashboard.dc.html" data-route="/employer/dashboard" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>{{ hd.t.eDash }}</a><a role="menuitem" class="mh-mi" href="CompanyProfile.dc.html" data-route="/employer/company-profile" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"></path></svg>{{ hd.t.eProf }}</a><a role="menuitem" class="mh-mi" href="ManageJobs.dc.html" data-route="/employer/jobs" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg>{{ hd.t.eJobs }}</a><div style="height: 1px; background: #F1F5F9; margin: 4px 0"></div><button type="button" role="menuitem" class="mh-mi" onClick="{{ hd.empLogout }}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; color: #0F172A; text-decoration: none; font-size: 15px; font-weight: 600; width: 100%; border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #B91C1C; cursor: pointer; text-align: left"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"></path></svg>{{ hd.t.logout }}</button></div></sc-if></span></sc-if><button type="button" class="mh-burger" onClick="{{ hd.toggleMenu }}" aria-label="{{ hd.menuLabel }}" aria-expanded="{{ hd.menuAttr }}" style="display: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #0B2D5B; align-items: center; justify-content: center; cursor: pointer"><sc-if value="{{ hd.menu }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></sc-if><sc-if value="{{ hd.menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button></div></div><sc-if value="{{ hd.menu }}" hint-placeholder-val="{{ false }}"><div class="mh-panel" style="display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 72px); overflow-y: auto; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; box-shadow: 0 24px 40px rgba(11,45,91,0.16); padding: 8px 20px 24px; box-sizing: border-box"><sc-if value="{{ hd.loggedIn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; padding: 14px 0 16px; border-bottom: 1px solid #F1F5F9"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">AS</span><div style="min-width: 0"><div style="font-size: 16px; font-weight: 800; color: #0F172A">Anong Srisuk</div><div style="font-size: 13.5px; color: #64748B">anong.s@example.com</div></div></div></sc-if><sc-if value="{{ hd.emp }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; padding: 14px 0 16px; border-bottom: 1px solid #F1F5F9"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 10px; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800">{{ hd.empIni }}</span><div style="min-width: 0"><div style="font-size: 16px; font-weight: 800; color: #0F172A">{{ hd.empName }}</div><div style="font-size: 13.5px; color: #64748B">nino@silkroadspa.ge</div><span style="display: inline-flex; margin-top: 5px; padding: 2px 8px; border-radius: 999px; background: #F0FDFA; color: #0F766E; font-size: 12px; font-weight: 700">{{ hd.t.eAcct }}</span></div></div></sc-if><nav aria-label="Main menu" style="display: flex; flex-direction: column; padding: 6px 0"><a href="#top" data-route="/" aria-current="{{ hd.cur0 }}" onClick="{{ hd.closeAll }}" style="{{ hd.mnav0 }}">{{ hd.t.n0 }}</a><a href="Jobs.dc.html" data-route="/jobs" aria-current="{{ hd.cur1 }}" onClick="{{ hd.closeAll }}" style="{{ hd.mnav1 }}">{{ hd.t.n1 }}</a><a href="#employers" data-route="/employers" aria-current="{{ hd.cur3 }}" onClick="{{ hd.closeAll }}" style="{{ hd.mnav3 }}">{{ hd.t.n3 }}</a><a href="About.dc.html" data-route="/about" aria-current="{{ hd.cur4 }}" onClick="{{ hd.closeAll }}" style="{{ hd.mnav4 }}">{{ hd.t.n4 }}</a><a href="#contact" data-route="/contact" aria-current="{{ hd.cur5 }}" onClick="{{ hd.closeAll }}" style="{{ hd.mnav5 }}">{{ hd.t.n5 }}</a></nav><sc-if value="{{ hd.emp }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; padding: 10px 0; border-top: 1px solid #F1F5F9"><span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #64748B; padding: 6px 0">{{ hd.t.eAcct }}</span><a href="EmployerDashboard.dc.html" data-route="/employer/dashboard" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>{{ hd.t.eDash }}</a><a href="CompanyProfile.dc.html" data-route="/employer/company-profile" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"></path></svg>{{ hd.t.eProf }}</a><a href="ManageJobs.dc.html" data-route="/employer/jobs" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg>{{ hd.t.eJobs }}</a><button type="button" onClick="{{ hd.empLogout }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600; padding: 0; border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 600; color: #B91C1C; cursor: pointer; text-align: left"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"></path></svg>{{ hd.t.logout }}</button></div></sc-if><sc-if value="{{ hd.hdOut }}" hint-placeholder-val="{{ true }}"><div style="display: flex; padding: 12px 0 0; border-top: 1px solid #F1F5F9"><a href="EmployerLogin.dc.html" data-route="/employer/login" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"></path></svg>{{ hd.t.eLogin }}</a></div></sc-if><sc-if value="{{ hd.loggedIn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; padding: 10px 0; border-top: 1px solid #F1F5F9"><span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #64748B; padding: 6px 0">{{ hd.t.account }}</span><a href="Dashboard.dc.html" data-route="/dashboard" onClick="{{ hd.goDash }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>{{ hd.t.dash }}</a><a href="Profile.dc.html" data-route="/profile" onClick="{{ hd.closeAll }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>{{ hd.t.profile }}</a><a href="Dashboard.dc.html" data-route="/dashboard#applications" onClick="{{ hd.goApps }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>{{ hd.t.apps }}</a><a href="Dashboard.dc.html" data-route="/dashboard#saved" onClick="{{ hd.goSaved }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg>{{ hd.t.saved }}</a><a href="Settings.dc.html" data-route="/account/settings" onClick="{{ hd.goSet }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #0B2D5B; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>{{ hd.t.settings }}</a><a href="Main.dc.html" data-route="/logout" onClick="{{ hd.logout }}" style="display: flex; align-items: center; gap: 12px; height: 50px; color: #B91C1C; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>{{ hd.t.logout }}</a></div></sc-if><div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-top: 1px solid #F1F5F9"><span style="font-size: 14px; font-weight: 600; color: #64748B">{{ hd.t.langLabel }}</span><div role="group" aria-label="Language" style="display: flex; padding: 3px; gap: 2px; border: 1px solid #E2E8F0; border-radius: 999px; background: #F8FAFC"><button type="button" onClick="{{ hd.setEn }}" aria-pressed="{{ hd.enPressed }}" style="{{ hd.mEnStyle }}">EN</button><button type="button" onClick="{{ hd.setTh }}" aria-pressed="{{ hd.thPressed }}" style="{{ hd.mThStyle }}">TH</button></div></div><sc-if value="{{ hd.hdOut }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px"><a href="Register.dc.html" data-route="/register" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background: #0B2D5B; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none">{{ hd.t.register }}</a><a href="Login.dc.html" data-route="/login" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; border: 1.5px solid #CBD5E1; color: #0B2D5B; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">{{ hd.t.login }}</a></div></sc-if></div></sc-if></header>
+
+<!-- SECTION 2 + 3: Hero with integrated search -->
+<section id="top" class="mt-hero2" style="position: relative; overflow: hidden; background: #F8FAFC">
+<img class="mt-hero-photo" src="/_blob/5620a853e5fe34fe5fbc4ec93f2bb89c.jpg" alt="A massage therapist giving a relaxing head massage in a warmly lit spa room" style="position: absolute; top: 0; right: 0; width: 85%; height: 100%; object-fit: cover; object-position: 0% 50%; display: block">
+<div class="mt-hero-fade mt-hero-fade-x" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #F8FAFC 0%, #F8FAFC 40%, rgba(248,250,252,0.85) 46%, rgba(248,250,252,0.4) 53%, rgba(248,250,252,0) 61%); width: 100.7%; height: 100%; left: -6.8%"></div>
+<div class="mt-hero-fade" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 83px; background: linear-gradient(180deg, rgba(248,250,252,0.85), rgba(248,250,252,0)); width: 100%"></div>
+<svg class="mt-hero-deco" width="580" height="580" viewBox="0 0 460 460" aria-hidden="true" style="position: absolute; left: -96px; bottom: -90px; pointer-events: none; opacity: 0.38"><path transform="translate(70 430) rotate(-100)" d="M0 0C92 -52 238 -39 330 0C238 39 92 52 0 0Z" fill="#CBD9EF" stroke="#FFFFFF" stroke-width="2" opacity="0.85"></path><path transform="translate(70 430) rotate(-78)" d="M0 0C106 -58 274 -44 380 0C274 44 106 58 0 0Z" fill="#DCE6F5" stroke="#FFFFFF" stroke-width="2" opacity="0.85"></path><path transform="translate(70 430) rotate(-55)" d="M0 0C112 -60 288 -45 400 0C288 45 112 60 0 0Z" fill="#C6D5EC" stroke="#FFFFFF" stroke-width="2" opacity="0.85"></path><path transform="translate(70 430) rotate(-33)" d="M0 0C106 -58 274 -44 380 0C274 44 106 58 0 0Z" fill="#E1E9F6" stroke="#FFFFFF" stroke-width="2" opacity="0.85"></path><path transform="translate(70 430) rotate(-12)" d="M0 0C92 -54 238 -40 330 0C238 40 92 54 0 0Z" fill="#CFDCF0" stroke="#FFFFFF" stroke-width="2" opacity="0.85"></path><path transform="translate(70 430) rotate(8)" d="M0 0C76 -48 194 -36 270 0C194 36 76 48 0 0Z" fill="#E4EBF7" stroke="#FFFFFF" stroke-width="2" opacity="0.85"></path></svg>
+<div class="mt-wrap mt-hero" style="position: relative; max-width: 1264px; margin: 0 auto; padding: 141px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
+<div style="max-width: 640px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.9); border: 1px solid #D5E3F0; color: #0B2D5B; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg>{{ t.eyebrow }}</span>
+<h1 class="mt-h1" style="margin: 0; font-size: clamp(44px, 4.6vw, 66px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; color: #0B2D5B"><span style="display: block">{{ t.h1a }}</span><span style="display: block">{{ t.h1c }}</span><span style="display: block; color: #0D9488">{{ t.h1b }}</span></h1>
+<p class="mt-lead" style="margin: 4px 0 0; max-width: 540px; font-size: 20px; line-height: 1.55; color: #1E293B">{{ t.k9 }}</p>
+</div>
+<div aria-label="Search" role="search" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<div class="mt-seg" role="tablist" aria-label="What are you looking for?" style="display: inline-flex; padding: 6px; gap: 6px; background: rgba(255,255,255,0.94); border: 1px solid #E2E8F0; border-radius: 999px; box-shadow: 0 10px 28px rgba(11,45,91,0.12)">
+<button type="button" role="tab" class="mt-btn" onClick="{{ setJobs }}" aria-selected="{{ jobsSelected }}" style="{{ ctaJobsStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>{{ t.k0 }}</button>
+<button type="button" role="tab" class="mt-btn" onClick="{{ setTalent }}" aria-selected="{{ talentSelected }}" style="{{ ctaTalentStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg>{{ t.k10 }}</button>
+</div>
+<form class="mt-searchbar" onSubmit="{{ noSubmit }}" style="align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; padding: 8px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 20px 48px rgba(11,45,91,0.16)">
+<div class="mt-sb-field" style="flex: 2 1 280px; position: relative">
+<label for="kw" style="position: absolute; left: 50px; top: 11px; font-size: 12px; font-weight: 600; color: #64748B; pointer-events: none">{{ kwLabel }}</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 18px; top: 22px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="kw" class="mt-field" type="search" placeholder="{{ placeholder }}" style="width: 100%; height: 64px; box-sizing: border-box; padding: 22px 16px 0 50px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: 16px; color: #0F172A">
+</div>
+<span class="mt-sb-div" aria-hidden="true" style="flex: none; width: 1px; height: 40px; background: #E2E8F0"></span>
+<div class="mt-sb-field" style="flex: 1 1 200px; position: relative">
+<label for="loc" style="position: absolute; left: 50px; top: 11px; font-size: 12px; font-weight: 600; color: #64748B; pointer-events: none">{{ t.locL }}</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 18px; top: 22px; pointer-events: none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<select id="loc" class="mt-field" style="width: 100%; height: 64px; box-sizing: border-box; padding: 22px 40px 0 50px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer">
+<option>{{ t.k18 }}</option>
+<option>{{ t.k19 }}</option>
+<option>{{ t.k20 }}</option>
+<option>{{ t.k21 }}</option>
+<option>{{ t.k22 }}</option>
+<option>{{ t.k23 }}</option>
+<option>{{ t.k24 }}</option>
+</select>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 24px; pointer-events: none"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+<span class="mt-sb-div" aria-hidden="true" style="flex: none; width: 1px; height: 40px; background: #E2E8F0"></span>
+<div class="mt-sb-field" style="flex: 1 1 200px; position: relative">
+<label for="skill" style="position: absolute; left: 50px; top: 11px; font-size: 12px; font-weight: 600; color: #64748B; pointer-events: none">{{ skillLabel }}</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 18px; top: 22px; pointer-events: none"><path d="M12 4c-2.5 3-2.5 8 0 12 2.5-4 2.5-9 0-12z"></path><path d="M12 16c-3.5-1-6-4-6.5-8.5 3.5.5 6 3.5 6.5 8.5z"></path><path d="M12 16c3.5-1 6-4 6.5-8.5-3.5.5-6 3.5-6.5 8.5z"></path><path d="M5 20h14"></path></svg>
+<select id="skill" class="mt-field" style="width: 100%; height: 64px; box-sizing: border-box; padding: 22px 40px 0 50px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer">
+<option>{{ skillAll }}</option>
+<option>{{ t.k26 }}</option>
+<option>{{ t.k27 }}</option>
+<option>{{ t.k29 }}</option>
+<option>{{ t.k30 }}</option>
+<option>{{ t.k31 }}</option>
+<option>{{ t.k32 }}</option>
+<option>{{ t.k33 }}</option>
+<option>{{ t.k34 }}</option>
+</select>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 24px; pointer-events: none"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+<sc-if value="{{ modeJobs }}" hint-placeholder-val="{{ true }}"><a href="Jobs.dc.html" data-route="/jobs?q=" class="mt-btn mt-primary mt-search-btn" style="flex: 0 0 auto; margin-left: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 60px; min-width: 200px; padding: 0 28px; border: 0; box-sizing: border-box; text-decoration: none; border-radius: 14px; background: #0B2D5B; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+{{ btnLabel }}
+</a></sc-if><sc-if value="{{ modeTalent }}" hint-placeholder-val="{{ false }}"><button type="submit" class="mt-btn mt-primary mt-search-btn" style="flex: 0 0 auto; margin-left: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 60px; min-width: 200px; padding: 0 28px; border: 0; border-radius: 14px; background: #0B2D5B; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+{{ btnLabel }}
+</button></sc-if>
+</form>
+<p style="margin: 0; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #334155"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>{{ helper }}</p>
+</div>
+</div>
+</section>
+
+<!-- SECTION 4: Trust & platform highlights -->
+<section class="mt-trust" aria-label="Platform highlights" style="padding: 64px 0 24px">
+<div class="mt-wrap" style="max-width: 1264px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 4px">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #E6F7F5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k36 }}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k37 }}</p></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 4px">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #EAF2FE; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2.5"></circle><path d="M5.5 16.5a3.5 3.5 0 0 1 7 0"></path><path d="M15 9h3M15 13h3"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.trust2t }}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #64748B">{{ t.trust2d }}</p></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 4px">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #E6F7F5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k40 }}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k41 }}</p></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 4px">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 14px; background: #EAF2FE; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="19" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k42 }}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k43 }}</p></div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 5: Featured jobs -->
+<section class="mt-sec" id="jobs" style="padding: 72px 0 96px">
+<div class="mt-wrap" style="max-width: 1264px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: clamp(30px, 3vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #0B2D5B">{{ t.k44 }}</h2>
+<p style="margin: 0; font-size: 17px; color: #64748B">{{ t.k45 }}</p>
+</div>
+<a class="mt-navlink" href="Jobs.dc.html" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #0B2D5B; text-decoration: none; padding: 10px 0">{{ t.k46 }}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+
+<article class="mt-card" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden">
+<div style="position: relative; height: 150px; background: #E2E8F0">
+<img src="/_blob/89ea6dfaf22ff0d295b521f99d533eb2.jpg" alt="Day-spa treatment room (sample photo)" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,0.95); color: #0B2D5B; box-shadow: 0 2px 8px rgba(11,45,91,0.14); font-size: 12.5px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>{{ t.p1 }}</span>
+<button type="button" class="mt-bm" onClick="{{ bm1 }}" aria-pressed="{{ bm1On }}" aria-label="{{ t.saveJob }}" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(11,45,91,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="{{ bm1Fill }}" stroke="#0B2D5B" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.3; font-weight: 800; color: #0B2D5B">{{ t.k48 }}</h3>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #475569">Siam Wellness Group</p>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #64748B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ t.posted1 }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: #F1F5F9; color: #1E293B; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{ t.k49 }}</span>
+<span style="display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 8px; background: #E6F7F5; color: #0F766E; font-size: 13px; font-weight: 700">{{ t.k50 }}</span>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #0B2D5B"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>{{ t.k53 }}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #64748B; flex-grow: 1">{{ t.k55 }}</p>
+<a class="mt-btn mt-outline" href="Jobs.dc.html" data-route="/jobs/j1" onClick="{{ vd1 }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border: 1.5px solid #CBD5E1; border-radius: 12px; font-size: 14px; font-weight: 700; color: #0B2D5B; text-decoration: none; box-sizing: border-box">{{ t.k65 }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article class="mt-card" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden">
+<div style="position: relative; height: 150px; background: #E2E8F0">
+<img src="/_blob/ea237d43e08bd6e6d7545916fbbb66e6.jpg" alt="Hotel spa with towels and stones (sample photo)" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,0.95); color: #0B2D5B; box-shadow: 0 2px 8px rgba(11,45,91,0.14); font-size: 12.5px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>{{ t.p2 }}</span>
+<button type="button" class="mt-bm" onClick="{{ bm2 }}" aria-pressed="{{ bm2On }}" aria-label="{{ t.saveJob }}" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(11,45,91,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="{{ bm2Fill }}" stroke="#0B2D5B" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.3; font-weight: 800; color: #0B2D5B">{{ t.k56 }}</h3>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #475569">Desert Pearl Hotel Spa</p>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #64748B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ t.posted2 }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: #F1F5F9; color: #1E293B; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{ t.k57 }}</span>
+<span style="display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 8px; background: #E6F7F5; color: #0F766E; font-size: 13px; font-weight: 700">{{ t.k50 }}</span>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #0B2D5B"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>{{ t.k54 }}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #64748B; flex-grow: 1">{{ t.k58 }}</p>
+<a class="mt-btn mt-outline" href="Jobs.dc.html" data-route="/jobs/j2" onClick="{{ vd2 }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border: 1.5px solid #CBD5E1; border-radius: 12px; font-size: 14px; font-weight: 700; color: #0B2D5B; text-decoration: none; box-sizing: border-box">{{ t.k65 }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article class="mt-card" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden">
+<div style="position: relative; height: 150px; background: #E2E8F0">
+<img src="/_blob/58ed1de6bd9b601b07b0c5b9590f645d.jpg" alt="Wellness studio with plants and towels (sample photo)" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,0.95); color: #0B2D5B; box-shadow: 0 2px 8px rgba(11,45,91,0.14); font-size: 12.5px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>{{ t.p3 }}</span>
+<button type="button" class="mt-bm" onClick="{{ bm3 }}" aria-pressed="{{ bm3On }}" aria-label="{{ t.saveJob }}" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(11,45,91,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="{{ bm3Fill }}" stroke="#0B2D5B" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.3; font-weight: 800; color: #0B2D5B">{{ t.k59 }}</h3>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #475569">Old Town Wellness Studio</p>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #64748B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ t.posted3 }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: #F1F5F9; color: #1E293B; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{ t.k60 }}</span>
+<span style="display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 8px; background: #E6F7F5; color: #0F766E; font-size: 13px; font-weight: 700">{{ t.k50 }}</span>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #0B2D5B"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>{{ t.ks3 }}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #64748B; flex-grow: 1">{{ t.k61 }}</p>
+<a class="mt-btn mt-outline" href="Jobs.dc.html" data-route="/jobs/j3" onClick="{{ vd3 }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border: 1.5px solid #CBD5E1; border-radius: 12px; font-size: 14px; font-weight: 700; color: #0B2D5B; text-decoration: none; box-sizing: border-box">{{ t.k65 }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article class="mt-card" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden">
+<div style="position: relative; height: 150px; background: #E2E8F0">
+<img src="/_blob/72335747b6200fbb17ae79ef8403423a.jpg" alt="Resort spa room with rolled towels (sample photo)" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,0.95); color: #0B2D5B; box-shadow: 0 2px 8px rgba(11,45,91,0.14); font-size: 12.5px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>{{ t.p4 }}</span>
+<button type="button" class="mt-bm" onClick="{{ bm4 }}" aria-pressed="{{ bm4On }}" aria-label="{{ t.saveJob }}" style="position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(11,45,91,0.16); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="{{ bm4Fill }}" stroke="#0B2D5B" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.3; font-weight: 800; color: #0B2D5B">{{ t.k62 }}</h3>
+<p style="margin: 0; font-size: 14px; font-weight: 500; color: #475569">Andaman Bay Resort Spa</p>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #64748B"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ t.posted4 }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: #F1F5F9; color: #1E293B; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{ t.k63 }}</span>
+<span style="display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 8px; background: #E6F7F5; color: #0F766E; font-size: 13px; font-weight: 700">{{ t.k50 }}</span>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #0B2D5B"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>{{ t.ks4 }}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #64748B; flex-grow: 1">{{ t.k64 }}</p>
+<a class="mt-btn mt-outline" href="Jobs.dc.html" data-route="/jobs/j4" onClick="{{ vd4 }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border: 1.5px solid #CBD5E1; border-radius: 12px; font-size: 14px; font-weight: 700; color: #0B2D5B; text-decoration: none; box-sizing: border-box">{{ t.k65 }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+</div>
+<p style="margin: 0; font-size: 13px; color: #64748B">{{ t.k66 }}</p>
+</div>
+</section>
+
+<!-- SECTION 6: Candidate CTA -->
+<section class="mt-sec-b" id="therapists" style="padding: 0 0 96px">
+<div class="mt-wrap" style="max-width: 1264px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+<div class="mt-cand" style="position: relative; overflow: hidden; border-radius: 28px; background: #E9F8F5; padding: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
+<svg width="420" height="340" viewBox="0 0 40 32" aria-hidden="true" style="position: absolute; right: -60px; bottom: -70px; opacity: 0.07"><path d="M20 3c-4.2 5.4-4.2 13.6 0 21 4.2-7.4 4.2-15.6 0-21z" fill="#0F766E"></path><path d="M19.5 24.5C13.6 22.6 9 17.4 8.2 9.6c6 1.2 10.2 6.4 11.3 14.9z" fill="#0F766E"></path><path d="M20.5 24.5c5.9-1.9 10.5-7.1 11.3-14.9-6 1.2-10.2 6.4-11.3 14.9z" fill="#0F766E"></path><path d="M20 25.5C13 25.8 6.4 22.6 2.4 16.6c6.2-1.3 12.8 2 17.6 8.9z" fill="#0F766E"></path><path d="M20 25.5c7 .3 13.6-2.9 17.6-8.9-6.2-1.3-12.8 2-17.6 8.9z" fill="#0F766E"></path></svg>
+<div style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0F766E">{{ t.k68 }}</span>
+<h2 style="margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #0B2D5B">{{ t.k69 }}</h2>
+<p style="margin: 0; max-width: 500px; font-size: 17px; line-height: 1.6; color: #334155">{{ t.k70 }}</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; font-size: 15px; font-weight: 500; color: #0F172A; align-self: stretch">
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #14BBA6; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>{{ t.ben1 }}</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #14BBA6; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>{{ t.ben2 }}</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #14BBA6; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>{{ t.ben3 }}</li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="flex: none; width: 24px; height: 24px; border-radius: 999px; background: #14BBA6; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg></span>{{ t.ben4 }}</li>
+</ul>
+<sc-if data-cta="1" value="{{ hd.loggedOut }}" hint-placeholder-val="{{ true }}"><a class="mt-btn mt-primary" href="Register.dc.html" data-route="/register" style="display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 32px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none; margin-top: 12px; box-shadow: 0 10px 24px rgba(11,45,91,0.25)">{{ t.k74 }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if><sc-if data-cta="1" value="{{ hd.loggedIn }}" hint-placeholder-val="{{ false }}"><a class="mt-btn mt-primary" href="Dashboard.dc.html" data-route="/dashboard" onClick="{{ hd.goDash }}" style="display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 32px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none; margin-top: 12px; box-shadow: 0 10px 24px rgba(11,45,91,0.25)">{{ t.k74d }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+</div>
+<div style="position: relative; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 24px 56px rgba(11,45,91,0.14); padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B">{{ t.k75 }}</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #E6F7F5; color: #0F766E; font-size: 12px; font-weight: 600">{{ t.k76 }}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="flex: none; width: 64px; height: 64px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">YN</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 19px; font-weight: 700; color: #0B2D5B">{{ t.k77 }}</span>
+<span style="font-size: 14px; color: #64748B">{{ t.k78 }}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #334155">{{ t.k79 }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 12px; border-radius: 999px; background: #F1F5F9; font-size: 13px; font-weight: 500; color: #0B2D5B">{{ t.k26 }}</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #F1F5F9; font-size: 13px; font-weight: 500; color: #0B2D5B">{{ t.k29 }}</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #F1F5F9; font-size: 13px; font-weight: 500; color: #0B2D5B">{{ t.k31 }}</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #F1F5F9; font-size: 13px; font-weight: 500; color: #0B2D5B">{{ t.k32 }}</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; color: #334155">{{ t.k80 }}</span><span style="font-size: 14px; color: #64748B">{{ t.k81 }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; color: #334155">{{ t.k82 }}</span><span style="font-size: 14px; color: #64748B">{{ t.k83 }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600; color: #334155">{{ t.k84 }}</span><span style="font-weight: 700; color: #0F766E">80%</span></div>
+<div style="height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden"><div style="width: 80%; height: 100%; background: #14BBA6; border-radius: 999px"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 7: Employer CTA -->
+<section id="employers" style="background: #0B2D5B; color: #FFFFFF">
+<div class="mt-wrap mt-emp" style="max-width: 1264px; margin: 0 auto; padding: 96px 32px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5EEAD4">{{ t.k85 }}</span>
+<h2 style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF">{{ t.k86 }}</h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #E2E8F0">{{ t.empDesc }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px">
+<a class="mt-btn mt-teal" href="EmployerRegister.dc.html" data-route="/employer/register" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 30px; border-radius: 999px; background: #14BBA6; color: #0B2D5B; font-size: 16px; font-weight: 800; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>{{ t.kEmpReg }}</a>
+<a class="mt-btn mt-onnavy" href="EmployerRegister.dc.html" data-route="/employer/register" data-route="/employers/post-job" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.55); color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; box-sizing: border-box">{{ t.k88 }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px">
+<span style="font-size: 15px; font-weight: 700; color: #FFFFFF">{{ t.k89 }}</span>
+<span style="font-size: 12px; font-weight: 600; color: #94A3B8">{{ t.k90 }}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px; background: #FFFFFF; border-radius: 14px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 999px; background: #E6F7F5; color: #0F766E; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">T1</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700; color: #0B2D5B">{{ t.k91 }}</span><span style="font-size: 13px; color: #64748B">{{ t.k92 }}</span></div>
+<span style="flex: none; height: 36px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #CBD5E1; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #0B2D5B">{{ t.k97 }}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px; background: #FFFFFF; border-radius: 14px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 999px; background: #EAF2FE; color: #1D4ED8; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">T2</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700; color: #0B2D5B">{{ t.k93 }}</span><span style="font-size: 13px; color: #64748B">{{ t.k94 }}</span></div>
+<span style="flex: none; height: 36px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #CBD5E1; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #0B2D5B">{{ t.k97 }}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px; background: #FFFFFF; border-radius: 14px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 999px; background: #E6F7F5; color: #0F766E; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">T3</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700; color: #0B2D5B">{{ t.k95 }}</span><span style="font-size: 13px; color: #64748B">{{ t.k96 }}</span></div>
+<span style="flex: none; height: 36px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #CBD5E1; display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; color: #0B2D5B">{{ t.k97 }}</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 8: How it works -->
+<section class="mt-sec" id="how" style="padding: 96px 0; background: #F8FAFC">
+<div class="mt-wrap" style="max-width: 1264px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<h2 style="margin: 0; font-size: clamp(30px, 3vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #0B2D5B">{{ t.k98 }}</h2>
+<p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #64748B">{{ t.k99 }}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+
+<div class="mt-how-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid #14BBA6; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #E6F7F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 800; color: #0B2D5B">{{ t.k100 }}</h3>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px">
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #E6F7F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span style="position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">1</span></span><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px"><span style="font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k101 }}</span><span style="font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k102 }}</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #E6F7F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">2</span></span><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px"><span style="font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k103 }}</span><span style="font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k104 }}</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #E6F7F5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"></path><path d="m21 3-7 18-4-7-7-4z"></path></svg><span style="position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">3</span></span><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px"><span style="font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.applyJobs }}</span><span style="font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k106 }}</span></div></li>
+</ol>
+<sc-if data-cta="1" value="{{ hd.loggedOut }}" hint-placeholder-val="{{ true }}"><a class="mt-btn mt-primary" href="Register.dc.html" data-route="/register" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">{{ t.k74 }}</a></sc-if><sc-if data-cta="1" value="{{ hd.loggedIn }}" hint-placeholder-val="{{ false }}"><a class="mt-btn mt-primary" href="Dashboard.dc.html" data-route="/dashboard" onClick="{{ hd.goDash }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">{{ t.k74d }}</a></sc-if>
+</div>
+
+<div class="mt-how-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid #3B82F6; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #EAF2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"></path></svg></span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 800; color: #0B2D5B">{{ t.k2 }}</h3>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px">
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #EAF2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"></path></svg><span style="position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">1</span></span><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px"><span style="font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k107 }}</span><span style="font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k108 }}</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #EAF2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"></path></svg><span style="position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">2</span></span><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px"><span style="font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k109 }}</span><span style="font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k110 }}</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="position: relative; flex: none; width: 48px; height: 48px; border-radius: 14px; background: #EAF2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"></path><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2.8 2.8 0 0 0-4 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a5 5 0 0 1 6 -.8l.5.3a2 2 0 0 0 1.4.3H21"></path><path d="M21 3v10h-2"></path><path d="M3 3v10h2l4.5 4.5a1.4 1.4 0 0 0 2-2"></path><path d="M3 4h7"></path></svg><span style="position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">3</span></span><div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px"><span style="font-size: 17px; font-weight: 700; color: #0B2D5B">{{ t.k111 }}</span><span style="font-size: 15px; line-height: 1.5; color: #64748B">{{ t.k112 }}</span></div></li>
+</ol>
+<a class="mt-btn mt-outline" href="EmployerRegister.dc.html" data-route="/employer/register" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0B2D5B; font-size: 15px; font-weight: 700; text-decoration: none; box-sizing: border-box">{{ t.k113 }}</a><p style="margin: -6px 0 0; font-size: 15px; color: #475569">{{ hd.t.eHave }} <a href="EmployerLogin.dc.html" data-route="/employer/login" style="color: #0F766E; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">{{ hd.t.eLogin }}</a></p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SECTION 9: Footer -->
+<footer id="contact" style="background: #081F40; color: #CBD5E1">
+<div class="mt-wrap mt-foot" style="max-width: 1264px; margin: 0 auto; padding: 72px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c-4.2 5.4-4.2 13.6 0 21 4.2-7.4 4.2-15.6 0-21z" fill="#14BBA6"></path><path d="M19.5 24.5C13.6 22.6 9 17.4 8.2 9.6c6 1.2 10.2 6.4 11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20.5 24.5c5.9-1.9 10.5-7.1 11.3-14.9-6 1.2-10.2 6.4-11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20 25.5C13 25.8 6.4 22.6 2.4 16.6c6.2-1.3 12.8 2 17.6 8.9z" fill="#FFFFFF"></path><path d="M20 25.5c7 .3 13.6-2.9 17.6-8.9-6.2-1.3-12.8 2-17.6 8.9z" fill="#FFFFFF"></path><rect x="9" y="28" width="22" height="2" rx="1" fill="#FFFFFF"></rect></svg>
+<span style="font-size: 17px; font-weight: 800; letter-spacing: 0.06em">THAI THERAPIST JOBS</span>
+</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.65; color: #94A3B8">{{ t.k114 }}</p>
+<div style="display: flex; gap: 10px" aria-label="Social media">
+<span role="img" aria-label="LinkedIn — coming soon" title="LinkedIn — coming soon" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; color: #CBD5E1; font-size: 13px; font-weight: 700; text-decoration: none; opacity: 0.45; cursor: default">in</span>
+<span role="img" aria-label="Facebook — coming soon" title="Facebook — coming soon" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; color: #CBD5E1; font-size: 14px; font-weight: 700; text-decoration: none; opacity: 0.45; cursor: default">f</span>
+<span role="img" aria-label="Instagram — coming soon" title="Instagram — coming soon" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; color: #CBD5E1; text-decoration: none; opacity: 0.45; cursor: default"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></span>
+<span role="img" aria-label="YouTube — coming soon" title="YouTube — coming soon" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; color: #CBD5E1; text-decoration: none; opacity: 0.45; cursor: default"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="m10 9.5 4.5 2.5-4.5 2.5z"></path></svg></span>
+</div>
+</div>
+<nav aria-label="For candidates" style="display: flex; flex-direction: column; gap: 14px">
+<h4 style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF">{{ t.k100 }}</h4>
+<a class="mt-footlink" href="#browse" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k115 }}</a>
+<a class="mt-footlink" href="#create-profile" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k116 }}</a>
+<a class="mt-footlink" href="#applications" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k117 }}</a>
+</nav>
+<nav aria-label="For employers" style="display: flex; flex-direction: column; gap: 14px">
+<h4 style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF">{{ t.k2 }}</h4>
+<a class="mt-footlink" href="#find" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k1 }}</a>
+<a class="mt-footlink" href="#post" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k88 }}</a>
+<a class="mt-footlink" href="EmployerRegister.dc.html" data-route="/employer/register" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k118 }}</a>
+</nav>
+<nav aria-label="Company" style="display: flex; flex-direction: column; gap: 14px">
+<h4 style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF">{{ t.k119 }}</h4>
+<a class="mt-footlink" href="About.dc.html" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k3 }}</a>
+<a class="mt-footlink" href="#contact" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k4 }}</a>
+<a class="mt-footlink" href="#privacy" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k120 }}</a>
+<a class="mt-footlink" href="#terms" style="font-size: 15px; color: #CBD5E1; text-decoration: none">{{ t.k121 }}</a>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12)">
+<span style="font-size: 14px; color: #94A3B8">{{ t.k122 }}</span>
+<span style="font-size: 14px; font-weight: 600; color: #5EEAD4">{{ t.k7 }}</span>
+<div role="group" aria-label="Language" style="display: flex; align-items: center; gap: 6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path></svg>
+<button type="button" onClick="{{ setEn }}" aria-pressed="{{ enPressed }}" style="{{ enFootStyle }}">English</button>
+<span style="color: #475569" aria-hidden="true">/</span>
+<button type="button" onClick="{{ setTh }}" aria-pressed="{{ thPressed }}" style="{{ thFootStyle }}">ไทย</button>
+</div>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'jobs', lang: 'th', menu: false, hdMenu: false, hdAcct: false, loggedIn: !!this.mhStore().loggedIn };
+  }
+  mhStore() { try { return JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {}; } catch (x) { return {}; } }
+  mhWrite(p) { try { window.localStorage.setItem('mt-proto-v1', JSON.stringify(Object.assign(this.mhStore(), p))); } catch (x) {} }
+  mhHeader() {
+    const self = this, st = this.state, th = st.lang !== 'en', active = 0;
+    const T = { en: { tag: 'Thai therapists for spas worldwide.', n0: 'Home', n1: 'Find Jobs', n2: 'Find Therapists', n3: 'For Employers', n4: 'About Us', n5: 'Contact',
+        login: 'Login', register: 'Register', ePortal: 'Employer Portal', eAcct: 'Employer account', eDash: 'Employer Dashboard', eProf: 'Company Profile', eJobs: 'Jobs', eLogin: 'Employer log in', eHave: 'Already have an employer account?', account: 'My account', dash: 'My Dashboard', profile: 'My Profile', apps: 'My Applications', saved: 'Saved Jobs', settings: 'Account Settings', logout: 'Log Out', langLabel: 'Language' },
+      th: { tag: 'เชื่อมนักบำบัดไทยกับสปาทั่วโลก', n0: 'หน้าแรก', n1: 'หางาน', n2: 'ค้นหานักบำบัด', n3: 'สำหรับนายจ้าง', n4: 'เกี่ยวกับเรา', n5: 'ติดต่อเรา',
+        login: 'เข้าสู่ระบบ', register: 'สมัคร', ePortal: 'พอร์ทัลนายจ้าง', eAcct: 'บัญชีนายจ้าง', eDash: 'แดชบอร์ดนายจ้าง', eProf: 'โปรไฟล์บริษัท', eJobs: 'ประกาศงาน', eLogin: 'เข้าสู่ระบบนายจ้าง', eHave: 'มีบัญชีนายจ้างแล้ว?', account: 'บัญชีของฉัน', dash: 'แดชบอร์ดของฉัน', profile: 'โปรไฟล์ของฉัน', apps: 'ใบสมัครของฉัน', saved: 'งานที่บันทึกไว้', settings: 'ตั้งค่าบัญชี', logout: 'ออกจากระบบ', langLabel: 'ภาษา' } };
+    const t = th ? T.th : T.en;
+    const m = this.mhStore();
+    const loggedIn = !!st.loggedIn;
+    const E = m.emp || {};
+    const empOn = !loggedIn && !st.empOut && !!E.session;
+    const empName = (E.company && E.company.d && E.company.d.name) || (E.reg && E.reg.company) || 'Silk Road Wellness Spa';
+    const empIni = empName.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'CO';
+    const readIds = Array.isArray(st.notifRead) ? st.notifRead : (Array.isArray(m.notifRead) ? m.notifRead : ['n3', 'n4']);
+    const stN = (Array.isArray(m.candNotifs) ? m.candNotifs : []).filter((x) => x && x.candId === 'c1').map((x) => x.id); const unread = ['n1', 'n2', 'n3', 'n4'].concat(stN).filter((id) => readIds.indexOf(id) < 0).length;
+    const focus = (f) => () => { self.mhWrite({ dashFocus: f }); self.setState({ hdMenu: false, hdAcct: false }); };
+    const on = 'height: 36px; min-width: 34px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #0B2D5B; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer';
+    const off = 'height: 36px; min-width: 34px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #64748B; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer';
+    const mOn = 'height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer';
+    const mOff = 'height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #475569; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer';
+    const o = {
+      t, loggedIn, loggedOut: !loggedIn, hdOut: !loggedIn && !empOn, emp: empOn, empName, empIni,
+      empAcct: empOn && !!st.empAcct, empAcctAttr: st.empAcct ? 'true' : 'false',
+      toggleEmp: () => self.setState({ empAcct: !self.state.empAcct, hdMenu: false }),
+      empLogout: () => { const s0 = self.mhStore(); self.mhWrite({ emp: Object.assign({}, s0.emp, { session: false }) }); self.setState({ empOut: true, empAcct: false, hdMenu: false }); }, unread: loggedIn && unread ? unread : '',
+      bellLabel: th ? ('การแจ้งเตือน' + (unread ? ' (ยังไม่ได้อ่าน ' + unread + ')' : '')) : ('Notifications' + (unread ? ' (' + unread + ' unread)' : '')),
+      menu: !!st.hdMenu, menuClosed: !st.hdMenu, menuAttr: st.hdMenu ? 'true' : 'false', menuLabel: th ? (st.hdMenu ? 'ปิดเมนู' : 'เปิดเมนู') : (st.hdMenu ? 'Close menu' : 'Open menu'),
+      toggleMenu: () => self.setState({ hdMenu: !self.state.hdMenu, hdAcct: false, empAcct: false }),
+      acct: !!st.hdAcct, acctAttr: st.hdAcct ? 'true' : 'false', chev: st.hdAcct ? 'rotate(180deg)' : 'none',
+      toggleAcct: () => self.setState({ hdAcct: !self.state.hdAcct }),
+      closeAll: () => self.setState({ hdMenu: false, hdAcct: false, empAcct: false }),
+      goDash: focus('top'), goApps: focus('apps'), goSaved: focus('saved'), goNotif: focus('notif'),
+      goSet: () => { self.mhWrite({ settingsFocus: 'acct' }); self.setState({ hdMenu: false, hdAcct: false }); },
+      logout: () => { self.mhWrite({ loggedIn: false }); self.setState({ loggedIn: false, hdMenu: false, hdAcct: false }); },
+      setEn: () => self.setState({ lang: 'en' }), setTh: () => self.setState({ lang: 'th' }),
+      enStyle: th ? off : on, thStyle: th ? on : off, mEnStyle: th ? mOff : mOn, mThStyle: th ? mOn : mOff,
+      enPressed: th ? 'false' : 'true', thPressed: th ? 'true' : 'false'
+    };
+    for (let i = 0; i < 6; i++) {
+      const a = i === active;
+      o['cur' + i] = a ? 'page' : 'false';
+      o['nav' + i] = 'font-size: 15px; font-weight: ' + (a ? 700 : 500) + '; color: ' + (a ? '#0B2D5B' : '#0F172A') + '; text-decoration: none; padding: 8px 0; border-bottom: 2.5px solid ' + (a ? '#14BBA6' : 'transparent');
+      o['mnav' + i] = 'display: flex; align-items: center; height: 52px; padding-left: 12px; margin-left: -12px; border-left: 3px solid ' + (a ? '#14BBA6' : 'transparent') + '; font-size: 17px; font-weight: ' + (a ? 800 : 600) + '; color: ' + (a ? '#0F766E' : '#0B2D5B') + '; text-decoration: none; border-bottom: 1px solid #F1F5F9';
+    }
+    return o;
+  }
+  renderVals() {
+    const T = {"en": {"h1a": "Find Jobs in", "h1b": "100+ Positions Available", "h1c": "Massage, Spa & Therapy", "k66": "Listings shown are illustrative samples for design preview, not real vacancies. Salary is displayed only when the employer provides it.", "k55": "Deliver traditional Thai massage in a calm day-spa setting. At least two years’ experience; conversational English helpful.", "k87": "Post jobs, receive applications from qualified Thai therapists, and manage your hiring in one place.", "k114": "An international recruitment platform connecting massage therapists and spa professionals with spa and wellness employers.", "k70": "Create your professional profile, showcase your massage skills, and connect with spa employers around the world.", "k58": "Provide Swedish, aromatherapy and body treatments for hotel guests. Recognised spa certification preferred.", "k64": "Lead massage and wellness rituals for resort guests. Experience with hot stone and reflexology is a plus.", "k61": "Join a small team offering Swedish, deep tissue and Thai massage. Flexible evening and weekend shifts.", "k9": "Connecting skilled massage therapists with trusted spa and wellness employers around the world.", "k99": "Two simple paths, whether you are looking for work or looking to hire.", "k104": "Search by country, city and skill, and save the roles that fit you.", "k112": "Contact candidates, post jobs and manage your hiring in one place.", "k102": "Add your experience, massage skills, languages and certificates.", "k110": "Filter candidates by skill, experience, language and location.", "k106": "Apply with your profile and talk directly with employers.", "k45": "Discover opportunities from spa and wellness employers.", "k43": "Discover skilled therapists from different countries.", "k125": "I am an employer looking to hire massage therapists.", "k108": "Set up a profile for your spa or wellness business.", "k124": "I am a therapist looking for spa and massage jobs.", "k71": "List your techniques, experience and certificates", "k72": "Choose the countries you would like to work in", "k78": "Thai Massage Therapist · 6 years’ experience", "k8": "International spa & massage recruitment", "k122": "© 2026 Thai Therapist Jobs. All rights reserved.", "k69": "Your Skills Deserve Global Opportunities.", "k41": "Create your profile and apply with ease.", "k95": "Deep tissue & sports massage · 7 yrs", "k129": "e.g. Thai massage, aromatherapy, English", "k86": "Looking for Skilled Massage Therapists?", "k96": "Based in Philippines · Open to Thailand", "k93": "Aromatherapy & spa rituals · 3 yrs", "k128": "Search jobs, therapists, or skills...", "k39": "Connect with professional employers.", "k94": "Based in Georgia · Open to relocate", "k91": "Thai & Swedish massage · 5 yrs", "k7": "Thai therapists for spas worldwide.", "k37": "Explore opportunities worldwide.", "k92": "Based in Thailand · Open to UAE", "k73": "Apply to jobs with one profile", "k85": "For spa owners & employers", "k14": "Find work, or hire therapists", "k126": "Job title, skills, or keyword", "k38": "Trusted Recruitment Platform", "k11": "Free profile for therapists", "k36": "International Opportunities", "k109": "Search Qualified Therapists", "k127": "Therapist skills or keyword", "k107": "Create an Employer Account", "k53": "THB 25,000 – 35,000 / month", "ks3": "GEL 2,000 – 3,000 / month", "ks4": "THB 30,000 – 45,000 / month", "k54": "AED 4,000 – 5,500 / month", "k103": "Explore Job Opportunities", "k40": "Easy Application Process", "k74": "Create Your Free Profile", "k74d": "Go to My Dashboard", "k13": "Two ways to get started", "k113": "Create Employer Account", "k48": "Thai Massage Therapist", "k68": "For massage therapists", "k83": "Thailand, UAE, Georgia", "k121": "Terms & Conditions", "k42": "Global Talent Network", "k44": "Explore Featured Jobs", "k118": "Employer Registration", "k20": "United Arab Emirates", "k52": "Contract · 12 months", "k34": "Spa body treatments", "k101": "Create Your Profile", "k105": "Apply and Get Hired", "k12": "English & Thai", "k16": "Location / Country", "k25": "All massage skills", "k62": "Senior Spa Therapist", "k89": "Candidate profiles", "k49": "Bangkok, Thailand", "k59": "Massage Therapist", "k31": "Foot reflexology", "k60": "Tbilisi, Georgia", "k63": "Phuket, Thailand", "k84": "Profile complete", "k111": "Connect and Hire", "k1": "Find Therapists", "k10": "Hire Therapists", "k24": "Other countries", "k27": "Swedish massage", "k35": "Popular skills:", "k75": "Profile preview", "k117": "My Applications", "k17": "Massage Skills", "k33": "Sports massage", "k47": "Sample listing", "k79": "Massage skills", "k100": "For Candidates", "k116": "Create Profile", "k120": "Privacy Policy", "k2": "For Employers", "k18": "All countries", "k46": "View All Jobs", "k56": "Spa Therapist", "k81": "Thai, English", "k26": "Thai massage", "k29": "Aromatherapy", "k65": "View Details", "k76": "Open to work", "k90": "Example view", "k98": "How It Works", "k30": "Deep tissue", "k115": "Browse Jobs", "k131": "Search Jobs", "k15": "Find a Job", "k57": "Dubai, UAE", "k88": "Post a Job", "kEmpReg": "Create Employer Account", "k0": "Find Jobs", "k32": "Hot stone", "k50": "Full-time", "k51": "Part-time", "k77": "Your Name", "k80": "Languages", "k3": "About Us", "k6": "Register", "k19": "Thailand", "k22": "Maldives", "k23": "Malaysia", "k4": "Contact", "k21": "Georgia", "k28": "Swedish", "k82": "Open to", "k119": "Company", "k5": "Login", "k97": "View"}, "th": {"h1a": "ค้นหางาน", "h1b": "มากกว่า 100+ ตำแหน่ง", "h1c": "นวด สปา เทอราพิสต์", "k66": "ประกาศที่แสดงเป็นเพียงตัวอย่างสำหรับพรีวิวการออกแบบ ไม่ใช่ตำแหน่งงานจริง เงินเดือนจะแสดงเฉพาะเมื่อนายจ้างระบุไว้", "k55": "ให้บริการนวดแผนไทยในเดย์สปาที่เงียบสงบ มีประสบการณ์อย่างน้อย 2 ปี สื่อสารภาษาอังกฤษได้จะได้รับการพิจารณาเป็นพิเศษ", "k87": "ลงประกาศงาน รับใบสมัครจากนักบำบัดไทยที่มีคุณสมบัติ และจัดการการรับสมัครได้ในที่เดียว", "k114": "แพลตฟอร์มสรรหาบุคลากรระดับนานาชาติ ที่เชื่อมต่อนักบำบัดนวดและผู้เชี่ยวชาญด้านสปากับนายจ้างด้านสปาและเวลเนส", "k70": "สร้างโปรไฟล์มืออาชีพ แสดงทักษะการนวดของคุณ และเชื่อมต่อกับนายจ้างด้านสปาทั่วโลก", "k58": "ให้บริการนวดสวีดิช อโรมาเธอราพี และทรีตเมนต์ผิวกายแก่แขกของโรงแรม มีใบรับรองด้านสปาจะได้รับการพิจารณาเป็นพิเศษ", "k64": "ดูแลบริการนวดและเวลเนสสำหรับแขกของรีสอร์ท มีประสบการณ์นวดหินร้อนและกดจุดสะท้อนจะได้รับการพิจารณาเป็นพิเศษ", "k61": "ร่วมทีมเล็ก ๆ ที่ให้บริการนวดสวีดิช นวดกล้ามเนื้อลึก และนวดแผนไทย เลือกกะช่วงเย็นและวันหยุดสุดสัปดาห์ได้", "k9": "เชื่อมต่อนักบำบัดนวดที่มีทักษะ กับนายจ้างด้านสปาและเวลเนสที่เชื่อถือได้ทั่วโลก", "k99": "สองเส้นทางง่าย ๆ ไม่ว่าคุณกำลังหางานหรือกำลังหาคนทำงาน", "k104": "ค้นหาตามประเทศ เมือง และทักษะ แล้วบันทึกงานที่เหมาะกับคุณ", "k112": "ติดต่อผู้สมัคร ลงประกาศงาน และจัดการการจ้างงานได้ในที่เดียว", "k102": "เพิ่มประสบการณ์ ทักษะการนวด ภาษา และใบรับรองของคุณ", "k110": "กรองผู้สมัครตามทักษะ ประสบการณ์ ภาษา และสถานที่", "k106": "สมัครด้วยโปรไฟล์ของคุณและพูดคุยกับนายจ้างโดยตรง", "k45": "ค้นพบโอกาสงานจากนายจ้างด้านสปาและเวลเนส", "k43": "ค้นพบนักบำบัดฝีมือดีจากหลากหลายประเทศ", "k125": "ฉันเป็นนายจ้างที่ต้องการจ้างนักบำบัดนวด", "k108": "ตั้งค่าโปรไฟล์สำหรับธุรกิจสปาหรือเวลเนสของคุณ", "k124": "ฉันเป็นนักบำบัดที่กำลังหางานด้านสปาและนวด", "k71": "ระบุเทคนิค ประสบการณ์ และใบรับรองของคุณ", "k72": "เลือกประเทศที่คุณอยากไปทำงาน", "k78": "นักบำบัดนวดแผนไทย · ประสบการณ์ 6 ปี", "k8": "สรรหาบุคลากรสปาและนวดระดับนานาชาติ", "k122": "© 2026 Thai Therapist Jobs สงวนลิขสิทธิ์", "k69": "ทักษะของคุณคู่ควรกับโอกาสระดับโลก", "k41": "สร้างโปรไฟล์และสมัครงานได้อย่างง่ายดาย", "k95": "นวดกล้ามเนื้อลึกและนวดนักกีฬา · 7 ปี", "k129": "เช่น นวดแผนไทย อโรมาเธอราพี ภาษาอังกฤษ", "k86": "กำลังมองหานักบำบัดนวดฝีมือดีอยู่ใช่ไหม?", "k96": "อยู่ที่ฟิลิปปินส์ · พร้อมไปทำงานไทย", "k93": "อโรมาเธอราพีและสปา · 3 ปี", "k128": "ค้นหางาน นักบำบัด หรือทักษะ...", "k39": "เชื่อมต่อกับนายจ้างมืออาชีพ", "k94": "อยู่ที่จอร์เจีย · พร้อมย้ายประเทศ", "k91": "นวดแผนไทยและสวีดิช · 5 ปี", "k7": "เชื่อมนักบำบัดไทยกับสปาทั่วโลก", "k37": "ค้นพบโอกาสงานทั่วโลก", "k92": "อยู่ที่ไทย · พร้อมไปทำงาน UAE", "k73": "สมัครงานได้ด้วยโปรไฟล์เดียว", "k85": "สำหรับเจ้าของสปาและนายจ้าง", "k14": "หางาน หรือจ้างนักบำบัด", "k126": "ชื่อตำแหน่ง ทักษะ หรือคำค้นหา", "k38": "แพลตฟอร์มสรรหางานที่เชื่อถือได้", "k11": "สร้างโปรไฟล์ฟรีสำหรับนักบำบัด", "k36": "โอกาสงานระดับนานาชาติ", "k109": "ค้นหานักบำบัดที่มีคุณสมบัติ", "k127": "ทักษะนักบำบัดหรือคำค้นหา", "k107": "สร้างบัญชีนายจ้าง", "k53": "THB 25,000 – 35,000 / เดือน", "ks3": "GEL 2,000 – 3,000 / เดือน", "ks4": "THB 30,000 – 45,000 / เดือน", "k54": "AED 4,000 – 5,500 / เดือน", "k103": "สำรวจโอกาสงาน", "k40": "สมัครงานได้ง่าย", "k74": "สร้างโปรไฟล์ฟรี", "k74d": "ไปที่แดชบอร์ด", "k13": "เริ่มต้นได้สองทาง", "k113": "สร้างบัญชีนายจ้าง", "k48": "นักบำบัดนวดแผนไทย", "k68": "สำหรับนักบำบัดนวด", "k83": "ไทย, UAE, จอร์เจีย", "k121": "ข้อกำหนดและเงื่อนไข", "k42": "เครือข่ายบุคลากรทั่วโลก", "k44": "สำรวจงานแนะนำ", "k118": "ลงทะเบียนนายจ้าง", "k20": "สหรัฐอาหรับเอมิเรตส์", "k52": "สัญญาจ้าง · 12 เดือน", "k34": "ทรีตเมนต์สปาผิวกาย", "k101": "สร้างโปรไฟล์ของคุณ", "k105": "สมัครและได้งาน", "k12": "ภาษาอังกฤษและภาษาไทย", "k16": "สถานที่ / ประเทศ", "k25": "ทักษะการนวดทั้งหมด", "k62": "นักบำบัดสปาอาวุโส", "k89": "โปรไฟล์ผู้สมัคร", "k49": "กรุงเทพฯ ประเทศไทย", "k59": "นักบำบัดนวด", "k31": "นวดกดจุดฝ่าเท้า", "k60": "ทบิลิซี ประเทศจอร์เจีย", "k63": "ภูเก็ต ประเทศไทย", "k84": "ความสมบูรณ์ของโปรไฟล์", "k111": "ติดต่อและจ้างงาน", "k1": "ค้นหานักบำบัด", "k10": "จ้างนักบำบัด", "k24": "ประเทศอื่น ๆ", "k27": "นวดสวีดิช", "k35": "ทักษะยอดนิยม:", "k75": "ตัวอย่างโปรไฟล์", "k117": "ใบสมัครของฉัน", "k17": "ทักษะการนวด", "k33": "นวดสำหรับนักกีฬา", "k47": "ตัวอย่างประกาศ", "k79": "ทักษะการนวด", "k100": "สำหรับผู้หางาน", "k116": "สร้างโปรไฟล์", "k120": "นโยบายความเป็นส่วนตัว", "k2": "สำหรับนายจ้าง", "k18": "ทุกประเทศ", "k46": "ดูงานทั้งหมด", "k56": "นักบำบัดสปา", "k81": "ไทย, อังกฤษ", "k26": "นวดแผนไทย", "k29": "อโรมาเธอราพี", "k65": "ดูรายละเอียด", "k76": "พร้อมรับงาน", "k90": "ตัวอย่างการแสดงผล", "k98": "ขั้นตอนการใช้งาน", "k30": "นวดกล้ามเนื้อลึก", "k115": "ค้นหางาน", "k131": "ค้นหางาน", "k15": "หางาน", "k57": "ดูไบ สหรัฐอาหรับเอมิเรตส์", "k88": "ลงประกาศงาน", "kEmpReg": "สมัครบัญชีนายจ้าง", "k0": "หางาน", "k32": "นวดหินร้อน", "k50": "งานประจำ", "k51": "พาร์ทไทม์", "k77": "ชื่อของคุณ", "k80": "ภาษา", "k3": "เกี่ยวกับเรา", "k6": "สมัคร", "k19": "ไทย", "k22": "มัลดีฟส์", "k23": "มาเลเซีย", "k4": "ติดต่อเรา", "k21": "จอร์เจีย", "k28": "สวีดิช", "k82": "พร้อมทำงานที่", "k119": "บริษัท", "k5": "เข้าสู่ระบบ", "k97": "ดู"}};
+    T.en.langLabel = 'Language'; T.th.langLabel = 'ภาษา';
+    T.en.p1 = 'Free meals'; T.th.p1 = 'อาหารฟรี'; T.en.p2 = 'Housing + visa'; T.th.p2 = 'มีที่พัก + วีซ่า'; T.en.p3 = 'Flexible shifts'; T.th.p3 = 'กะยืดหยุ่น'; T.en.p4 = 'Housing provided'; T.th.p4 = 'มีที่พักให้'; 
+    T.en.eyebrow = "For massage therapists & spa employers"; T.th.eyebrow = "สำหรับนักบำบัดนวดและนายจ้างด้านสปา";
+    T.en.locL = "Country / Location"; T.th.locL = "ประเทศ / สถานที่";
+    T.en.kwJobs = "Job title or keyword"; T.th.kwJobs = "ตำแหน่งงานหรือคำค้นหา";
+    T.en.kwTalent = "Therapist name or keyword"; T.th.kwTalent = "ชื่อนักบำบัดหรือคำค้นหา";
+    T.en.skJobs = "Massage skills"; T.th.skJobs = "ทักษะการนวด";
+    T.en.skTalent = "Massage specialties"; T.th.skTalent = "ความเชี่ยวชาญด้านการนวด";
+    T.en.phJobs = "e.g. Thai massage therapist"; T.th.phJobs = "เช่น นักบำบัดนวดแผนไทย";
+    T.en.phTalent = "e.g. name, Thai massage, English"; T.th.phTalent = "เช่น ชื่อ, นวดแผนไทย, ภาษาอังกฤษ";
+    T.en.allSpec = "All specialties"; T.th.allSpec = "ทุกความเชี่ยวชาญ";
+    T.en.btnJobs = "Search Jobs"; T.th.btnJobs = "ค้นหางาน";
+    T.en.btnTalent = "Search Therapists"; T.th.btnTalent = "ค้นหานักบำบัด";
+    T.en.saveJob = "Save job"; T.th.saveJob = "บันทึกงาน";
+    T.en.posted1 = "Posted 2 days ago"; T.th.posted1 = "ลงประกาศ 2 วันที่แล้ว";
+    T.en.posted2 = "Posted 5 days ago"; T.th.posted2 = "ลงประกาศ 5 วันที่แล้ว";
+    T.en.posted3 = "Posted 9 days ago"; T.th.posted3 = "ลงประกาศ 9 วันที่แล้ว";
+    T.en.posted4 = "Posted 1 day ago"; T.th.posted4 = "ลงประกาศ 1 วันที่แล้ว";
+    T.en.ben1 = "Showcase your professional experience."; T.th.ben1 = "แสดงประสบการณ์การทำงานอย่างมืออาชีพ";
+    T.en.ben2 = "Highlight your massage specialties."; T.th.ben2 = "โชว์ความเชี่ยวชาญด้านการนวดของคุณ";
+    T.en.ben3 = "Connect with international employers."; T.th.ben3 = "เชื่อมต่อกับนายจ้างจากต่างประเทศ";
+    T.en.ben4 = "Explore global job opportunities."; T.th.ben4 = "สำรวจโอกาสงานทั่วโลก";
+    T.en.empDesc = "Discover professional massage therapists and connect with talent that matches your business needs."; T.th.empDesc = "ค้นพบนักบำบัดนวดมืออาชีพ และเชื่อมต่อกับบุคลากรที่ตรงกับความต้องการของธุรกิจคุณ";
+    T.en.applyJobs = "Apply for Jobs"; T.th.applyJobs = "สมัครงาน";
+    T.en.trust2t = "Professional Profiles"; T.th.trust2t = "โปรไฟล์มืออาชีพ";
+    T.en.trust2d = "Present your skills and experience clearly."; T.th.trust2d = "นำเสนอทักษะและประสบการณ์ของคุณได้อย่างชัดเจน";
+    const L = this.state.lang === 'th' ? T.th : T.en;
+    const jobs = this.state.mode === 'jobs';
+    const ctaOn = 'display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border: 1.5px solid #0B2D5B; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-sizing: border-box; box-shadow: 0 8px 20px rgba(11,45,91,0.22)';
+    const ctaOffOld = 'display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border: 1.5px solid #0B2D5B; border-radius: 999px; background: rgba(255,255,255,0.85); color: #0B2D5B; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-sizing: border-box';
+    const ctaOff = 'display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border: 1.5px solid transparent; border-radius: 999px; background: transparent; color: #0B2D5B; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-sizing: border-box';
+    const tabOn = 'display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: #0B2D5B; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(11,45,91,0.14)';
+    const tabOff = 'display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: #475569; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer';
+    const langOn = 'height: 36px; min-width: 34px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #0B2D5B; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer';
+    const langOff = 'height: 36px; min-width: 34px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #64748B; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer';
+    const en = this.state.lang === 'en';
+    return {
+      hd: this.mhHeader(),
+      vd1: () => this.mhWrite({ openJob: 'j1' }),
+      vd2: () => this.mhWrite({ openJob: 'j2' }),
+      vd3: () => this.mhWrite({ openJob: 'j3' }),
+      vd4: () => this.mhWrite({ openJob: 'j4' }),
+      t: L,
+      jobsSelected: jobs ? 'true' : 'false',
+      talentSelected: jobs ? 'false' : 'true',
+      skillLabel: jobs ? L.skJobs : L.skTalent,
+      skillAll: jobs ? L.k25 : L.allSpec,
+      bm1: () => this.setState({ bm1: !this.state.bm1 }), bm1On: this.state.bm1 ? 'true' : 'false', bm1Fill: this.state.bm1 ? '#0B2D5B' : 'none',
+      bm2: () => this.setState({ bm2: !this.state.bm2 }), bm2On: this.state.bm2 ? 'true' : 'false', bm2Fill: this.state.bm2 ? '#0B2D5B' : 'none',
+      bm3: () => this.setState({ bm3: !this.state.bm3 }), bm3On: this.state.bm3 ? 'true' : 'false', bm3Fill: this.state.bm3 ? '#0B2D5B' : 'none',
+      bm4: () => this.setState({ bm4: !this.state.bm4 }), bm4On: this.state.bm4 ? 'true' : 'false', bm4Fill: this.state.bm4 ? '#0B2D5B' : 'none',
+      ctaJobsStyle: jobs ? ctaOn : ctaOff,
+      ctaTalentStyle: jobs ? ctaOff : ctaOn,
+      jobsTabStyle: jobs ? tabOn : tabOff,
+      talentTabStyle: jobs ? tabOff : tabOn,
+      setJobs: () => this.setState({ mode: 'jobs' }),
+      setTalent: () => this.setState({ mode: 'talent' }),
+      helper: jobs ? L.k124 : L.k125,
+      kwLabel: jobs ? L.kwJobs : L.kwTalent,
+      placeholder: jobs ? L.phJobs : L.phTalent,
+      btnLabel: jobs ? L.btnJobs : L.btnTalent,
+      modeJobs: jobs, modeTalent: !jobs,
+      noSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); try { const f = e && (e.currentTarget || e.target); const a = f && f.querySelector && f.querySelector('a.mt-search-btn'); if (a) a.click(); } catch (x) {} },
+      enStyle: en ? langOn : langOff,
+      thStyle: en ? langOff : langOn,
+      enPressed: en ? 'true' : 'false',
+      thPressed: en ? 'false' : 'true',
+      enFootStyle: en ? 'height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; color: #FFFFFF; cursor: pointer' : 'height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #CBD5E1; cursor: pointer',
+      thFootStyle: en ? 'height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #CBD5E1; cursor: pointer' : 'height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(255,255,255,0.12); font: inherit; font-size: 14px; font-weight: 700; color: #FFFFFF; cursor: pointer',
+      menuOpen: this.state.menu,
+      menuClosed: !this.state.menu,
+      menuExpanded: this.state.menu ? 'true' : 'false',
+      menuLabel: this.state.lang === 'th' ? (this.state.menu ? 'ปิดเมนู' : 'เปิดเมนู') : (this.state.menu ? 'Close menu' : 'Open menu'),
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      setEn: () => this.setState({ lang: 'en' }),
+      setTh: () => this.setState({ lang: 'th' })
+    };
+  }
+}
+</script>
+</body>
+</html>

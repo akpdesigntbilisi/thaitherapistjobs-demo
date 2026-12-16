@@ -1,0 +1,19 @@
+{
+ "rewrites": [
+  {
+   "source": "/",
+   "destination": "/Main.dc.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  }
+ ]
+}
