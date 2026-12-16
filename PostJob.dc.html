@@ -430,7 +430,29 @@ class Component extends DCLogic {
     if (c.store && !fresh) {
       let s = {}; try { s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; } catch (x) {}
       const pv = (s.set && s.set.pv) || {};
-      return Object.assign({}, c, { profile: !!pv.profile, cv: !!pv.cv });
+      const o = Object.assign({}, c, { profile: !!pv.profile, cv: !!pv.cv });
+      // her saved profile (My Profile) replaces the sample details, so both sides show the same information
+      const p = s.cand && s.cand.p;
+      if (p && typeof p === 'object') {
+        const t = (x) => String(x == null ? '' : x).trim();
+        const FR = ['Thailand', 'Philippines', 'Malaysia', 'Spain', 'Bulgaria', 'Georgia', 'India', 'Indonesia', 'Vietnam', 'Romania', 'Turkey', 'Ukraine'];
+        const LV = ['Basic', 'Intermediate', 'Upper-Intermediate', 'Advanced', 'Fluent', 'Native'];
+        const yr = (m) => (m ? String(m).split('-')[0] : '');
+        const name = (t(p.first) + ' ' + t(p.last)).trim();
+        if (name) o.name = name;
+        if (t(p.city)) o.city = t(p.city);
+        const fi = FR.indexOf(p.cur); if (fi >= 0) o.from = fi;
+        if (p.years !== '' && p.years != null && !isNaN(+p.years)) o.exp = +p.years;
+        o.headline = t(p.title);
+        o.about = t(p.summary);
+        o.spec = (Array.isArray(p.spec) ? p.spec : []).filter((i) => i >= 0 && i <= 7);
+        o.langs = (Array.isArray(p.langs) ? p.langs : []).filter((r) => t(r.lang)).map((r) => t(r.lang) + (LV[r.level] ? ' · ' + LV[r.level] : ''));
+        o.qual = (Array.isArray(p.certs) ? p.certs : []).filter((x) => t(x.name)).map((x) => t(x.name) + (t(x.org) ? ', ' + t(x.org) : '') + (t(x.year) ? ' (' + t(x.year) + ')' : '')).join('; ');
+        o.history = p.noExp ? [] : (Array.isArray(p.exps) ? p.exps : []).filter((x) => t(x.position) || t(x.company)).map((x) => [t(x.position), [t(x.company), t(x.city)].filter(Boolean).join(', '), yr(x.start) + ' – ' + (x.current ? 'now' : yr(x.end))]);
+        o.hasCv = !!(p.cv && p.cv.done);
+        if (p.cv && p.cv.done) o.cvFile = p.cv.name;
+      }
+      return o;
     }
     return c;
   }
