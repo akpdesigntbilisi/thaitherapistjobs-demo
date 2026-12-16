@@ -1,12 +1,1 @@
-[Applicants.dc.html](https://github.com/user-attachments/files/36442976/Applicants.dc.html)
-[CompanyProfile.dc.html](https://github.com/user-attachments/files/36442979/CompanyProfile.dc.html)[ProfileStep6.dc.html](https://github.com/user-attachments/files/36442995/ProfileStep6.dc.html)
-[ProfileStep3.dc.html](https://github.com/user-attachments/files/36442994/ProfileStep3.dc.html)
-[ProfilePreview.dc.html](https://github.com/user-attachments/files/36442990/ProfilePreview.dc.html)
-[Profile.dc.html](https://github.com/user-attachments/files/36442989/Profile.dc.html)
-[PostJob.dc.html](https://github.com/user-attachments/files/36442988/PostJob.dc.html)
-[ManageJobs.dc.html](https://github.com/user-attachments/files/36442987/ManageJobs.dc.html)
-[Jobs.dc.html](https://github.com/user-attachments/files/36442986/Jobs.dc.html)
-[EmployerSettings.dc.html](https://github.com/user-attachments/files/36442985/EmployerSettings.dc.html)
-[EmployerDashboard.dc.html](https://github.com/user-attachments/files/36442984/EmployerDashboard.dc.html)
-[Dashboard.dc.html](https://github.com/user-attachments/files/36442982/Dashboard.dc.html)
-[CompanyVerification.dc.html](https://github.com/user-attachments/files/36442981/CompanyVerification.dc.html)
+
