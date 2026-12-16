@@ -129,6 +129,7 @@
     });
   }
   window.__ttBoot = boot;
+  window.__ttSite = true;
 
   function demoBar() {
     var b = document.createElement('div');

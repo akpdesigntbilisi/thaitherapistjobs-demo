@@ -155,6 +155,11 @@ class Component extends DCLogic {
           const at = s.liveFocus ? s.focus : Math.min(Math.max(rec.step || 1, 1), 6);
           Object.assign(s, { view: 'form', step: at, maxStep: Math.max(rec.maxStep || 1, at), resume: !s.liveFocus });
         }
+      } else if (typeof window !== 'undefined' && window.__ttSite) {
+        // On the demo site with no saved record yet: Anong is an existing candidate (she already applies to jobs), so her sample profile starts complete.
+        Object.assign(s, { complete: true, maxStep: 6, cv: { name: 'Anong_Srisuk_CV.pdf', size: 254000, pct: 100, done: true }, resume: false });
+        if (s.liveFocus) Object.assign(s, { view: 'form', step: s.focus, secEdit: s.focus, snap: JSON.stringify(this.dataOf(s)) });
+        else Object.assign(s, { view: 'overview', step: 1 });
       }
     }
     this.state = s;
