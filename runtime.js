@@ -108,11 +108,12 @@
     R = new Renderer(t.content, comp);
     function paint() {
       queued = false;
-      var html = R.render();
+      var html = R.render().replace(/ data-tt-src=/g, " src=");
       var next = document.createElement('div'); next.id = 'tt-app'; next.innerHTML = html;
       morphdom(root, next, { childrenOnly: true });
     }
     paint();
+    if (location.hash && location.hash.length > 1) { setTimeout(function () { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && t.scrollIntoView) t.scrollIntoView(); }, 60); }
 
     ['click', 'input', 'change', 'submit', 'focusout', 'focusin', 'keydown', 'dragover', 'drop', 'dragleave'].forEach(function (type) {
       root.addEventListener(type, function (ev) {
