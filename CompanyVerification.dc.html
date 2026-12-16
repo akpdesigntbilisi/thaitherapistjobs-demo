@@ -140,7 +140,7 @@ class Component extends DCLogic {
     const DOC = { file: 0, rej: false, country: co.country || '', no: co.regno || '', issue: '', exp: '' };
     this.state = Object.assign({
       page: 'verify', lang: 'th', co,
-      status: v.status || 'none', submittedAt: v.submittedAt || '', reviewedAt: v.reviewedAt || '', rejReason: v.rejReason != null ? v.rejReason : 1,
+      status: v.status || 'none', submittedAt: v.submittedAt || '', reviewedAt: v.reviewedAt || '', rejReason: v.rejReason != null ? v.rejReason : 1, rejText: v.rejText || '', reqText: v.reqText || '',
       sentDocs: v.sentDocs || [], doc: Object.assign({}, DOC, v.doc || {}), extras: v.extras || [],
       agree1: false, agree2: false, up: -1, upX: {}, tried: false, touched: {}, dirty: false, toast: false, drafting: false,
       confirm: false, sending: false, justSent: false, leave: '', acct: false, menu: false
@@ -198,6 +198,13 @@ class Component extends DCLogic {
       if (n >= 0 && n <= 30) L.push({ id: 'b-dl-' + j.id + '-' + n, cat: 'jobs', at: today, text: n === 0 ? f(T.closingToday, { t: j.title }) : f(T.closing, { t: j.title, n }), href: 'ManageJobs.dc.html', go: put((x) => { x.mjOpen = j.id; }) });
     });
     if (pref.ver && kind !== 'none') { const v = e.ver || {}; L.push({ id: 'b-ver-' + kind, cat: 'ver', at: kind === 'pending' ? (v.submittedAt || today) : (v.reviewedAt || today), text: T['v' + kind], href: 'CompanyVerification.dc.html', go: () => {} }); }
+    if (pref.jobs) jobs.filter((j) => j.reviewedAt && (j.status === 'rejected' || j.status === 'changes' || j.status === 'published')).forEach((j) => {
+      const r = String(j.reviewReason || '').trim();
+      const tx = j.status === 'published' ? (en ? '“{t}” was approved and is now published.' : 'ประกาศ “{t}” ได้รับอนุมัติและเผยแพร่แล้ว')
+        : j.status === 'rejected' ? (en ? '“{t}” was not approved: {r}' : 'ประกาศ “{t}” ไม่ผ่านการตรวจ: {r}') : (en ? 'Changes requested for “{t}”: {r}' : 'ทีมงานขอให้แก้ไขประกาศ “{t}”: {r}');
+      L.push({ id: 'b-rev-' + j.id + '-' + j.status + '-' + (j.reviewedAt || []).join('-'), cat: 'jobs', at: j.reviewedAt, text: f(tx, { t: j.title, r }), href: 'ManageJobs.dc.html', go: put((x) => { x.mjOpen = j.id; }) });
+    });
+    if (e.susp) L.push({ id: 'b-susp-' + (e.susp.at || []).join('-'), cat: 'sec', at: e.susp.at || today, text: (en ? 'Your employer account is suspended: ' : 'บัญชีนายจ้างของคุณถูกระงับ: ') + e.susp.reason, href: 'EmployerDashboard.dc.html', go: () => {} });
     if (pref.news) L.push({ id: 'b-news-1', cat: 'news', at: [10, 11, 2026], text: T.news, href: 'Applicants.dc.html', go: () => {} });
     // security messages are always shown
     if (a.pwChangedAt && tt - this.jobTime(a.pwChangedAt) < 7 * 86400000 && !(a.pwChangedAt[0] === 2 && a.pwChangedAt[1] === 8)) L.push({ id: 'b-pw-' + a.pwChangedAt.join('-'), cat: 'sec', at: a.pwChangedAt, text: f(T.pw, { d: ds(a.pwChangedAt) }), href: 'EmployerSettings.dc.html', go: put((x) => { x.esSec = 'password'; }) });
@@ -444,7 +451,7 @@ class Component extends DCLogic {
     try {
       const s = this.store(); s.emp = s.emp || {}; s.emp.session = true; s.loggedIn = false;
       const st = Object.assign({}, this.state, patch || {});
-      s.emp.ver = { status: st.status, submittedAt: st.submittedAt, reviewedAt: st.reviewedAt, rejReason: st.rejReason, sentDocs: st.sentDocs, doc: st.doc, extras: st.extras };
+      s.emp.ver = { status: st.status, submittedAt: st.submittedAt, reviewedAt: st.reviewedAt, rejReason: st.rejReason, rejText: st.status === 'rejected' ? st.rejText : '', reqText: st.status === 'moreinfo' ? st.reqText : '', sentDocs: st.sentDocs, doc: st.doc, extras: st.extras };
       localStorage.setItem('mt-proto-v1', JSON.stringify(s));
     } catch (x) {}
   }
@@ -474,7 +481,7 @@ class Component extends DCLogic {
     const dstr = (a) => a && a.length === 3 ? a[0] + ' ' + L.mon[a[1]] + ' ' + a[2] : '';
     const E = this.errors();
     const show = (k) => !!E[k] && (st.tried || st.touched[k]);
-    const kind = st.status === 'draft' || st.status === 'resubmit' ? 'none' : st.status;
+    const kind = st.status === 'draft' || st.status === 'resubmit' ? 'none' : st.status === 'moreinfo' ? 'rejected' : st.status;
     const resub = st.status === 'resubmit';
     // ---------- files
     const F = { reg: [['silkroad-registration-certificate.pdf', '2.4 MB'], ['silkroad-registry-extract-2026.pdf', '1.8 MB']],
@@ -544,6 +551,7 @@ class Component extends DCLogic {
         badge: 'background: ' + C[0] + '; color: ' + C[1], card: 'background: #FFFFFF; border: 1px solid ' + C[2] + '; border-top: 5px solid ' + C[1], color: 'color: ' + C[1], bar: 'height: 4px; background: ' + C[1], meName: me.meName, meEmail: me.meEmail };
     };
     const vs = vsOf(st.justSent ? 'pending' : kind);
+    if (!st.justSent && st.status === 'moreinfo') vs.label = st.lang === 'en' ? 'More documents needed' : 'ต้องส่งเอกสารเพิ่มเติม';
     vs.bell = this.empBell(vs.kind);
     const ini = (co.name || 'Company').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
     // ---------- progress
@@ -585,8 +593,8 @@ class Component extends DCLogic {
       vForm: !st.justSent && kind === 'none', vSuccess: st.justSent, vPending: !st.justSent && kind === 'pending', vVerified: !st.justSent && kind === 'verified', vRejected: !st.justSent && kind === 'rejected',
       notSuccess: !st.justSent,
       resub, notResub: !resub, hasDraft: st.status === 'draft',
-      statusText: st.justSent ? L.stPendingD : resub ? L.stResubD : ({ none: L.stNoneD, pending: L.stPendingD, verified: L.stVerifiedD, rejected: L.stRejectedD })[kind],
-      resubBanner: fmt(L.resubBanner, { d: dstr(st.reviewedAt) }), rejReasonText: L['rr' + (st.rejReason || 0)],
+      statusText: st.justSent ? L.stPendingD : resub ? L.stResubD : st.status === 'moreinfo' ? (st.lang === 'en' ? 'Our team needs more documents before we can verify your company.' : 'ทีมงานต้องการเอกสารเพิ่มเติมก่อนยืนยันบริษัทของคุณ') : ({ none: L.stNoneD, pending: L.stPendingD, verified: L.stVerifiedD, rejected: L.stRejectedD })[kind],
+      resubBanner: fmt(L.resubBanner, { d: dstr(st.reviewedAt) }), rejReasonText: st.rejText || st.reqText || L['rr' + (st.rejReason || 0)],
       subDate: dstr(st.submittedAt), revDate: dstr(st.reviewedAt), sent,
       prog,
       // company summary

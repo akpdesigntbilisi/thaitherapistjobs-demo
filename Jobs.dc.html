@@ -228,7 +228,9 @@ class Component extends DCLogic {
       const CUR = ['USD', 'EUR', 'GEL', 'GBP', 'AED', 'SAR', 'THB'];
       const BK = { 0: 'accom', 1: 'meals', 2: 'transport', 3: 'visa', 4: 'health', 5: 'leave', 6: 'training' };
       const seen = {};
-      // only published jobs are listed: a closed job no longer takes applications
+      // only published jobs are listed: a closed job no longer takes applications. A suspended employer's jobs are hidden.
+      const adm = this.admPublished(m);
+      if (e.susp) return adm;
       return this.jobsVisible(this.jobsAll(false), (e.ver || {}).status === 'verified').filter((r) => r.status === 'published' && !seen[r.id] && (seen[r.id] = true)).map((r) => {
         const d = r.d, name = String(co.name || 'Silk Road Wellness Spa').trim();
         const monthly = (d.stype === 0 || d.stype === 1) && String(d.per) === '3' && d.cur !== '';
@@ -245,8 +247,26 @@ class Component extends DCLogic {
           spec, days, verified: true, urgent: false, vac: parseInt(d.vac, 10) || 1, hours: hours.length ? [hours[0], hours[0]] : null, start: null,
           ben: d.ben.filter((i) => BK[i]).map((i) => BK[i]), cvReq: false, web: '', about: [short, short],
           desc: String(d.desc || '').trim(), resp: (d.resp || []).map((x) => String(x).trim()).filter(Boolean), req: (d.reqs || []).map((x) => String(x).trim()).filter(Boolean), mine: true };
-      });
+      }).concat(adm);
     } catch (x) { return []; }
+  }
+  // Jobs from other companies that a platform admin approved (Admin Portal → Job Listing Review)
+  admPublished(m) {
+    const a = m.adm; if (!a || !Array.isArray(a.jobs)) return [];
+    const cos = {}; (a.cos || []).forEach((c) => { cos[c.id] = c; });
+    const CC = { 'United Arab Emirates': 1, Thailand: 1, Qatar: 1, Oman: 1, Singapore: 1, Malaysia: 1, Georgia: 1, Maldives: 1, Turkey: 1 };
+    return a.jobs.filter((j) => j.status === 'published' && cos[j.coId] && cos[j.coId].status === 'verified' && cos[j.coId].acct !== 'suspended').map((j) => {
+      const c = cos[j.coId], mt = String(j.salary || '').match(/^([A-Z]{3}) ([\d,]+)(?:–([\d,]+))? \/ month/);
+      const lo = mt ? parseFloat(mt[1 + 1].replace(/,/g, '')) : null, hi = mt ? parseFloat((mt[3] || mt[2]).replace(/,/g, '')) : null;
+      const t = String(j.title || '').toLowerCase();
+      const spec = [[/thai/, 0], [/oil/, 1], [/deep/, 2], [/swedish/, 3], [/aroma/, 4], [/foot|reflex/, 5], [/stone/, 6], [/sport/, 7]].filter((x) => x[0].test(t)).map((x) => x[1]);
+      const ra = Array.isArray(j.reviewedAt) ? j.reviewedAt : [16, 11, 2026];
+      return { id: j.id, title: j.title, company: c.name, ini: c.name.split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join(''), logo: '#0F766E',
+        city: j.city, country: CC[j.country] ? j.country : 'Other', cur: mt ? mt[1] : null, min: lo, max: hi, type: ['Full-time', 'Part-time', 'Contract', 'Temporary'].indexOf(j.etype) < 0 ? 0 : ['Full-time', 'Part-time', 'Contract', 'Temporary'].indexOf(j.etype),
+        exp: 2, accom: (j.benefits || []).indexOf('Accommodation') >= 0 ? 'y' : 'u', visa: 'u', spec, days: Math.max(0, Math.round((new Date(2026, 11, 12) - new Date(ra[2], ra[1], ra[0])) / 86400000)),
+        verified: true, urgent: false, vac: 1, hours: j.hours ? [j.hours, j.hours] : null, start: null, ben: (j.benefits || []).indexOf('Accommodation') >= 0 ? ['accom'] : [], cvReq: false, web: c.web || '',
+        about: ['', ''], desc: j.desc || '', resp: [], req: j.reqs || [], mine: false };
+    });
   }
   // ---------- Shared employer job records (Dashboard, Manage Jobs, Post a Job, candidate Job Search) ----------
   // One list in localStorage 'mt-proto-v1' → emp.jobs. Sample jobs are added once (emp.jobsSeeded) so later
@@ -653,7 +673,11 @@ class Component extends DCLogic {
     ].map((r, i) => { const o = { k: r[0], v: r[1], color: r[1] === NS ? '#94A3B8' : '#0F172A' }; o['i' + i] = true; return o; });
     const score = (a) => (a.spec.filter((i) => J.spec.indexOf(i) >= 0).length * 2) + (a.country === J.country ? 2 : 0) + (a.type === J.type ? 1 : 0);
     const similar = JOBS.filter((a) => a.id !== J.id).sort((a, b) => score(b) - score(a)).slice(0, 3).map((a) => Object.assign({}, a, bmBits(a.id), { salary: salary(a), place: place(a), open: () => { self.setState({ jobId: a.id }); top(); } }));
-    const goApply = () => { self.setState({ view: 'apply', step: 1, tried: {}, menu: false, login: Object.assign({}, S().login, { open: false, tried: false }) }); top('jb-ah'); };
+    const goApply = () => {
+      // a suspended candidate cannot start a new application (status set by a platform admin)
+      let sus = null; try { sus = (JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {}).candSusp; } catch (x) {}
+      if (sus && S().useStore) { toast((th ? 'บัญชีของคุณถูกระงับ เหตุผล: ' : 'Your account is suspended. Reason: ') + sus.reason); return; }
+      self.setState({ view: 'apply', step: 1, tried: {}, menu: false, login: Object.assign({}, S().login, { open: false, tried: false }) }); top('jb-ah'); };
     const d = Object.assign({}, J, bmBits(J.id), {
       salary: salary(J), typeL: typeL(J), posted: posted(J), place: place(J), overview: ov,
       desc: J.desc ? J.desc : DESC[st.lang][0] + ' ' + J.about[li], resp: J.resp && J.resp.length ? J.resp : RESP[st.lang], req: J.req && J.req.length ? J.req : REQ[st.lang],

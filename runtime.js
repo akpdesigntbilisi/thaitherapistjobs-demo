@@ -135,7 +135,7 @@
   function demoBar() {
     var b = document.createElement('div');
     b.setAttribute('role', 'note');
-    b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;background:rgba(11,45,91,0.92);color:#fff;font:600 12.5px Inter,"Noto Sans Thai",system-ui,sans-serif;box-shadow:0 6px 18px rgba(15,23,42,.25)';
+    b.style.cssText = 'position:fixed;' + (/\/Admin/.test(location.pathname) ? 'right:12px' : 'left:12px') + ';bottom:12px;z-index:9999;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;background:rgba(11,45,91,0.92);color:#fff;font:600 12.5px Inter,"Noto Sans Thai",system-ui,sans-serif;box-shadow:0 6px 18px rgba(15,23,42,.25)';
     b.innerHTML = '<span>เว็บทดลอง · Demo</span><button type="button" style="border:0;border-radius:999px;padding:4px 10px;background:#14BBA6;color:#fff;font:inherit;cursor:pointer" title="ล้างข้อมูลที่กรอกในเบราว์เซอร์นี้">รีเซ็ต</button><button type="button" aria-label="ซ่อน" style="border:0;background:transparent;color:#cbd5e1;font:inherit;cursor:pointer">✕</button>';
     var bs = b.querySelectorAll('button');
     bs[0].onclick = function () { if (confirm('ล้างข้อมูลทดลองทั้งหมดในเบราว์เซอร์นี้?')) { try { localStorage.removeItem('mt-proto-v1'); } catch (e) {} location.href = 'Main.dc.html'; } };

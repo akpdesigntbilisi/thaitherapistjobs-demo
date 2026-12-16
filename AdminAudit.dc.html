@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Thai Therapist Jobs — Admin Portal — Audit Log — append-only (interactive)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="/runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8FAFC}
+a{color:#0B2D5B}a:hover{color:#0F766E}
+:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}
+.rg-field:focus{outline:none;border-color:#14BBA6 !important;box-shadow:0 0 0 4px rgba(20,187,166,0.18) !important}
+.rg-btn{transition:background-color .15s ease, box-shadow .15s ease, border-color .15s ease, transform .1s ease}
+.rg-btn:active{transform:translateY(1px)}
+.rg-primary:hover{background:#123E78 !important;box-shadow:0 10px 24px rgba(11,45,91,0.28) !important}
+.rg-outline:hover{background:#F1F5F9 !important;border-color:#94A3B8 !important}
+.rg-link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.rg-link:hover{color:#0F766E !important}
+.rg-eye:hover{background:#F1F5F9 !important}
+button svg, button sc-if{pointer-events:none}
+@keyframes rgspin{to{transform:rotate(360deg)}}
+.rg-spin{animation:rgspin .8s linear infinite}
+.rg-mob-only{display:none}
+@media (max-width: 1059px){
+.rg-main{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr) !important;gap:24px !important;padding:24px 24px 40px !important}
+.rg-panel{padding:28px !important}
+.rg-ph{font-size:28px !important}
+.rg-bdesc{display:none !important}
+.rg-card{padding:28px !important}
+.rg-names{grid-template-columns:minmax(0,1fr) !important}
+}
+@media (max-width: 767px){
+.rg-header{padding:10px 14px !important;gap:8px !important}
+.rg-logo-word{font-size:14px !important;letter-spacing:0.04em !important}
+.rg-logo-mark{width:32px !important;height:26px !important}
+.rg-head-right{gap:10px !important}
+.rg-login{border:0 !important;padding:0 4px !important;height:40px !important;background:transparent !important;text-decoration:underline;text-underline-offset:3px}
+.rg-hide-sm{display:none !important}
+.rg-main{grid-template-columns:minmax(0,1fr) !important;gap:16px !important;padding:16px 16px 32px !important}
+.rg-panel{min-height:0 !important;padding:22px 20px !important;border-radius:20px !important}
+.rg-panel-logo{display:none !important}
+.rg-ph{font-size:22px !important}
+.rg-psub{font-size:14px !important}
+.rg-benefits{display:none !important}
+.rg-card{padding:22px 18px !important;border-radius:20px !important}
+.rg-h{font-size:24px !important}
+.rg-names{grid-template-columns:minmax(0,1fr) !important}
+.rg-mob-only{display:flex}
+.rg-foot{flex-direction:column;text-align:center}
+}
+@media (max-width: 479px){.rg-logo-word,.cp-logo-word,.mh-word,.pf-logo-word{font-size:14px !important;letter-spacing:0.02em !important}}
+@media (max-width: 479px){.rg-head-right{gap:10px !important}.rg-logo-word{font-size:13px !important;letter-spacing:0.01em !important}}
+
+.ad-nav a:hover{background:rgba(255,255,255,0.08) !important;color:#FFFFFF !important}
+.ad-row:hover{background:#F8FAFC !important}
+.ad-ib:hover{background:#F1F5F9 !important}
+.ad-mi:hover{background:#F1F5F9 !important}
+.ad-link{color:#0B2D5B;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.ad-link:hover{color:#0F766E !important}
+.ad-act:hover{background:#0B2D5B !important;color:#FFFFFF !important;border-color:#0B2D5B !important}
+.ad-pri:hover{background:#123E78 !important}
+.ad-ok:hover{background:#0B5F55 !important}
+.ad-out:hover{background:#F1F5F9 !important;border-color:#94A3B8 !important}
+.ad-danger:hover{background:#FEF2F2 !important}
+.ad-cards{display:none}
+.ad-mtop{display:none}
+.ad-code-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:24px;border:0;cursor:text}
+@media (max-width: 1079px){
+.ad-shell{grid-template-columns:minmax(0,1fr) !important}
+.ad-side{display:none !important}
+.ad-mtop{display:inline-flex !important}
+.ad-det{grid-template-columns:minmax(0,1fr) !important}
+.ad-metrics{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.ad-two{grid-template-columns:minmax(0,1fr) !important}
+.ad-main{padding:24px 24px 48px !important}
+.ad-hide-md{display:none !important}
+}
+@media (max-width: 767px){
+.ad-table{display:none !important}
+.ad-cards{display:flex !important}
+.ad-main{padding:18px 16px 40px !important}
+.ad-h1{font-size:24px !important}
+.ad-head{padding:0 12px !important}
+.ad-who{display:none !important}
+.ad-filters{flex-direction:column !important;align-items:stretch !important}
+.ad-filters > *{width:100% !important;max-width:none !important}
+.ad-filters select{max-width:none !important}
+.ad-chips{flex-wrap:nowrap !important;overflow-x:auto;padding-bottom:4px}
+.ad-modal{padding:22px 18px !important;border-radius:20px 20px 0 0 !important;max-height:92vh !important}
+.ad-mwrap{align-items:flex-end !important;padding:0 !important}
+.ad-mbtns{flex-direction:column-reverse !important}
+.ad-mbtns > *{width:100% !important}
+.ad-dl{grid-template-columns:minmax(0,1fr) !important}
+.ad-acts{flex-direction:column !important;align-items:stretch !important}
+.ad-acts > *{width:100% !important}
+.ad-lg{padding:28px 20px !important;border-radius:20px !important}
+.ad-cell{width:42px !important;height:52px !important}
+.ad-pv{padding:18px !important}
+}
+@media (max-width: 479px){
+.ad-metrics{grid-template-columns:minmax(0,1fr) !important}
+.ad-lang{display:none !important}
+}
+.ad-lang-l button{color:#FFFFFF !important;background:transparent !important}.ad-lang-l button[aria-pressed="false"]{opacity:.6}
+</style>
+</helmet>
+<div lang="{{ htmlLang }}" style="min-height: 100vh; font-family: Inter, 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; -webkit-font-smoothing: antialiased"><a href="#main" style="position: absolute; left: -9999px">{{ t.skip }}</a><sc-if value="{{ denied }}" hint-placeholder-val="{{ false }}"><main id="main" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box"><div class="ad-lg" style="width: 100%; max-width: 480px; padding: 40px 36px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px"><span style="width: 64px; height: 64px; border-radius: 18px; background: #FEF2F2; color: #B91C1C; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #0B2D5B">{{ t.denH }}</h1><p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #475569">{{ t.denSub }}</p><a href="AdminLogin.dc.html" class="ad-pri" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; box-sizing: border-box; text-decoration: none; border: 0; background: #0B2D5B; color: #FFFFFF; height: 50px; margin-top: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2M17 6l3 3M15 8l2 2"></path></svg>{{ t.denGo }}</a><a href="Main.dc.html" class="ad-link" style="font-size: 14.5px">{{ t.denHome }}</a></div></main></sc-if><sc-if value="{{ authed }}" hint-placeholder-val="{{ true }}"><div class="ad-shell" style="display: grid; grid-template-columns: 256px minmax(0,1fr); min-height: 100vh"><div class="ad-side" style="background: #0B2D5B"><aside style="color: #FFFFFF; display: flex; flex-direction: column; gap: 28px; padding: 22px 16px; position: sticky; top: 0; height: 100vh; max-height: 100%; box-sizing: border-box"><a href="AdminDashboard.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg class="ad-logo-mark" width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c-4.2 5.4-4.2 13.6 0 21 4.2-7.4 4.2-15.6 0-21z" fill="#14BBA6"></path><path d="M19.5 24.5C13.6 22.6 9 17.4 8.2 9.6c6 1.2 10.2 6.4 11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20.5 24.5c5.9-1.9 10.5-7.1 11.3-14.9-6 1.2-10.2 6.4-11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20 25.5C13 25.8 6.4 22.6 2.4 16.6c6.2-1.3 12.8 2 17.6 8.9z" fill="#0B2D5B"></path><path d="M20 25.5c7 .3 13.6-2.9 17.6-8.9-6.2-1.3-12.8 2-17.6 8.9z" fill="#0B2D5B"></path><rect x="9" y="28" width="22" height="2" rx="1" fill="#0B2D5B"></rect></svg><span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: #FFFFFF">THAI THERAPIST JOBS</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #14BBA6; text-transform: uppercase">{{ t.portal }}</span></span></a><nav class="ad-nav" aria-label="{{ t.portal }}"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><li><a href="{{ n.href }}" aria-current="{{ n.cur }}" onClick="{{ closeMenu }}" style="{{ n.style }}"><sc-if value="{{ n.i_dash }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></sc-if><sc-if value="{{ n.i_cos }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"></path></svg></sc-if><sc-if value="{{ n.i_jobs }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg></sc-if><sc-if value="{{ n.i_users }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"></path></svg></sc-if><sc-if value="{{ n.i_audit }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="M3 6h.01M3 12h.01M3 18h.01"></path></svg></sc-if><span style="flex: 1">{{ n.label }}</span><sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #14BBA6; color: #04342C; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{ n.count }}</span></sc-if></a></li></sc-for></ul></nav><div style="margin-top: auto; display: flex; gap: 10px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.06); color: #CBD5E1; font-size: 12.5px; line-height: 1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14BBA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>{{ t.protoNote }}</span></div></aside></div><div style="display: flex; flex-direction: column; min-width: 0"><header class="ad-head" style="position: sticky; top: 0; z-index: 30; height: 72px; padding: 0 28px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E2E8F0; backdrop-filter: blur(8px)"><button type="button" class="ad-mtop ad-ib" onClick="{{ toggleMenu }}" aria-expanded="{{ menuAttr }}" aria-label="{{ t.menu }}" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #0B2D5B; align-items: center; justify-content: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><span class="ad-mtop" style="align-items: center"><a href="AdminDashboard.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg class="ad-logo-mark" width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c-4.2 5.4-4.2 13.6 0 21 4.2-7.4 4.2-15.6 0-21z" fill="#14BBA6"></path><path d="M19.5 24.5C13.6 22.6 9 17.4 8.2 9.6c6 1.2 10.2 6.4 11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20.5 24.5c5.9-1.9 10.5-7.1 11.3-14.9-6 1.2-10.2 6.4-11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20 25.5C13 25.8 6.4 22.6 2.4 16.6c6.2-1.3 12.8 2 17.6 8.9z" fill="#0B2D5B"></path><path d="M20 25.5c7 .3 13.6-2.9 17.6-8.9-6.2-1.3-12.8 2-17.6 8.9z" fill="#0B2D5B"></path><rect x="9" y="28" width="22" height="2" rx="1" fill="#0B2D5B"></rect></svg><span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: #0B2D5B">THAI THERAPIST JOBS</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #14BBA6; text-transform: uppercase">{{ t.portal }}</span></span></a></span><span style="flex: 1"></span><div class="ad-lang" role="group" aria-label="Language" style="display: flex; align-items: center; gap: 2px"><button type="button" onClick="{{ setEn }}" aria-pressed="{{ enPressed }}" style="{{ enStyle }}">EN</button><span aria-hidden="true" style="color: #CBD5E1">|</span><button type="button" onClick="{{ setTh }}" aria-pressed="{{ thPressed }}" style="{{ thStyle }}">TH</button></div><div style="position: relative"><button type="button" class="ad-ib" onClick="{{ toggleBell }}" aria-expanded="{{ bellAttr }}" aria-label="{{ t.bell }}" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #0B2D5B; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg><sc-if value="{{ hasBell }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 6px; right: 5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #DC2626; color: #FFFFFF; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">{{ bellN }}</span></sc-if></button><sc-if value="{{ bell }}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="{{ t.bell }}" style="position: absolute; right: 0; top: 52px; z-index: 40; width: 320px; max-width: calc(100vw - 24px); padding: 10px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); box-shadow: 0 18px 44px rgba(15,23,42,0.16); display: flex; flex-direction: column; gap: 4px"><p style="margin: 6px 10px 6px; font-size: 14px; font-weight: 800; color: #0B2D5B">{{ t.bell }}</p><sc-if value="{{ bellHasCos }}" hint-placeholder-val="{{ false }}"><a href="AdminCompanies.dc.html" onClick="{{ goCosPending }}" class="ad-mi" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; text-decoration: none; color: #0F172A; font-size: 14.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"></path></svg>{{ bellCos }}</a></sc-if><sc-if value="{{ bellHasJobs }}" hint-placeholder-val="{{ false }}"><a href="AdminJobs.dc.html" onClick="{{ goJobsPending }}" class="ad-mi" style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; text-decoration: none; color: #0F172A; font-size: 14.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg>{{ bellJobs }}</a></sc-if><sc-if value="{{ bellNone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px; font-size: 14.5px; color: #64748B">{{ t.bellNone }}</p></sc-if></div></sc-if></div><div style="position: relative"><button type="button" class="ad-ib" onClick="{{ toggleAcct }}" aria-expanded="{{ acctAttr }}" aria-haspopup="menu" aria-label="{{ t.acctMenu }}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 6px; border: 0; border-radius: 14px; background: transparent; cursor: pointer; font: inherit"><span style="width: 38px; height: 38px; border-radius: 50%; background: #0B2D5B; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{ meIni }}</span><span class="ad-who" style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><span style="font-size: 14.5px; font-weight: 700; color: #0F172A">{{ meName }}</span><span style="margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: #F0FDFA; color: #0F766E; font-size: 11.5px; font-weight: 800">{{ meRole }}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ acct }}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; right: 0; top: 56px; z-index: 40; width: 300px; max-width: calc(100vw - 24px); padding: 10px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); box-shadow: 0 18px 44px rgba(15,23,42,0.16); display: flex; flex-direction: column; gap: 2px"><div style="padding: 10px 12px 12px; border-bottom: 1px solid #F1F5F9; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px; color: #0F172A">{{ meName }}</strong><span style="font-size: 13.5px; color: #64748B; overflow-wrap: anywhere">{{ meEmail }}</span><span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; color: #0F766E; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>{{ t.twofaOn }}</span><span style="font-size: 12.5px; color: #64748B">{{ lastLogin }}</span></div><a role="menuitem" href="AdminLogin.dc.html" onClick="{{ logout }}" class="ad-mi" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 10px; color: #B91C1C; text-decoration: none; font-size: 15px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"></path></svg>{{ t.logout }}</a></div></sc-if></div></header><main id="main" class="ad-main" style="flex: 1; padding: 28px 32px 56px; box-sizing: border-box; width: 100%; max-width: 1280px"><sc-if value="{{ pAudit }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ list }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><h1 class="ad-h1" style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #0B2D5B">{{ t.aH }}</h1><p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: #475569">{{ t.aSub }}</p></div></div><div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; margin-bottom: 16px; border-radius: 14px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 14px; line-height: 1.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ t.aLock }}</div><section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); overflow: hidden"><div class="ad-filters" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px; border-bottom: 1px solid #F1F5F9"><label style="position: relative; flex: 1; min-width: 220px; max-width: 420px; display: flex"><span aria-hidden="true" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #64748B; display: inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ t.search }}</span><input type="search" class="rg-field" value="{{ q }}" onChange="{{ onQ }}" placeholder="{{ t.aSearch }}" style="width: 100%; height: 44px; padding: 0 14px 0 42px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font: inherit; font-size: 15px; color: #0F172A; box-sizing: border-box"></label><span style="position: relative; display: inline-flex"><select class="rg-field" aria-label="{{ t.colAction }}" onChange="{{ onAct }}" style="height: 44px; padding: 0 38px 0 14px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font: inherit; font-size: 14.5px; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer; max-width: 220px; box-sizing: border-box; width: 100%"><option value="" selected="{{ actAll }}">{{ t.aAllAct }}</option><sc-for list="{{ actOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748B; display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></span><span style="position: relative; display: inline-flex"><select class="rg-field" aria-label="{{ t.colAdmin }}" onChange="{{ onAdm }}" style="height: 44px; padding: 0 38px 0 14px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font: inherit; font-size: 14.5px; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer; max-width: 220px; box-sizing: border-box; width: 100%"><option value="" selected="{{ admAll }}">{{ t.aAllAdm }}</option><sc-for list="{{ admOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748B; display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></span><span style="position: relative; display: inline-flex"><select class="rg-field" aria-label="{{ t.colTType }}" onChange="{{ onTt }}" style="height: 44px; padding: 0 38px 0 14px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font: inherit; font-size: 14.5px; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer; max-width: 220px; box-sizing: border-box; width: 100%"><option value="" selected="{{ ttAll }}">{{ t.aAllType }}</option><sc-for list="{{ ttOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748B; display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></span><span style="position: relative; display: inline-flex"><select class="rg-field" aria-label="{{ t.date }}" onChange="{{ onDt }}" style="height: 44px; padding: 0 38px 0 14px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font: inherit; font-size: 14.5px; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer; max-width: 220px; box-sizing: border-box; width: 100%"><option value="any" selected="{{ dtAny }}">{{ t.any }}</option><option value="today" selected="{{ dtToday }}">{{ t.today }}</option><option value="d7" selected="{{ dt7 }}">{{ t.d7 }}</option><option value="d30" selected="{{ dt30 }}">{{ t.d30 }}</option></select><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748B; display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></span><span style="position: relative; display: inline-flex"><select class="rg-field" aria-label="{{ t.sort }}" onChange="{{ onSort }}" style="height: 44px; padding: 0 38px 0 14px; border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font: inherit; font-size: 14.5px; color: #0F172A; appearance: none; -webkit-appearance: none; cursor: pointer; max-width: 220px; box-sizing: border-box; width: 100%"><option value="new" selected="{{ sortNewSel }}">{{ t.sortNew }}</option><option value="old" selected="{{ sortOldSel }}">{{ t.sortOld }}</option></select><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748B; display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></span></div><sc-if value="{{ pg.has }}" hint-placeholder-val="{{ true }}"><div class="ad-table" style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; min-width: 760px"><thead><tr><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colTime }}</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colAdmin }}</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colAction }}</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colTType }}</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colTarget }}</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colReason }}</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; white-space: nowrap">{{ t.colResult }}</th></tr></thead><tbody><sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><tr class="ad-row"><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums">{{ r.when }}</td><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle">{{ r.admin }}</td><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle"><button type="button" onClick="{{ r.open }}" aria-label="{{ r.label }}" class="ad-link" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer">{{ r.action }}</button></td><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle; color: #475569">{{ r.ttype }}</td><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle"><span style="display: flex; flex-direction: column; gap: 2px"><span>{{ r.target }}</span><code style="font-size: 12.5px; color: #64748B">{{ r.tid }}</code></span></td><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle; color: #475569; max-width: 220px"><span style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ r.reason }}</span></td><td style="padding: 14px 16px; font-size: 14.5px; color: #0F172A; border-bottom: 1px solid #F1F5F9; vertical-align: middle"><span style="{{ r.rBadge }}">{{ r.result }}</span></td></tr></sc-for></tbody></table></div><ul class="ad-cards" style="margin: 0; padding: 12px; list-style: none; flex-direction: column; gap: 10px"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><li style="padding: 16px; border-radius: 14px; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 10px"><strong style="font-size: 15px">{{ r.action }}</strong><span style="{{ r.rBadge }}">{{ r.result }}</span></div><span style="font-size: 14px; color: #334155">{{ r.target }}</span><span style="font-size: 13.5px; color: #64748B">{{ r.admin }} · {{ r.when }}</span><button type="button" class="ad-act" onClick="{{ r.open }}" aria-label="{{ r.label }}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0B2D5B; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; align-self: flex-start"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>{{ t.view }}</button></li></sc-for></ul></sc-if><sc-if value="{{ noRes }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center"><span style="width: 56px; height: 56px; border-radius: 16px; background: #F1F5F9; color: #64748B; display: inline-flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><p style="margin: 0; font-size: 17px; font-weight: 800; color: #0B2D5B">{{ t.emptyA }}</p><p style="margin: 0; max-width: 420px; font-size: 14.5px; color: #64748B">{{ t.noResD }}</p><button type="button" class="ad-out" onClick="{{ clearAll }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; box-sizing: border-box; text-decoration: none; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0B2D5B; margin-top: 6px">{{ t.clear }}</button></div></sc-if><sc-if value="{{ pg.has }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px"><span style="font-size: 14px; color: #64748B">{{ pg.info }}</span><sc-if value="{{ pg.many }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px"><button type="button" onClick="{{ pg.prev }}" disabled="{{ pg.noPrev }}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0B2D5B; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>{{ t.prev }}</button><span style="font-size: 14px; color: #334155; padding: 0 4px">{{ pg.pageText }}</span><button type="button" onClick="{{ pg.nextP }}" disabled="{{ pg.noNext }}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0B2D5B; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap">{{ t.next }}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></sc-if></div></sc-if></section></sc-if><sc-if value="{{ detail }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px; margin-bottom: 10px; border: 0; background: transparent; color: #0B2D5B; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>{{ t.back }}</button><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px"><h1 class="ad-h1" style="margin: 0; font-size: 26px; font-weight: 800; color: #0B2D5B">{{ d.action }}</h1><span style="{{ d.rBadge }}">{{ d.result }}</span></div><div class="ad-det" style="display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 20px; align-items: start"><section style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); padding: 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; color: #0B2D5B"><span style="flex: none; width: 34px; height: 34px; border-radius: 10px; background: #F1F5F9; color: #0B2D5B; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="M3 6h.01M3 12h.01M3 18h.01"></path></svg></span>{{ t.evH }}</h2></div><dl class="ad-dl" style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 24px"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.evId }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere"><code>{{ d.id }}</code></dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colTime }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.when }}</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colAdmin }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.admin }} (<code>{{ d.adminId }}</code>)</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colAction }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.action }} (<code>{{ d.code }}</code>)</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colTType }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.ttype }}</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colTarget }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.target }} (<code>{{ d.tid }}</code>)</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.evPrev }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.prev }}</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.evNext }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.next }}</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colResult }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere">{{ d.result }}</dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.evRef }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere"><code>{{ d.ref }}</code></dd></div><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><dt style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.evIp }}</dt><dd style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A; overflow-wrap: anywhere"><code>{{ d.ip }}</code></dd></div></dl><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #64748B">{{ t.colReason }}</span><p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; font-size: 15px; line-height: 1.55">{{ d.reason }}</p></div></section><div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; gap: 10px; padding: 16px; border-radius: 16px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 14px; line-height: 1.55"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{ t.aLock }}</div><sc-if value="{{ d.hasRec }}" hint-placeholder-val="{{ true }}"><a href="{{ d.recHref }}" onClick="{{ d.recGo }}" class="ad-out" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; box-sizing: border-box; text-decoration: none; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0B2D5B"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>{{ t.evOpen }}</a></sc-if></div></div></sc-if></sc-if></main></div></div><sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 60; display: flex"><div style="width: 290px; max-width: 86vw; height: 100%; background: #0B2D5B; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; overflow-y: auto"><div style="display: flex; align-items: center; justify-content: space-between"><a href="AdminDashboard.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg class="ad-logo-mark" width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c-4.2 5.4-4.2 13.6 0 21 4.2-7.4 4.2-15.6 0-21z" fill="#14BBA6"></path><path d="M19.5 24.5C13.6 22.6 9 17.4 8.2 9.6c6 1.2 10.2 6.4 11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20.5 24.5c5.9-1.9 10.5-7.1 11.3-14.9-6 1.2-10.2 6.4-11.3 14.9z" fill="#14BBA6" opacity="0.7"></path><path d="M20 25.5C13 25.8 6.4 22.6 2.4 16.6c6.2-1.3 12.8 2 17.6 8.9z" fill="#0B2D5B"></path><path d="M20 25.5c7 .3 13.6-2.9 17.6-8.9-6.2-1.3-12.8 2-17.6 8.9z" fill="#0B2D5B"></path><rect x="9" y="28" width="22" height="2" rx="1" fill="#0B2D5B"></rect></svg><span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: #FFFFFF">THAI THERAPIST JOBS</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #14BBA6; text-transform: uppercase">{{ t.portal }}</span></span></a><button type="button" onClick="{{ closeMenu }}" aria-label="{{ t.closeMenu }}" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><nav class="ad-nav" aria-label="{{ t.portal }}"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><li><a href="{{ n.href }}" aria-current="{{ n.cur }}" onClick="{{ closeMenu }}" style="{{ n.style }}"><sc-if value="{{ n.i_dash }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></sc-if><sc-if value="{{ n.i_cos }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"></path></svg></sc-if><sc-if value="{{ n.i_jobs }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg></sc-if><sc-if value="{{ n.i_users }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"></path></svg></sc-if><sc-if value="{{ n.i_audit }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="M3 6h.01M3 12h.01M3 18h.01"></path></svg></sc-if><span style="flex: 1">{{ n.label }}</span><sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; background: #14BBA6; color: #04342C; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{ n.count }}</span></sc-if></a></li></sc-for></ul></nav><div style="margin-top: auto; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.06); color: #CBD5E1; font-size: 12.5px; line-height: 1.5">{{ t.protoNote }}</div></div><button type="button" onClick="{{ closeMenu }}" aria-label="{{ t.closeMenu }}" style="flex: 1; border: 0; background: rgba(15,23,42,0.5); cursor: pointer"></button></div></sc-if><sc-if value="{{ mOpen }}" hint-placeholder-val="{{ false }}"><div class="ad-mwrap" style="position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 20px"><div class="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-mt" style="width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-sizing: border-box; padding: 28px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 30px 80px rgba(15,23,42,0.3); display: flex; flex-direction: column; gap: 16px"><div style="display: flex; justify-content: space-between; gap: 12px"><h2 id="ad-mt" style="margin: 0; font-size: 21px; line-height: 1.3; font-weight: 800; color: #0B2D5B">{{ mTitle }}</h2><button type="button" onClick="{{ closeModal }}" aria-label="{{ t.close }}" style="flex: none; width: 40px; height: 40px; margin: -6px -6px 0 0; border: 0; border-radius: 12px; background: transparent; color: #64748B; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">{{ mSub }}</p><sc-if value="{{ mIsDoc }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><strong style="font-size: 14.5px; color: #0F172A; overflow-wrap: anywhere">{{ mDocName }}</strong></div><fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px"><legend style="margin-bottom: 8px; font-size: 15px; font-weight: 700; color: #0F172A">{{ t.reasonReq }}</legend><sc-for list="{{ mPicks }}" as="p" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{ p.checked }}" onClick="{{ p.pick }}" style="{{ p.style }}"><span aria-hidden="true" style="{{ p.ring }}"></span>{{ p.label }}</button></sc-for></fieldset><sc-if value="{{ mOther }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 700; color: #0F172A">{{ t.accOther }}</span><textarea class="rg-field" value="{{ mReason }}" onChange="{{ onReason }}" maxLength="500" style="{{ mReasonStyle }}; min-height: 84px"></textarea></label></sc-if><sc-if value="{{ mHasDocErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; display: flex; gap: 6px; font-size: 14px; color: #B91C1C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>{{ mDocErr }}</p></sc-if></sc-if><sc-if value="{{ mNeedsReason }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 700; color: #0F172A">{{ t.reasonReq }}<span aria-hidden="true" style="color: #B91C1C"> *</span></span><textarea class="rg-field" value="{{ mReason }}" onChange="{{ onReason }}" placeholder="{{ mPh }}" maxLength="500" aria-invalid="{{ mReasonInv }}" aria-required="true" style="{{ mReasonStyle }}"></textarea></label><div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><sc-if value="{{ mHasReasonErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; display: flex; gap: 6px; font-size: 14px; color: #B91C1C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>{{ mReasonErr }}</p></sc-if><sc-if value="{{ mHasWho }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13.5px; color: #64748B">{{ mWho }}</span></sc-if><span style="margin-left: auto; font-size: 13px; color: #94A3B8">{{ mCount }}</span></div></sc-if><sc-if value="{{ mIsRestore }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 700; color: #0F172A">{{ t.reNote }}</span><textarea class="rg-field" value="{{ mReason }}" onChange="{{ onReason }}" maxLength="500" style="{{ mReasonStyle }}; min-height: 84px"></textarea></label></sc-if><sc-if value="{{ mCheckOn }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{ mCheckAttr }}" onClick="{{ togCheck }}" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; text-align: left; width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; color: #0F172A; cursor: pointer; background: #F8FAFC; border: 1.5px solid #E2E8F0"><span aria-hidden="true" style="{{ mCheckBox }}"><sc-if value="{{ mCheck }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></sc-if></span><span>{{ mCheckText }}</span></button><sc-if value="{{ mHasCheckErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; display: flex; gap: 6px; font-size: 14px; color: #B91C1C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>{{ mCheckErr }}</p></sc-if></sc-if><p style="margin: 0; display: flex; gap: 8px; padding: 12px 14px; border-radius: 12px; background: #F1F5F9; font-size: 13.5px; line-height: 1.5; color: #334155"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B2D5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M8 6h13M8 12h13M8 18h13"></path><path d="M3 6h.01M3 12h.01M3 18h.01"></path></svg>{{ t.logged }}</p><div class="ad-mbtns" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px"><button type="button" class="ad-out" onClick="{{ closeModal }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; box-sizing: border-box; text-decoration: none; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #0B2D5B; height: 48px">{{ t.cancel }}</button><button type="button" onClick="{{ confirmModal }}" aria-busy="{{ mBusy }}" style="{{ mGoStyle }}">{{ mGo }}</button></div></div></div></sc-if></sc-if><sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90; width: calc(100% - 32px); max-width: 460px; display: flex; justify-content: center"><div style="{{ toastStyle }}"><sc-if value="{{ toastOk }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14BBA6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="m5 12 5 5 9-10"></path></svg></sc-if><sc-if value="{{ toastWarn }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg></sc-if><span style="flex: 1">{{ toast }}</span><button type="button" onClick="{{ hideToast }}" aria-label="{{ t.close }}" style="flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1119}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const INIT = {"page": "audit"};
+    this.admFresh = !!INIT.fresh; this.admInit = INIT;
+    let sess = this.admFresh ? { stage: 'ok' } : this.admSession();
+    // sessions end after 30 minutes without activity (simulated here; a real session is checked by the server on every request)
+    if (!this.admFresh && sess && sess.stage === 'ok' && INIT.page !== 'login') {
+      const now = Date.now();
+      if (sess.last && now - sess.last > 30 * 60 * 1000) {
+        this.admAuthEvent('session.expired', 'success', 'No activity for 30 minutes'); this.admSessionWrite(null); sess = null;
+        try { const m = JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {}; m.adm = m.adm || {}; m.adm.notice = 'expired'; window.localStorage.setItem('mt-proto-v1', JSON.stringify(m)); window.location.href = 'AdminLogin.dc.html'; } catch (x) {}
+      } else this.admSessionWrite(Object.assign({}, sess, { last: now }));
+    }
+    const authed = !!(sess && sess.stage === 'ok');
+    let lang = 'th';
+    try { const m = JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {}; if (m.admLang === 'en') lang = 'en'; } catch (x) {}
+    this.state = Object.assign({
+      page: 'dash', lang, authed, step: 'cred', notice: '', email: '', pw: '', showPw: false, code: '', tried: false, credErr: false, codeErr: '', busy: false, cool: 0, resent: false,
+      q: '', f: 'all', sort: 'new', pg: 1, loc: '', dt: 'any', act: '', adm: '', tt: '', tab: 'cands',
+      id: '', modal: '', mReason: '', mPick: -1, mCheck: false, mTried: false, mDoc: null, preview: null, toast: '', toastKind: 'ok',
+      menu: false, acct: false, bell: false, rev: 0
+    }, INIT);
+    if (!this.admFresh && this.state.page !== 'login') {
+      // a link from another admin page can ask for one record to open (dashboard → company, activity → audit event)
+      try { const m = JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {}; const o = m.adm && m.adm.open;
+        if (o && o.page === this.state.page) { this.state.id = o.id; if (o.f) this.state.f = o.f; if (o.tab) this.state.tab = o.tab; delete m.adm.open; window.localStorage.setItem('mt-proto-v1', JSON.stringify(m)); } } catch (x) {}
+    }
+    if (this.state.page === 'login' && !this.admFresh) {
+      try { const m = JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {};
+        if (m.adm && m.adm.notice) { this.state.notice = m.adm.notice; delete m.adm.notice; window.localStorage.setItem('mt-proto-v1', JSON.stringify(m)); } } catch (x) {}
+      if (authed && !this.state.notice) this.state.step = 'ok';
+      else if (sess && sess.stage === '2fa') { this.state.step = '2fa'; this.state.email = sess.email || ''; }
+    }
+  }
+  componentWillUnmount() { clearTimeout(this.tBusy); clearTimeout(this.tToast); clearInterval(this.tCool); clearTimeout(this.tGo); }
+  // ---------- Shared employer job records (Dashboard, Manage Jobs, Post a Job, candidate Job Search) ----------
+  // One list in localStorage 'mt-proto-v1' → emp.jobs. Sample jobs are added once (emp.jobsSeeded) so later
+  // changes (close, reopen, delete, edit) stick. Each job has one id; nothing creates a second copy except Duplicate.
+  jobSamples() {
+    const ADDR = { Tbilisi: '12 Abano Street, Old Tbilisi', Batumi: '7 Rustaveli Avenue, Batumi', Kutaisi: '3 Tsereteli Street, Kutaisi' };
+    const mk = (title, cat, et, city, o) => ({ title, cat: String(cat), etype: String(et), vac: String(o.vac || 1), wp: 0, country: '1', city, addr: ADDR[city],
+      desc: 'Silk Road Wellness Spa is hiring a ' + title + ' for our ' + city + ' spa. You will join an experienced, friendly team in a calm and well-equipped spa, with paid training when you start and stable weekly schedules.',
+      resp: o.resp || ['Provide professional treatments to hotel guests and local clients.', 'Deliver warm, high-quality customer service.', 'Keep treatment rooms clean, calm and well prepared.', 'Follow hygiene and safety standards.'],
+      reqs: o.reqs || ['Previous massage or spa experience.', 'Good communication skills.', 'Ability to work flexible shifts, including weekends.'],
+      exp: o.exp == null ? 2 : o.exp, langs: o.langs || [{ l: 0, p: '1' }], langOther: '', qual: o.qual || '',
+      stype: o.stype == null ? 1 : o.stype, cur: '2', amt: o.amt || '', min: String(o.min || 1600), max: String(o.max || 2400), per: o.per || '3', comm: o.comm || '',
+      days: [0, 1, 2, 3, 4, 5], hours: o.hours || '10:00–20:00, 9 hours a day', shifts: o.shifts || [4], ben: o.ben || [0, 1, 3, 5, 6, 7], benOther: '', deadline: o.deadline || '', qs: o.qs || [] });
+    const S = (id, status, d, x) => Object.assign({ id, status, d, title: d.title, sample: true, apps: 0, newApps: 0, shortlisted: 0, publishedAt: null, closedAt: null, submittedAt: null }, x);
+    return [
+      S('sj1', 'published', mk('Senior Thai Massage Therapist', 0, 0, 'Tbilisi', { vac: 2, exp: 3, min: 2200, max: 3000, deadline: '2027-01-31', langs: [{ l: 0, p: '1' }, { l: 1, p: '2' }], qual: 'Thai massage certificate (Wat Pho or equivalent)', qs: [{ q: 'How many years of massage experience do you have?', type: '0', req: true }] }),
+        { createdAt: [28, 10, 2026], updatedAt: [2, 11, 2026], publishedAt: [2, 11, 2026], apps: 46, newApps: 5, shortlisted: 7 }),
+      S('sj2', 'published', mk('Spa Therapist', 1, 0, 'Batumi', { deadline: '2027-01-15' }), { createdAt: [25, 10, 2026], updatedAt: [28, 10, 2026], publishedAt: [28, 10, 2026], apps: 38, newApps: 4, shortlisted: 5 }),
+      S('sj3', 'published', mk('Hotel Spa Receptionist', 5, 1, 'Tbilisi', { exp: 1, min: 900, max: 1200, reqs: ['Friendly, organised and good with guests.', 'Basic computer skills.', 'Conversational English.'] }), { createdAt: [8, 11, 2026], updatedAt: [10, 11, 2026], publishedAt: [10, 11, 2026], apps: 9, newApps: 1, shortlisted: 1 }),
+      S('sj4', 'published', mk('Foot Reflexology Therapist', 0, 2, 'Kutaisi', { stype: 0, amt: '1700', deadline: '2027-02-28' }), { createdAt: [11, 11, 2026], updatedAt: [12, 11, 2026], publishedAt: [12, 11, 2026], apps: 6, newApps: 2, shortlisted: 1 }),
+      S('sj5', 'published', mk('Aromatherapy Wellness Therapist', 3, 0, 'Tbilisi', {}), { createdAt: [13, 11, 2026], updatedAt: [14, 11, 2026], publishedAt: [14, 11, 2026], apps: 3 }),
+      S('sj6', 'closed', mk('Senior Massage Therapist', 0, 0, 'Batumi', { exp: 3, deadline: '2026-10-31' }), { createdAt: [1, 8, 2026], updatedAt: [31, 9, 2026], publishedAt: [3, 8, 2026], closedAt: [31, 9, 2026], apps: 20, shortlisted: 3 }),
+      S('sj7', 'closed', mk('Spa Manager', 4, 0, 'Tbilisi', { exp: 4, min: 2800, max: 3600, langs: [{ l: 0, p: '2' }] }), { createdAt: [28, 8, 2026], updatedAt: [20, 10, 2026], publishedAt: [1, 9, 2026], closedAt: [20, 10, 2026], apps: 6, shortlisted: 1 }),
+      S('sj8', 'closed', mk('Beauty Therapist', 2, 1, 'Batumi', { deadline: '2026-09-30' }), { createdAt: [2, 7, 2026], updatedAt: [30, 8, 2026], publishedAt: [5, 7, 2026], closedAt: [30, 8, 2026] }),
+      S('sj9', 'pending', mk('Hotel Spa Therapist', 1, 0, 'Tbilisi', { deadline: '2027-02-15' }), { createdAt: [13, 11, 2026], updatedAt: [14, 11, 2026], submittedAt: [14, 11, 2026] }),
+      S('sj10', 'draft', mk('Thai Massage Therapist', 0, 0, 'Tbilisi', {}), { createdAt: [12, 11, 2026], updatedAt: [13, 11, 2026] }),
+      S('sj11', 'draft', mk('Weekend Massage Therapist', 0, 1, 'Batumi', { stype: 2, amt: '18', min: '', max: '', hours: 'Saturday and Sunday, 10:00–19:00' }), { createdAt: [11, 11, 2026], updatedAt: [11, 11, 2026] })
+    ];
+  }
+  jobNorm(j) {
+    const r = Object.assign({ apps: 0, newApps: 0, shortlisted: 0, publishedAt: null, closedAt: null, submittedAt: null }, j);
+    r.d = Object.assign({}, r.d || {});
+    r.title = String(r.d.title || r.title || '').trim();
+    r.createdAt = r.createdAt || r.publishedAt || this.jobToday();
+    r.updatedAt = r.updatedAt || r.publishedAt || r.createdAt;
+    return r;
+  }
+  jobToday() { const n = new Date(2026, 11, 16); return [n.getDate(), n.getMonth(), n.getFullYear()]; }
+  jobTodayIso() { const n = new Date(2026, 11, 16); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); }
+  jobTime(a) { return a && a.length === 3 ? new Date(a[2], a[1], a[0]).getTime() : 0; }
+  // fresh boards use the samples only; live boards read (and seed once) the shared list
+  jobsAll(fresh) {
+    if (fresh) { const cnt = this.jobCounts(this.appSamples()); return this.jobSamples().map((j) => Object.assign(this.jobNorm(j), cnt[j.id] || { apps: 0, newApps: 0, shortlisted: 0 })); }
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; } catch (x) { s = {}; }
+    s.emp = s.emp || {};
+    let list = Array.isArray(s.emp.jobs) ? s.emp.jobs : [];
+    if (!s.emp.jobsSeeded) {
+      const have = {}; list.forEach((j) => { if (j && j.id) have[j.id] = true; });
+      list = list.concat(this.jobSamples().filter((j) => !have[j.id]));
+      s.emp.jobs = list; s.emp.jobsSeeded = true;
+      try { localStorage.setItem('mt-proto-v1', JSON.stringify(s)); } catch (x) {}
+    }
+    const seen = {}, cnt = this.jobCounts(this.appsAll(false));
+    return list.filter((j) => j && j.id && !seen[j.id] && (seen[j.id] = true)).map((j) => Object.assign(this.jobNorm(j), cnt[j.id] || { apps: 0, newApps: 0, shortlisted: 0 }));
+  }
+  // The sample jobs belong to an established (verified) company; a company that is not verified only sees its own jobs.
+  jobsVisible(list, verified) { return verified ? list : list.filter((j) => !j.sample); }
+  jobsWrite(list) {
+    try { const s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; s.emp = s.emp || {}; s.emp.jobs = list; s.emp.jobsSeeded = true; localStorage.setItem('mt-proto-v1', JSON.stringify(s)); } catch (x) {}
+  }
+  jobStats(list) {
+    const c = (st) => list.filter((j) => j.status === st).length, sum = (k) => list.reduce((a, j) => a + (j[k] || 0), 0);
+    return { total: list.length, published: c('published'), draft: c('draft'), closed: c('closed'), pending: c('pending'), apps: sum('apps'), newApps: sum('newApps'), shortlisted: sum('shortlisted') };
+  }
+  jobDeadlinePassed(j) { const dl = String((j.d && j.d.deadline) || '').trim(); return !!dl && dl <= this.jobTodayIso(); }
+  // ---------- Shared application records (Applicants, Employer Dashboard, Manage Jobs counts, Candidate Dashboard) ----------
+  // Status values are the same six used by the candidate: 0 Applied, 1 Under Review, 2 Shortlisted, 3 Interview, 4 Rejected, 5 Hired.
+  // Private employer notes and rejection reasons live only on the employer side of a record (notes, rejectNote) and are never read by candidate pages.
+  appCands() {
+    const C = (id, name, from, city, exp, x) => Object.assign({ id, name, from, city, exp, profile: true, cv: true, hasCv: true,
+      headline: '', spec: [], langs: [], qual: '', history: [], about: '' }, x);
+    const named = [
+      C('c1', 'Anong Srisuk', 0, 'Chiang Mai', 3, { headline: 'Thai massage therapist · 7 years in spas and resorts', spec: [0, 1, 4, 5], langs: ['Thai · Native', 'English · Fluent', 'Georgian · Basic'],
+        qual: 'Thai massage certificate, Wat Pho Traditional Medical School (2017)', about: 'Calm, careful therapist who loves helping guests relax. Experienced with hotel spa guests from many countries.',
+        history: [['Senior Therapist', 'Riverside Thai Spa, Bangkok', '2021 – now'], ['Massage Therapist', 'Lanna Wellness Resort, Chiang Mai', '2017 – 2021']], cvFile: 'Anong_Srisuk_CV.pdf', cvAt: [2, 10, 2026], store: true }),
+      C('c2', 'Maria Santos', 1, 'Cebu', 3, { headline: 'Spa therapist · Swedish and hot stone', spec: [3, 6, 4], langs: ['English · Fluent', 'Tagalog · Native'], qual: 'TESDA Massage Therapy NC II',
+        history: [['Spa Therapist', 'Coral Bay Island Resort, Maldives', '2022 – 2026']], cvFile: 'Maria_Santos_Resume.pdf', cvAt: [20, 10, 2026] }),
+      C('c3', 'Lina Chen', 2, 'Kuala Lumpur', 3, { headline: 'Thai and deep tissue specialist', spec: [0, 2, 5], langs: ['English · Fluent', 'Mandarin · Native', 'Malay · Conversational'], cv: false,
+        history: [['Lead Therapist', 'Orchid Day Spa, Kuala Lumpur', '2019 – now']], cvFile: 'Lina_Chen_CV.pdf' }),
+      C('c4', 'Sofia Garcia', 3, 'Valencia', 1, { profile: false, cv: false, cvFile: 'Sofia_Garcia_CV.pdf' }),
+      C('c5', 'Kanya Boonmee', 0, 'Phuket', 2, { headline: 'Thai and foot massage therapist', spec: [0, 5], langs: ['Thai · Native', 'English · Conversational'], cvFile: 'Kanya_Boonmee_CV.pdf', cvAt: [1, 11, 2026] }),
+      C('c6', 'Nadia Petrova', 4, 'Sofia', 4, { headline: 'Sports and deep tissue massage', spec: [2, 7, 6], langs: ['Bulgarian · Native', 'English · Fluent', 'Russian · Fluent'], hasCv: false,
+        history: [['Massage Therapist', 'Black Sea Wellness Hotel, Varna', '2016 – 2026']] }),
+      C('c7', 'Tamar Kapanadze', 5, 'Tbilisi', 1, { headline: 'Spa receptionist and guest relations', spec: [], langs: ['Georgian · Native', 'English · Fluent', 'Russian · Conversational'], cvFile: 'Tamar_Kapanadze_CV.pdf', cvAt: [10, 11, 2026] }),
+      C('c8', 'Priya Nair', 6, 'Kochi', 3, { headline: 'Ayurvedic and reflexology therapist', spec: [5, 4], langs: ['English · Fluent', 'Malayalam · Native', 'Hindi · Fluent'], cvFile: 'Priya_Nair_CV.docx', cvAt: [12, 11, 2026] }),
+      C('c9', 'Ayu Lestari', 7, 'Bali', 2, { headline: 'Balinese massage and body treatments', spec: [1, 4], langs: ['Indonesian · Native', 'English · Conversational'], cvFile: 'Ayu_Lestari_CV.pdf', cvAt: [3, 11, 2026] }),
+      C('c10', 'Mai Nguyen', 8, 'Da Nang', 1, { headline: 'Aromatherapy and facial treatments', spec: [4], langs: ['Vietnamese · Native', 'English · Conversational'], cv: false, cvFile: 'Mai_Nguyen_CV.pdf' }),
+      C('c11', 'Joy Reyes', 1, 'Manila', 0, { headline: 'Front desk and guest service', langs: ['English · Fluent', 'Tagalog · Native'], hasCv: false }),
+      C('c12', 'Elena Popa', 9, 'Bucharest', 2, { headline: 'Spa operations and team lead', spec: [3, 6], langs: ['Romanian · Native', 'English · Fluent'], cvFile: 'Elena_Popa_CV.pdf', cvAt: [1, 9, 2026] })
+    ];
+    const F = ['Somsri', 'Malee', 'Dao', 'Pim', 'Rosa', 'Grace', 'Ana', 'Nino', 'Mariam', 'Ketevan', 'Siti', 'Dewi', 'Linh', 'Hoa', 'Meera', 'Anjali', 'Olga', 'Irina', 'Elif', 'Zeynep', 'Fatima', 'Leila', 'Carmen', 'Lucia', 'Jasmine', 'Rina', 'Nok', 'Ploy', 'May', 'Bella'];
+    const LN = ['Wongsa', 'Chaiyo', 'Rahman', 'Cruz', 'Bautista', 'Gelashvili', 'Lomidze', 'Putri', 'Tran', 'Pham', 'Sharma', 'Kumar', 'Ivanova', 'Smirnova', 'Yilmaz', 'Demir', 'Haddad', 'Lopez', 'Moreno', 'Saengdee'];
+    const CITY = ['Bangkok', 'Manila', 'Kuala Lumpur', 'Madrid', 'Varna', 'Batumi', 'Mumbai', 'Jakarta', 'Hanoi', 'Cluj', 'Istanbul', 'Kyiv'];
+    const SP = [[0, 1], [3, 6], [2, 7], [4, 5], [0, 5], [1, 4]];
+    for (let i = 0; i < 70; i++) {
+      const fr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][(i * 7) % 12];
+      named.push(C('g' + i, F[i % F.length] + ' ' + LN[(i * 3) % LN.length], fr, CITY[fr], (i * 3 + 1) % 5, { headline: ['Thai massage therapist', 'Spa therapist', 'Massage therapist', 'Wellness therapist'][i % 4],
+        spec: SP[i % SP.length], langs: ['English · ' + ['Basic', 'Conversational', 'Fluent'][i % 3]], profile: i % 7 !== 3, cv: i % 5 !== 2, hasCv: i % 11 !== 4, cvFile: 'CV_' + (i + 1) + '.pdf', cvAt: [1 + (i % 27), 10, 2026] }));
+    }
+    return named;
+  }
+  appSamples() {
+    const COVER = 'Dear Silk Road Wellness Spa team,\n\nI would love to join your spa in Tbilisi. I have seven years of experience in Thai, oil and aromatherapy massage, most recently as a senior therapist in Bangkok.\n\nI am ready to relocate and can start within one month. Thank you for considering my application.\n\nAnong Srisuk';
+    const A = (id, candId, jobId, d, st, x) => Object.assign({ id, candId, jobId, date: d, st, cover: '', answers: [] }, x);
+    const list = [
+      A('ap1', 'c1', 'sj1', [11, 11, 2026], 0, { cover: COVER, answers: [{ q: 'How many years of massage experience do you have?', a: '7 years' }] }),
+      A('ap2', 'c2', 'sj2', [9, 11, 2026], 1, { cover: 'Hello,\n\nI am a spa therapist with four years of resort experience and would be happy to work in Batumi.\n\nBest regards,\nMaria' }),
+      A('ap3', 'c3', 'sj1', [8, 11, 2026], 2, { answers: [{ q: 'How many years of massage experience do you have?', a: 'More than 8 years' }]}),
+      A('ap4', 'c4', 'sj2', [7, 11, 2026], 3),
+      A('ap5', 'c5', 'sj2', [5, 11, 2026], 4),
+      A('ap6', 'c6', 'sj6', [10, 8, 2026], 5),
+      A('ap7', 'c7', 'sj3', [13, 11, 2026], 0, { cover: 'I speak Georgian, English and Russian and have worked at a hotel front desk for two years.' }),
+      A('ap8', 'c8', 'sj4', [14, 11, 2026], 0),
+      A('ap9', 'c9', 'sj1', [6, 11, 2026], 1, { answers: [{ q: 'How many years of massage experience do you have?', a: '3 years' }] }),
+      A('ap10', 'c10', 'sj5', [15, 11, 2026], 1),
+      A('ap11', 'c11', 'sj3', [12, 11, 2026], 1),
+      A('ap12', 'c12', 'sj7', [5, 9, 2026], 5)
+    ];
+    // fill each job up to its sample totals (by status) with generated candidates
+    const Q = { sj1: [5, 14, 7, 4, 16, 0], sj2: [4, 12, 5, 3, 14, 0], sj3: [1, 4, 1, 1, 2, 0], sj4: [2, 2, 1, 0, 1, 0], sj5: [0, 3, 0, 0, 0, 0], sj6: [0, 0, 3, 0, 15, 2], sj7: [0, 0, 1, 0, 4, 1] };
+    // each job's applications fall between its publish date and its last day open (or the latest sample day)
+    const WIN = { sj1: [[20, 10], [15, 11]], sj2: [[28, 10], [14, 11]], sj3: [[10, 11], [15, 11]], sj4: [[12, 11], [15, 11]], sj5: [[14, 11], [15, 11]], sj6: [[3, 8], [30, 9]], sj7: [[1, 9], [19, 10]] };
+    let g = 0, n = 13;
+    Object.keys(Q).forEach((jid) => {
+      const w = WIN[jid], t0 = new Date(2026, w[0][1], w[0][0]).getTime(), t1 = new Date(2026, w[1][1], w[1][0]).getTime(), span = Math.max(1, Math.round((t1 - t0) / 86400000));
+      let k = 0;
+      Q[jid].forEach((want, st) => {
+        let have = list.filter((a) => a.jobId === jid && a.st === st).length;
+        while (have < want) {
+          const back = st === 0 ? (k % 3) : 2 + ((k * 7 + st * 3) % Math.max(1, span - 2));
+          const dt = new Date(t1 - back * 86400000);
+          list.push(A('ap' + n, 'g' + (g % 70), jid, [dt.getDate(), dt.getMonth(), dt.getFullYear()], st));
+          have++; g++; n++; k++;
+        }
+      });
+    });
+    return list;
+  }
+  appsAll(fresh) {
+    if (fresh) return this.appSamples();
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; } catch (x) { s = {}; }
+    s.emp = s.emp || {};
+    let list = Array.isArray(s.emp.apps) ? s.emp.apps : [];
+    if (!s.emp.appsSeeded) {
+      const have = {}; list.forEach((a) => { if (a && a.id) have[a.id] = true; });
+      list = list.concat(this.appSamples().filter((a) => !have[a.id]));
+      s.emp.apps = list; s.emp.appsSeeded = true;
+      try { localStorage.setItem('mt-proto-v1', JSON.stringify(s)); } catch (x) {}
+    }
+    // applications Anong sent from the Job Search prototype to an employer job become records too (one per job)
+    const applied = s.applied || {};
+    Object.keys(applied).forEach((jid) => {
+      if (!/^(sj|pj)/.test(jid) || list.some((a) => a.candId === 'c1' && a.jobId === jid)) return;
+      const p = String(applied[jid]).split('-');
+      list = list.concat([{ id: 'apu-' + jid, candId: 'c1', jobId: jid, date: p.length === 3 ? [+p[2], +p[1] - 1, +p[0]] : this.jobToday(), st: 0, cover: '', answers: [] }]);
+    });
+    const seen = {};
+    return list.filter((a) => a && a.id && !seen[a.id] && (seen[a.id] = true));
+  }
+  appsWrite(list) {
+    try { const s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; s.emp = s.emp || {}; s.emp.apps = list; s.emp.appsSeeded = true; localStorage.setItem('mt-proto-v1', JSON.stringify(s)); } catch (x) {}
+  }
+  // Anong's privacy comes from her Account Settings (set.pv); other candidates use their sample settings
+  appCand(id, fresh) {
+    const c = this.appCands().find((x) => x.id === id);
+    if (!c) return null;
+    if (c.store && !fresh) {
+      let s = {}; try { s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; } catch (x) {}
+      const pv = (s.set && s.set.pv) || {};
+      const o = Object.assign({}, c, { profile: !!pv.profile, cv: !!pv.cv });
+      // her saved profile (My Profile) replaces the sample details, so both sides show the same information
+      const p = s.cand && s.cand.p;
+      if (p && typeof p === 'object') {
+        const t = (x) => String(x == null ? '' : x).trim();
+        const FR = ['Thailand', 'Philippines', 'Malaysia', 'Spain', 'Bulgaria', 'Georgia', 'India', 'Indonesia', 'Vietnam', 'Romania', 'Turkey', 'Ukraine'];
+        const LV = ['Basic', 'Intermediate', 'Upper-Intermediate', 'Advanced', 'Fluent', 'Native'];
+        const yr = (m) => (m ? String(m).split('-')[0] : '');
+        const name = (t(p.first) + ' ' + t(p.last)).trim();
+        if (name) o.name = name;
+        if (t(p.city)) o.city = t(p.city);
+        const fi = FR.indexOf(p.cur); if (fi >= 0) o.from = fi;
+        if (p.years !== '' && p.years != null && !isNaN(+p.years)) o.exp = +p.years;
+        o.headline = t(p.title);
+        o.about = t(p.summary);
+        o.spec = (Array.isArray(p.spec) ? p.spec : []).filter((i) => i >= 0 && i <= 7);
+        o.langs = (Array.isArray(p.langs) ? p.langs : []).filter((r) => t(r.lang)).map((r) => t(r.lang) + (LV[r.level] ? ' · ' + LV[r.level] : ''));
+        o.qual = (Array.isArray(p.certs) ? p.certs : []).filter((x) => t(x.name)).map((x) => t(x.name) + (t(x.org) ? ', ' + t(x.org) : '') + (t(x.year) ? ' (' + t(x.year) + ')' : '')).join('; ');
+        o.history = p.noExp ? [] : (Array.isArray(p.exps) ? p.exps : []).filter((x) => t(x.position) || t(x.company)).map((x) => [t(x.position), [t(x.company), t(x.city)].filter(Boolean).join(', '), yr(x.start) + ' – ' + (x.current ? 'now' : yr(x.end))]);
+        o.hasCv = !!(p.cv && p.cv.done);
+        if (p.cv && p.cv.done) o.cvFile = p.cv.name;
+      }
+      return o;
+    }
+    return c;
+  }
+  // job counts are always calculated from the application records
+  jobCounts(apps) {
+    const m = {};
+    apps.forEach((a) => { const o = m[a.jobId] || (m[a.jobId] = { apps: 0, newApps: 0, shortlisted: 0 }); o.apps++; if (a.st === 0) o.newApps++; if (a.st === 2) o.shortlisted++; });
+    return m;
+  }
+  // Allowed next statuses (same six as the candidate side). Hired is final.
+  appNext(st) { return [[1, 2, 4], [2, 3, 4], [3, 5, 4], [5, 4, 1], [1], []][st] || []; }
+  // One place for status changes: checks the move is allowed, updates the shared record and leaves the candidate a notification.
+  appSetStatus(list, id, to, fresh) {
+    const a = list.find((x) => x.id === id);
+    if (!a || this.appNext(a.st).indexOf(to) < 0) return null;
+    const from = a.st, at = this.jobToday();
+    const next = list.map((x) => (x.id === id ? Object.assign({}, x, { st: to, updatedAt: at }) : x));
+    if (!fresh) {
+      this.appsWrite(next);
+      try {
+        const s = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {};
+        const n = Array.isArray(s.candNotifs) ? s.candNotifs : [];
+        n.unshift({ id: 'sn' + Date.now().toString(36) + n.length, candId: a.candId, appId: id, jobId: a.jobId, from, st: to, at });
+        s.candNotifs = n.slice(0, 30);
+        localStorage.setItem('mt-proto-v1', JSON.stringify(s));
+      } catch (x) {}
+    }
+    return next;
+  }
+  // ---------- Admin data (one store, shared with the employer and candidate pages: localStorage 'mt-proto-v1') ----------
+  // Silk Road Wellness Spa, its jobs and Anong Srisuk are the same records the employer and candidate pages use (emp.*, cand, set).
+  // Other companies, their jobs, other candidates and the audit trail live in adm.*. Nothing here deletes a record:
+  // actions change a status and append one audit event. The prototype only simulates server checks and immutability.
+  // Boards on the canvas (fresh) keep their data in memory, so clicking around a board never changes the shared store.
+  admLoad() {
+    if (this.admFresh) { if (!this.admMem) this.admMem = this.admFreshStore(); return JSON.parse(JSON.stringify(this.admMem)); }
+    try { return JSON.parse(window.localStorage.getItem('mt-proto-v1') || '{}') || {}; } catch (x) { return {}; }
+  }
+  admSave(s) { if (this.admFresh) { this.admMem = JSON.parse(JSON.stringify(s)); return; } try { window.localStorage.setItem('mt-proto-v1', JSON.stringify(s)); } catch (x) {} }
+  admFreshStore() {
+    const I = this.admInit || {};
+    const o = { emp: { ver: I.silkVer || { status: 'pending', submittedAt: [16, 11, 2026], sentDocs: [{ t: 'reg', f: 1 }, { t: 'permit', f: 1 }] } }, set: { pv: { profile: true, cv: false } }, pPct: 85,
+      adm: Object.assign(this.admSeedData(), { session: { stage: 'ok', at: [16, 11, 2026, 9, 2] } }) };
+    if (I.emptyQueue) {
+      // board: nothing waiting for review
+      o.emp.ver = { status: 'verified', submittedAt: [14, 11, 2026], reviewedAt: [15, 11, 2026], sentDocs: [{ t: 'reg', f: 1 }] };
+      o.adm.cos.forEach((c) => { if (c.status === 'pending') { c.status = 'verified'; c.reviewedAt = [16, 11, 2026]; } });
+      o.adm.jobs.forEach((j) => { if (j.status === 'pending') { j.status = 'published'; j.reviewedAt = [16, 11, 2026]; } });
+      this.admJobsRaw(o); o.emp.jobs.forEach((j) => { if (j.status === 'pending') { j.status = 'published'; j.publishedAt = [16, 11, 2026]; j.reviewedAt = [16, 11, 2026]; } });
+    }
+    return o;
+  }
+  // Silk Road's job list in the store (seeded once, like the employer pages do)
+  admJobsRaw(s) {
+    s.emp = s.emp || {};
+    if (!s.emp.jobsSeeded) {
+      const have = {}; (s.emp.jobs || []).forEach((j) => { if (j && j.id) have[j.id] = true; });
+      s.emp.jobs = (s.emp.jobs || []).concat(this.jobSamples().filter((j) => !have[j.id])); s.emp.jobsSeeded = true;
+    }
+    const cnt = this.jobCounts(this.appSamples()), seen = {};
+    return s.emp.jobs.filter((j) => j && j.id && !seen[j.id] && (seen[j.id] = true)).map((j) => Object.assign(this.jobNorm(j), cnt[j.id] || { apps: 0 }));
+  }
+  admEmpContact(s) {
+    const e = s.emp || {}, r = e.reg || {}, a = e.acct || {};
+    const nm = String(r.name || '').trim().split(/\s+/).filter(Boolean);
+    const first = a.first || (nm.length ? nm[0] : 'Nino'), last = a.last != null ? a.last : (nm.length > 1 ? nm.slice(1).join(' ') : (nm.length ? '' : 'Beridze'));
+    return { name: [first, last].filter((x) => String(x || '').trim()).join(' '), email: a.email || String(r.email || '').trim() || 'nino@silkroadspa.ge', createdAt: a.createdAt || [2, 8, 2026] };
+  }
+  admMe() { return { id: 'adm-01', name: 'Natalia Gelashvili', email: 'natalia.g@thaitherapistjobs.example', role: 'Platform Admin' }; }
+  admSeedData() {
+    const D = (d, m) => [d, m, 2026];
+    const doc = (id, kind, name, type, size, at) => ({ id, kind, name, type, size, at });
+    const C = (id, name, contact, email, btype, country, city, addr, web, status, x) => Object.assign({ id, name, contact, email, btype, country, city, addr, web, status,
+      submittedAt: null, reviewedAt: null, reason: '', regAt: D(1, 9), acct: 'active', suspReason: '', docs: [], jobs: 0, applications: 0 }, x);
+    const cos = [
+      C('co-lotus', 'Lotus Garden Spa', 'Aisha Rahman', 'aisha@lotusgardenspa.example', 1, 'United Arab Emirates', 'Dubai', 'Unit 14, Jumeirah Beach Road, Dubai', 'lotusgardenspa.example', 'pending',
+        { submittedAt: D(14, 11), regAt: D(9, 11), docs: [doc('doc-lotus-1', 'reg', 'Trade_Licence_Lotus_Garden_Spa.pdf', 'PDF', '1.8 MB', D(14, 11)), doc('doc-lotus-2', 'extra', 'Municipality_Permit.jpg', 'JPG', '640 KB', D(14, 11))] }),
+      C('co-baltic', 'Baltic Amber Wellness', 'Laura Ozola', 'laura@balticamber.example', 0, 'Latvia', 'Riga', '21 Elizabetes iela, Riga', '', 'pending',
+        { submittedAt: D(15, 11), regAt: D(12, 11), docs: [doc('doc-baltic-1', 'reg', 'Company_Register_Extract_Baltic_Amber.pdf', 'PDF', '920 KB', D(15, 11))] }),
+      C('co-blue', 'Blue Orchid Wellness', 'Wei Ling Tan', 'weiling@blueorchid.example', 0, 'Singapore', 'Singapore', '8 Orchard Turn, #04-12, Singapore', 'blueorchid.example', 'pending',
+        { submittedAt: D(16, 11), regAt: D(15, 11), docs: [doc('doc-blue-1', 'reg', 'ACRA_Business_Profile_Blue_Orchid.pdf', 'PDF', '410 KB', D(16, 11))] }),
+      C('co-azure', 'Azure Bay Resort Spa', 'Kittipong Srisawat', 'kittipong@azurebay.example', 2, 'Thailand', 'Phuket', '99 Kata Road, Karon, Phuket', 'azurebay.example', 'pending',
+        { submittedAt: D(11, 11), regAt: D(4, 11), docs: [doc('doc-azure-1', 'reg', 'DBD_Company_Certificate_Azure_Bay.pdf', 'PDF', '1.2 MB', D(11, 11)), doc('doc-azure-2', 'extra', 'Hotel_Licence.pdf', 'PDF', '780 KB', D(11, 11))] }),
+      C('co-siam', 'Siam Wellness Group', 'Pornthip Rattana', 'pornthip@siamwellness.example', 1, 'Thailand', 'Bangkok', '55 Sukhumvit Soi 24, Bangkok', 'siamwellness.example', 'verified',
+        { submittedAt: D(2, 9), reviewedAt: D(3, 9), regAt: D(28, 8), jobs: 6, applications: 214, docs: [doc('doc-siam-1', 'reg', 'DBD_Certificate_Siam_Wellness.pdf', 'PDF', '1.1 MB', D(2, 9))] }),
+      C('co-golden', 'Golden Lotus Day Spa', 'Hamad Al-Kuwari', 'hamad@goldenlotus.example', 1, 'Qatar', 'Doha', 'Al Sadd Street, Building 41, Doha', '', 'verified',
+        { submittedAt: D(10, 9), reviewedAt: D(11, 9), regAt: D(6, 9), jobs: 3, applications: 88, docs: [doc('doc-golden-1', 'reg', 'Commercial_Registration_Golden_Lotus.pdf', 'PDF', '870 KB', D(10, 9))] }),
+      C('co-nordic', 'Nordic Calm Spa', 'Ingrid Larsen', 'ingrid@nordiccalm.example', 1, 'Norway', 'Oslo', 'Karl Johans gate 12, Oslo', 'nordiccalm.example', 'verified',
+        { submittedAt: D(1, 10), reviewedAt: D(2, 10), regAt: D(25, 9), jobs: 2, applications: 41, docs: [doc('doc-nordic-1', 'reg', 'Bronnoysund_Registration_Nordic_Calm.pdf', 'PDF', '350 KB', D(1, 10))] }),
+      C('co-desert', 'Desert Rose Spa', 'Omar Haddad', 'omar@desertrosespa.example', 2, 'United Arab Emirates', 'Abu Dhabi', 'Corniche Road West, Abu Dhabi', 'desertrosespa.example', 'verified',
+        { submittedAt: D(20, 9), reviewedAt: D(22, 9), regAt: D(18, 9), jobs: 4, applications: 97, docs: [doc('doc-desert-1', 'reg', 'Trade_Licence_Desert_Rose.pdf', 'PDF', '1.5 MB', D(20, 9))] }),
+      C('co-thermal', 'Old Town Thermal Baths', 'Giorgi Tsiklauri', 'giorgi@oldtownbaths.example', 0, 'Georgia', 'Tbilisi', '4 Abano Street, Tbilisi', '', 'rejected',
+        { submittedAt: D(1, 11), reviewedAt: D(2, 11), regAt: D(28, 10), reason: 'The registration certificate is expired (valid until 2024). Please upload a current extract from the Public Registry.',
+          docs: [doc('doc-thermal-1', 'reg', 'Registry_Extract_2023.pdf', 'PDF', '300 KB', D(1, 11))] }),
+      C('co-pearl', 'Pearl Coast Spa', 'Salim Al-Balushi', 'salim@pearlcoast.example', 1, 'Oman', 'Muscat', 'Shatti Al Qurum, Way 2601, Muscat', '', 'moreinfo',
+        { submittedAt: D(5, 11), reviewedAt: D(7, 11), regAt: D(3, 11), reason: 'Please add the municipality operating permit for the spa premises. The trade licence alone is not enough.',
+          docs: [doc('doc-pearl-1', 'reg', 'Trade_Licence_Pearl_Coast.pdf', 'PDF', '1.0 MB', D(5, 11))] }),
+      C('co-harmony', 'Harmony Hands Massage', 'Lena Vogel', 'lena@harmonyhands.example', 3, 'Germany', 'Berlin', 'Kastanienallee 30, Berlin', '', 'none', { regAt: D(13, 11) }),
+      C('co-bali', 'Ubud Spirit Spa', 'Made Wirawan', 'made@ubudspirit.example', 0, 'Indonesia', 'Bali', 'Jalan Monkey Forest 18, Ubud', '', 'verified',
+        { submittedAt: D(14, 8), reviewedAt: D(15, 8), regAt: D(10, 8), acct: 'suspended', suspReason: 'Repeated reports that advertised salaries were not paid. Account suspended while we investigate.', jobs: 1, applications: 23,
+          docs: [doc('doc-bali-1', 'reg', 'NIB_Business_Licence_Ubud_Spirit.pdf', 'PDF', '700 KB', D(14, 8))] })
+    ];
+    const J = (id, coId, title, cat, etype, city, country, salary, status, x) => Object.assign({ id, coId, title, cat, etype, city, country, salary, status,
+      submittedAt: D(15, 11), reviewedAt: null, reason: '', hours: '10:00–20:00, 6 days a week', benefits: ['Accommodation', 'Meals', 'Paid training'],
+      desc: 'We are looking for a friendly, professional ' + title.toLowerCase() + ' to join our team. You will give high-quality treatments to guests and help keep our spa calm, clean and welcoming.',
+      reqs: ['At least 2 years of spa or massage experience.', 'Good spoken English.', 'Valid massage or spa certificate.'], deadline: '2027-01-31', apply: 'Profile + CV required' }, x);
+    const jobs = [
+      J('aj-siam-1', 'co-siam', 'Thai Massage Therapist', 'Massage therapist', 'Full-time', 'Bangkok', 'Thailand', 'THB 25,000–35,000 / month', 'pending', { submittedAt: D(15, 11) }),
+      J('aj-siam-2', 'co-siam', 'Spa Supervisor', 'Spa manager', 'Full-time', 'Bangkok', 'Thailand', 'THB 40,000–48,000 / month', 'published', { submittedAt: D(20, 10), reviewedAt: D(21, 10) }),
+      J('aj-golden-1', 'co-golden', 'Hammam & Massage Therapist', 'Spa therapist', 'Full-time', 'Doha', 'Qatar', 'QAR 4,500–5,500 / month', 'pending', { submittedAt: D(16, 11) }),
+      J('aj-desert-1', 'co-desert', 'Senior Thai Massage Therapist', 'Massage therapist', 'Full-time', 'Abu Dhabi', 'United Arab Emirates', 'AED 6,000–7,500 / month', 'pending', { submittedAt: D(14, 11) }),
+      J('aj-nordic-1', 'co-nordic', 'Massage Therapist (Seasonal)', 'Massage therapist', 'Contract', 'Oslo', 'Norway', 'NOK 34,000 / month', 'changes',
+        { submittedAt: D(9, 11), reviewedAt: D(10, 11), reason: 'Please state the contract length and whether housing is provided. “Seasonal” alone is not clear for applicants abroad.' }),
+      J('aj-desert-2', 'co-desert', 'Spa Receptionist', 'Receptionist', 'Full-time', 'Abu Dhabi', 'United Arab Emirates', 'AED 4,000 / month', 'published', { submittedAt: D(1, 11), reviewedAt: D(2, 11) }),
+      J('aj-golden-2', 'co-golden', 'Therapist — no experience needed, earn $5,000 a week', 'Massage therapist', 'Part-time', 'Doha', 'Qatar', 'USD 5,000 / week', 'rejected',
+        { submittedAt: D(28, 10), reviewedAt: D(29, 10), reason: 'The salary is not realistic for this role and the title is misleading. Please post the real pay and job title.' }),
+      J('aj-lotus-1', 'co-lotus', 'Moroccan Bath Therapist', 'Spa therapist', 'Full-time', 'Dubai', 'United Arab Emirates', 'AED 5,000–6,000 / month', 'pending', { submittedAt: D(15, 11) }),
+      J('aj-bali-1', 'co-bali', 'Balinese Massage Therapist', 'Massage therapist', 'Full-time', 'Bali', 'Indonesia', 'IDR 8,000,000 / month', 'published', { submittedAt: D(16, 8), reviewedAt: D(16, 8) })
+    ];
+    const P = (id, name, email, regAt, pct, profile, cv, x) => Object.assign({ id, name, email, regAt, pct, profile, cv, acct: 'active', suspReason: '', country: '' }, x);
+    const cands = [
+      P('c2', 'Maria Santos', 'maria.santos@mail.example', D(18, 9), 100, true, true, { country: 'Philippines' }),
+      P('c3', 'Lina Chen', 'lina.chen@mail.example', D(22, 9), 92, true, false, { country: 'Malaysia' }),
+      P('c4', 'Sofia Garcia', 'sofia.g@mail.example', D(30, 9), 45, false, false, { country: 'Spain' }),
+      P('c5', 'Kanya Boonmee', 'kanya.b@mail.example', D(4, 10), 88, true, true, { country: 'Thailand' }),
+      P('c6', 'Nadia Petrova', 'nadia.p@mail.example', D(6, 10), 76, true, true, { country: 'Bulgaria' }),
+      P('c7', 'Tamar Kapanadze', 'tamar.k@mail.example', D(9, 10), 100, true, true, { country: 'Georgia' }),
+      P('c8', 'Priya Nair', 'priya.nair@mail.example', D(12, 10), 95, true, true, { country: 'India' }),
+      P('c9', 'Ayu Lestari', 'ayu.l@mail.example', D(20, 10), 70, true, true, { country: 'Indonesia' }),
+      P('c10', 'Mai Nguyen', 'mai.nguyen@mail.example', D(25, 10), 64, true, false, { country: 'Vietnam' }),
+      P('c11', 'Joy Reyes', 'joy.reyes@mail.example', D(2, 11), 35, false, false, { country: 'Philippines' }),
+      P('c12', 'Elena Popa', 'elena.popa@mail.example', D(5, 11), 90, true, true, { country: 'Romania' }),
+      P('c13', 'Dao Saengdee', 'dao.s@mail.example', D(10, 11), 20, false, false, { country: 'Thailand', acct: 'suspended', suspReason: 'Profile used fake photos and copied work history from another candidate.' }),
+      P('c14', 'Grace Bautista', 'grace.b@mail.example', D(14, 11), 58, true, false, { country: 'Philippines' }),
+      P('c15', 'Olga Ivanova', 'olga.i@mail.example', D(15, 11), 82, true, true, { country: 'Ukraine' })
+    ];
+    const ev = (n, at, admin, action, ttype, tid, tname, reason, prev, next, x) => Object.assign({ id: 'EVT-2026-' + String(n).padStart(5, '0'), at, admin, action, ttype, tid, tname, reason, prev, next, result: 'success', ip: '10.0.4.' + (20 + n % 30) }, x);
+    const T2 = 'Tornike Abashidze';
+    const audit = [
+      ev(1001, [15, 7, 2026, 9, 12], T2, 'company.approve', 'company', 'co-bali', 'Ubud Spirit Spa', 'Documents checked against the NIB register.', 'pending', 'verified'),
+      ev(1002, [3, 8, 2026, 10, 4], T2, 'company.approve', 'company', 'co-siam', 'Siam Wellness Group', 'DBD certificate matches company details.', 'pending', 'verified'),
+      ev(1003, [11, 8, 2026, 14, 40], 'Natalia Gelashvili', 'company.approve', 'company', 'co-golden', 'Golden Lotus Day Spa', 'Commercial registration valid until 2028.', 'pending', 'verified'),
+      ev(1004, [22, 8, 2026, 11, 2], T2, 'company.approve', 'company', 'co-desert', 'Desert Rose Spa', 'Trade licence verified.', 'pending', 'verified'),
+      ev(1005, [2, 9, 2026, 16, 25], 'Natalia Gelashvili', 'company.approve', 'company', 'co-nordic', 'Nordic Calm Spa', 'Registry entry confirmed.', 'pending', 'verified'),
+      ev(1006, [29, 9, 2026, 13, 18], T2, 'job.reject', 'job', 'aj-golden-2', 'Therapist — no experience needed, earn $5,000 a week', 'The salary is not realistic for this role and the title is misleading. Please post the real pay and job title.', 'pending', 'rejected'),
+      ev(1007, [2, 10, 2026, 9, 51], T2, 'doc.view', 'document', 'doc-thermal-1', 'Registry_Extract_2023.pdf · Old Town Thermal Baths', 'Checking registration validity', '', '', { ref: 'co-thermal' }),
+      ev(1008, [2, 10, 2026, 9, 58], T2, 'company.reject', 'company', 'co-thermal', 'Old Town Thermal Baths', 'The registration certificate is expired (valid until 2024). Please upload a current extract from the Public Registry.', 'pending', 'rejected'),
+      ev(1009, [7, 10, 2026, 15, 33], 'Natalia Gelashvili', 'company.more', 'company', 'co-pearl', 'Pearl Coast Spa', 'Please add the municipality operating permit for the spa premises. The trade licence alone is not enough.', 'pending', 'moreinfo'),
+      ev(1010, [10, 10, 2026, 10, 12], 'Natalia Gelashvili', 'job.changes', 'job', 'aj-nordic-1', 'Massage Therapist (Seasonal)', 'Please state the contract length and whether housing is provided. “Seasonal” alone is not clear for applicants abroad.', 'pending', 'changes'),
+      ev(1011, [12, 10, 2026, 17, 5], T2, 'employer.suspend', 'employer', 'co-bali', 'Ubud Spirit Spa', 'Repeated reports that advertised salaries were not paid. Account suspended while we investigate.', 'active', 'suspended'),
+      ev(1012, [15, 10, 2026, 11, 47], 'Natalia Gelashvili', 'candidate.suspend', 'candidate', 'c13', 'Dao Saengdee', 'Profile used fake photos and copied work history from another candidate.', 'active', 'suspended'),
+      ev(1013, [16, 11, 2026, 8, 58], 'Natalia Gelashvili', 'login.success', 'session', 'adm-01', 'Natalia Gelashvili', '', '', '', {}),
+      ev(1014, [16, 11, 2026, 8, 59], 'Natalia Gelashvili', '2fa.success', 'session', 'adm-01', 'Natalia Gelashvili', '', '', '', {})
+    ];
+    return { seeded: true, cos, jobs, cands, audit, seq: 1014, clock: [16, 11, 2026, 9, 2] };
+  }
+  // The store with adm.* filled in once. A fresh board gets the samples without touching the store.
+  admState() {
+    const s = this.admLoad();
+    if (!s.adm || !s.adm.seeded) { s.adm = Object.assign(this.admSeedData(), s.adm && s.adm.session ? { session: s.adm.session } : {}); this.admSave(s); }
+    return s;
+  }
+  admNow(s) {
+    const c = (s.adm.clock || [16, 11, 2026, 9, 2]).slice();
+    c[4] += 1 + (s.adm.seq % 3); while (c[4] >= 60) { c[4] -= 60; c[3] += 1; }
+    if (c[3] > 23) c[3] = 23;
+    s.adm.clock = c; return c;
+  }
+  // Append one audit event. There is no function that edits or removes one.
+  admLog(s, e) {
+    s.adm.seq = (s.adm.seq || 1014) + 1;
+    const me = this.admMe();
+    const ev = Object.assign({ id: 'EVT-2026-' + String(s.adm.seq).padStart(5, '0'), at: this.admNow(s), admin: me.name, result: 'success', reason: '', prev: '', next: '', ip: '10.0.4.27' }, e);
+    s.adm.audit = (s.adm.audit || []).concat([Object.freeze(ev)]);
+    return ev;
+  }
+  // ---------- read models ----------
+  admSilk(s) {
+    const e = s.emp || {}, d = (e.company && e.company.d) || {}, v = e.ver || {}, a = this.admEmpContact(s);
+    let st = v.status || 'none'; if (st === 'draft' || st === 'resubmit') st = 'none';
+    const DOCN = { reg: 'Business_Registration_Certificate.pdf', tax: 'Tax_Registration.pdf', permit: 'Operating_Permit.pdf', other: 'Supporting_Document.pdf' };
+    const docs = (Array.isArray(v.sentDocs) ? v.sentDocs : []).map((x, i) => ({ id: 'doc-silk-' + (i + 1), kind: x.t === 'reg' ? 'reg' : 'extra', name: x.name || DOCN[x.t] || ('Supporting_Document_' + i + '.pdf'),
+      type: 'PDF', size: x.t === 'reg' ? '1.3 MB' : '540 KB', at: v.submittedAt || null }));
+    const jobs = this.admJobsRaw(s), apps = jobs.reduce((n, j) => n + (j.apps || 0), 0);
+    const CO = ['Thailand', 'Georgia', 'United Arab Emirates', 'Qatar', 'Saudi Arabia', 'Bahrain', 'Oman', 'Maldives', 'Malaysia', 'Singapore', 'Turkey', 'Other'];
+    const BT = { 0: 0, 1: 1, 2: 2, 3: 3 };
+    return { id: 'co-silk', live: true, name: String(d.name || 'Silk Road Wellness Spa').trim(), contact: a.name, email: a.email,
+      btype: BT[d.btype] != null ? BT[d.btype] : 0, country: d.country !== undefined && d.country !== '' ? (CO[+d.country] || 'Georgia') : 'Georgia', city: String(d.city || 'Tbilisi'),
+      addr: String(d.addr || '12 Abano Street, Old Tbilisi'), web: String(d.web || '').replace(/^https?:\/\//, ''), status: st, submittedAt: v.submittedAt || null, reviewedAt: v.reviewedAt || null,
+      reason: st === 'rejected' ? (v.rejText || '') : st === 'moreinfo' ? (v.reqText || '') : '', regAt: a.createdAt,
+      acct: e.susp ? 'suspended' : 'active', suspReason: e.susp ? e.susp.reason : '', docs,
+      jobs: jobs.filter((j) => j.status === 'published').length, applications: apps };
+  }
+  admCompanies(s) { return [this.admSilk(s)].concat(s.adm.cos.map((c) => Object.assign({}, c))); }
+  admJobs(s) {
+    const CAT = ['Massage therapist', 'Spa therapist', 'Beauty therapist', 'Wellness therapist', 'Spa manager', 'Receptionist', 'Other'];
+    const ET = ['Full-time', 'Part-time', 'Contract', 'Temporary'];
+    const CUR = ['USD', 'EUR', 'GEL', 'GBP', 'AED', 'SAR', 'THB'], PER = ['hour', 'day', 'week', 'month'];
+    const BEN = ['Accommodation', 'Meals', 'Transport', 'Visa support', 'Health insurance', 'Paid leave', 'Paid training', 'Tips / service charge'];
+    const mine = this.admJobsRaw(s).filter((j) => ['pending', 'published', 'rejected', 'changes', 'closed'].indexOf(j.status) >= 0).map((j) => {
+      const d = j.d || {};
+      const sal = d.stype === 1 ? (CUR[+d.cur] || '') + ' ' + d.min + '–' + d.max + ' / ' + (PER[+d.per] || 'month') : d.stype === 0 ? (CUR[+d.cur] || '') + ' ' + d.amt + ' / ' + (PER[+d.per] || 'month') : 'Not stated';
+      return { id: j.id, coId: 'co-silk', live: true, title: j.title, cat: CAT[+d.cat] || 'Other', etype: ET[+d.etype] || 'Full-time', city: d.city || '', country: 'Georgia', salary: sal.trim(),
+        status: j.status, submittedAt: j.submittedAt || j.publishedAt || j.updatedAt, reviewedAt: j.reviewedAt || null, reason: j.reviewReason || '', hours: d.hours || '',
+        benefits: (d.ben || []).map((i) => BEN[i]).filter(Boolean), desc: d.desc || '', reqs: d.reqs || [], deadline: d.deadline || '', apply: (d.qs || []).length ? 'Profile + screening questions' : 'Profile + CV',
+        apps: j.apps || 0 };
+    });
+    return mine.concat(s.adm.jobs.map((j) => Object.assign({}, j)));
+  }
+  admCands(s) {
+    const set = s.set || {}, pv = set.pv || {}, p = (s.cand && s.cand.p) || {};
+    const name = ((p.first || 'Anong') + ' ' + (p.last || 'Srisuk')).trim();
+    const anong = { id: 'c1', live: true, name, email: 'anong.srisuk@mail.example', regAt: [20, 8, 2026], pct: typeof s.pPct === 'number' ? s.pPct : 85,
+      profile: !!pv.profile, cv: !!pv.cv, acct: s.candSusp ? 'suspended' : 'active', suspReason: s.candSusp ? s.candSusp.reason : '', country: p.cur || 'Thailand' };
+    return [anong].concat(s.adm.cands.map((c) => Object.assign({}, c)));
+  }
+  admCounts(s) {
+    const cos = this.admCompanies(s), jobs = this.admJobs(s), cands = this.admCands(s);
+    return { cands: cands.length, emps: cos.length, coPending: cos.filter((c) => c.status === 'pending').length, jobPending: jobs.filter((j) => j.status === 'pending').length };
+  }
+  // ---------- actions (each one changes one record and appends one audit event) ----------
+  admCompanyAction(id, kind, reason) {
+    const s = this.admState();
+    const t = this.jobToday(), r = String(reason || '').trim();
+    if (kind !== 'approve' && !r) return { ok: false, err: 'reason' };
+    const next = kind === 'approve' ? 'verified' : kind === 'reject' ? 'rejected' : 'moreinfo';
+    let prev = '', name = '';
+    if (id === 'co-silk') {
+      s.emp = s.emp || {}; const v = Object.assign({}, s.emp.ver || {}); prev = v.status || 'none'; name = this.admSilk(s).name;
+      v.status = next; v.reviewedAt = t; v.rejText = kind === 'reject' ? r : ''; v.reqText = kind === 'more' ? r : ''; v.rejReason = 0;
+      s.emp.ver = v;
+    } else {
+      const c = s.adm.cos.find((x) => x.id === id); if (!c) return { ok: false };
+      prev = c.status; name = c.name; c.status = next; c.reviewedAt = t; c.reason = kind === 'approve' ? '' : r;
+    }
+    const ev = this.admLog(s, { action: 'company.' + kind, ttype: 'company', tid: id, tname: name, reason: kind === 'approve' ? (r || 'Company information and documents reviewed.') : r, prev, next });
+    this.admSave(s); return { ok: true, ev };
+  }
+  admDocAccess(coId, docId, docName, mode, reason) {
+    const s = this.admState(); const r = String(reason || '').trim(); if (!r) return { ok: false };
+    const co = this.admCompanies(s).find((c) => c.id === coId) || {};
+    const ev = this.admLog(s, { action: mode === 'download' ? 'doc.download' : 'doc.view', ttype: 'document', tid: docId, tname: docName + ' · ' + (co.name || ''), reason: r, ref: coId });
+    this.admSave(s); return { ok: true, ev };
+  }
+  admJobAction(id, kind, reason) {
+    const s = this.admState();
+    const t = this.jobToday(), r = String(reason || '').trim();
+    if (kind !== 'approve' && !r) return { ok: false, err: 'reason' };
+    const all = this.admJobs(s), j = all.find((x) => x.id === id); if (!j) return { ok: false };
+    const co = this.admCompanies(s).find((c) => c.id === j.coId) || {};
+    if (kind === 'approve' && co.status !== 'verified') {
+      const ev = this.admLog(s, { action: 'job.approve', ttype: 'job', tid: id, tname: j.title, reason: 'Blocked: company is not verified.', prev: j.status, next: j.status, result: 'blocked' });
+      this.admSave(s); return { ok: false, err: 'unverified', ev };
+    }
+    const next = kind === 'approve' ? 'published' : kind === 'reject' ? 'rejected' : 'changes';
+    if (j.live) {
+      const list = this.admJobsRaw(s).map((x) => {
+        if (x.id !== id) return x;
+        const o = Object.assign({}, x, { status: next, reviewedAt: t, reviewReason: kind === 'approve' ? '' : r, updatedAt: t });
+        if (kind === 'approve') o.publishedAt = x.publishedAt || t;
+        return o;
+      });
+      s.emp = s.emp || {}; s.emp.jobs = list; s.emp.jobsSeeded = true;
+    } else {
+      const x = s.adm.jobs.find((q) => q.id === id); x.status = next; x.reviewedAt = t; x.reason = kind === 'approve' ? '' : r;
+    }
+    const ev = this.admLog(s, { action: 'job.' + kind, ttype: 'job', tid: id, tname: j.title + ' · ' + (co.name || ''), reason: kind === 'approve' ? (r || 'Job content reviewed; company is verified.') : r, prev: j.status, next, ref: j.coId });
+    this.admSave(s); return { ok: true, ev };
+  }
+  admUserAction(type, id, kind, reason) {
+    const s = this.admState();
+    const r = String(reason || '').trim(); if (kind === 'suspend' && !r) return { ok: false, err: 'reason' };
+    const t = this.jobToday(); let name = '', prev = '';
+    if (type === 'candidate') {
+      if (id === 'c1') { name = this.admCands(s)[0].name; prev = s.candSusp ? 'suspended' : 'active'; if (kind === 'suspend') s.candSusp = { reason: r, at: t }; else delete s.candSusp; }
+      else { const c = s.adm.cands.find((x) => x.id === id); if (!c) return { ok: false }; name = c.name; prev = c.acct; c.acct = kind === 'suspend' ? 'suspended' : 'active'; c.suspReason = kind === 'suspend' ? r : ''; }
+    } else {
+      if (id === 'co-silk') { s.emp = s.emp || {}; name = this.admSilk(s).name; prev = s.emp.susp ? 'suspended' : 'active'; if (kind === 'suspend') s.emp.susp = { reason: r, at: t }; else delete s.emp.susp; }
+      else { const c = s.adm.cos.find((x) => x.id === id); if (!c) return { ok: false }; name = c.name; prev = c.acct; c.acct = kind === 'suspend' ? 'suspended' : 'active'; c.suspReason = kind === 'suspend' ? r : ''; }
+    }
+    const ev = this.admLog(s, { action: type + '.' + kind, ttype: type, tid: id, tname: name, reason: kind === 'restore' ? (r || 'Account restored after review.') : r, prev, next: kind === 'suspend' ? 'suspended' : 'active' });
+    this.admSave(s); return { ok: true, ev };
+  }
+  admSession() { const s = this.admLoad(); return (s.adm && s.adm.session) || null; }
+  admSessionWrite(v) { const s = this.admState(); if (v) s.adm.session = v; else delete s.adm.session; this.admSave(s); }
+  admAuthEvent(action, result, reason) { const s = this.admState(); this.admLog(s, { action, ttype: 'session', tid: 'adm-01', tname: this.admMe().name, result: result || 'success', reason: reason || '' }); this.admSave(s); }
+  top() { try { window.scrollTo(0, 0); } catch (x) {} }
+  renderVals() {
+    const self = this, st = this.state, S = () => self.state;
+    const T = {"en": {"brand": "THAI THERAPIST JOBS", "portal": "Admin Portal", "navDash": "Dashboard", "navCos": "Company Verification", "navJobs": "Job Listing Review", "navUsers": "User Management", "navAudit": "Audit Log", "role": "Platform Admin", "menu": "Menu", "closeMenu": "Close menu", "acctMenu": "Account menu", "twofaOn": "Two-factor authentication on", "lastLogin": "Signed in today at {t}", "logout": "Secure log out", "bell": "Review queue", "bellCos": "{n} companies awaiting verification", "bellJobs": "{n} jobs awaiting review", "bellNone": "Nothing is waiting for review.", "protoNote": "Prototype: sign-in, 2FA, permissions, private files and the audit log are simulated. Real checks must run on the server.", "skip": "Skip to content", "lgH": "Admin sign in", "lgSub": "For authorised Thai Therapist Jobs staff only.", "email": "Work email", "password": "Password", "show": "Show password", "hide": "Hide password", "forgot": "Forgot password?", "signIn": "Continue", "checking": "Checking…", "noReg": "Admin accounts are created by the platform team. There is no public sign-up.", "eEmail": "Enter your work email.", "eEmailBad": "Enter a valid email address.", "ePw": "Enter your password.", "eCred": "Email or password is incorrect. After 5 failed attempts the account is locked for 15 minutes.", "demoCred": "Prototype: use {e} and any password except “wrongpass”.", "fH": "Enter verification code", "fSub": "Open your authenticator app and enter the 6-digit code for Thai Therapist Jobs Admin.", "fCode": "Verification code", "fVerify": "Verify and sign in", "fVerifying": "Verifying…", "fBack": "Use a different account", "fResend": "Send a new code", "fWait": "Send a new code in {s}s", "fSent": "A new code was sent. Codes expire after 5 minutes.", "fEmpty": "Enter the 6-digit code.", "fBad": "This code is incorrect or has expired. Try again or send a new code.", "fDemo": "Prototype: any 6 digits work except 000000 (incorrect) and 999999 (expired).", "fExpired": "This code has expired. Send a new code to continue.", "okH": "Signed in", "okSub": "Taking you to the Admin Dashboard…", "okGo": "Open dashboard", "outH": "You are signed out", "outSub": "Your admin session has ended on this device.", "expH": "Your session expired", "expSub": "For security, admin sessions end after 30 minutes without activity. Sign in again to continue.", "denH": "Permission denied", "denSub": "This page is for signed-in platform admins only. Your request was not processed.", "denGo": "Go to admin sign in", "denHome": "Back to the main website", "resetH": "Reset password", "resetSub": "Admin passwords are reset by the platform security team. Contact security@thaitherapistjobs.example from your work email.", "resetBack": "Back to sign in", "search": "Search", "all": "All", "view": "View details", "review": "Review", "back": "Back", "prev": "Previous", "next": "Next", "pageOf": "Page {p} of {n}", "showing": "Showing {a}–{b} of {n}", "sortNew": "Newest first", "sortOld": "Oldest first", "sort": "Sort", "cancel": "Cancel", "close": "Close", "noRes": "No results match your search", "noResD": "Try another keyword or clear the filters.", "clear": "Clear filters", "reasonReq": "Reason (required)", "reasonEmpty": "Enter a reason before you continue.", "reasonShort": "Write at least 10 characters so the reason is clear.", "reasonVisible": "The {who} will see this reason.", "whoEmp": "employer", "whoCand": "candidate", "whoUser": "account holder", "logged": "This action is recorded in the Audit Log with your name, the time and the reason.", "working": "Saving…", "date": "Date", "any": "Any time", "d7": "Last 7 days", "d30": "Last 30 days", "d90": "Last 90 days", "today": "Today", "evtLink": "View in Audit Log", "none": "—", "st_none": "Not submitted", "st_pending": "Pending review", "st_verified": "Verified", "st_rejected": "Rejected", "st_moreinfo": "Documents requested", "st_published": "Published", "st_changes": "Needs changes", "st_closed": "Closed", "st_active": "Active", "st_suspended": "Suspended", "dH": "Admin Dashboard", "dSub": "Monitor platform activity and manage pending reviews.", "mCands": "Total Candidates", "mEmps": "Total Employers", "mCos": "Pending Company Verifications", "mJobs": "Pending Job Reviews", "mCandsD": "Registered accounts", "mEmpsD": "Company accounts", "mCosD": "Open queue", "mJobsD": "Open queue", "pCosH": "Companies Awaiting Verification", "pJobsH": "Jobs Awaiting Review", "seeAll": "See all", "colCo": "Company Name", "colSub": "Submission Date", "colVer": "Verification Status", "colAct": "Actions", "colJob": "Job Title", "colRev": "Review Status", "reviewJob": "Review job", "emptyCos": "No companies are waiting for verification.", "emptyJobs": "No jobs are waiting for review.", "actH": "Recent Admin Activities", "actAll": "Open Audit Log", "cH": "Company Verification", "cSub": "Review company registration documents submitted by employers.", "cSearch": "Search by company name", "colContact": "Contact Person", "colEmail": "Email", "ciH": "Company Information", "ciType": "Business Type", "ciCountry": "Country", "ciAddr": "Business Address", "ciWeb": "Website", "ciReg": "Registered on the platform", "ciId": "Record ID", "bt0": "Day spa", "bt1": "Spa & wellness centre", "bt2": "Hotel or resort spa", "bt3": "Massage clinic", "docH": "Submitted Documents", "docPriv": "Private files. Each view or download needs a reason and is logged.", "docReg": "Business Registration Certificate", "docExtra": "Supporting document", "docUp": "Uploaded {d}", "docPreview": "Preview", "docDownload": "Download", "docNone": "No documents have been submitted yet.", "accH": "Reason for opening this private file", "accHdl": "Reason for downloading this private file", "accSub": "Private documents may only be opened for a work reason. Your name, the file, the time and this reason are recorded in the Audit Log.", "acc0": "Verifying company registration", "acc1": "Checking document validity or expiry", "acc2": "Investigating a report", "acc3": "Other (describe below)", "accOther": "Describe the reason", "accPick": "Choose a reason.", "accGo": "Log access and open", "accGoDl": "Log access and download", "pvH": "Secure preview", "pvWm": "CONFIDENTIAL · {n} · {t}", "pvNote": "Simulated preview. A real system would stream the file through a short-lived signed link and never expose a permanent URL.", "dlDone": "Access logged. In a real system the download would start from a link that expires in 5 minutes.", "vaH": "Decision", "approveCo": "Approve company", "rejectCo": "Reject company", "moreCo": "Request additional documents", "vaDone": "This company is verified. Verification can only change through a new review if the employer submits new documents.", "vaWait": "Waiting for the employer to submit documents.", "vaWaitR": "Waiting for the employer to resubmit. The reason below is shown to them.", "lastReason": "Reason given to the employer", "histH": "History", "histNone": "No admin actions yet.", "apH": "Approve this company?", "apSub": "The company becomes Verified and the employer can submit jobs for publication.", "apCheck": "I reviewed the company information and the submitted documents.", "apCheckErr": "Confirm that you reviewed the information.", "apGo": "Approve company", "rjH": "Reject this company?", "rjSub": "The employer sees the reason and can submit new documents.", "rjPh": "For example: the registration certificate has expired. Upload a current certificate.", "rjGo": "Reject company", "mrH": "Request additional documents", "mrSub": "Explain exactly which documents or corrections you need. The employer can then resubmit.", "mrPh": "For example: please add the municipality operating permit for the spa premises.", "mrGo": "Send request", "tApproved": "{n} is now Verified. The employer was notified.", "tRejected": "{n} was rejected. The employer can see the reason.", "tMore": "Request sent to {n}.", "tFail": "The action could not be completed. Nothing was changed.", "emptyList": "No companies in this status", "emptyListD": "When employers submit documents they appear here.", "liveTag": "Shared with the employer demo", "jH": "Job Listing Review", "jSub": "Review employer job advertisements before publication.", "jSearch": "Search by job title or company", "colLoc": "Location", "colType": "Employment Type", "colSal": "Salary Range", "allLoc": "All locations", "jCoH": "Company", "jCoVer": "Company verification", "jCoOpen": "Open company record", "jInfoH": "Job preview", "jPrevNote": "This is how candidates will see the job after it is published.", "jCat": "Job Category", "jHours": "Working Hours", "jBen": "Benefits", "jDesc": "Job Description", "jReq": "Requirements", "jDl": "Application Deadline", "jApply": "Application Settings", "jSal": "Salary", "approveJob": "Approve & Publish", "rejectJob": "Reject", "changesJob": "Request changes", "jBlocked": "This company is not verified. A job cannot be published until the company passes verification.", "jDoneP": "This job is published. It can be closed by the employer; records are never deleted.", "jWait": "Returned to the employer. It comes back here when they resubmit.", "jaH": "Approve and publish this job?", "jaSub": "The original job record becomes Published and appears in candidate Job Search.", "jaCheck": "I checked the content, salary and requirements for this job.", "jaGo": "Approve & Publish", "jrH": "Reject this job?", "jrSub": "The employer sees the reason. The job is kept and is not published.", "jrPh": "For example: the salary is not realistic for this role.", "jrGo": "Reject job", "jcH": "Request changes", "jcSub": "The job goes back to the employer for editing. The same record is updated; no copy is made.", "jcPh": "For example: please state the contract length and whether housing is provided.", "jcGo": "Send to employer", "tjApproved": "“{n}” is published and visible in Job Search.", "tjRejected": "“{n}” was rejected. The employer can see the reason.", "tjChanges": "“{n}” was returned to the employer for changes.", "tjBlocked": "Not published: the company is not verified. The attempt was logged.", "emptyJ": "No jobs in this status", "emptyJD": "Jobs that employers submit for publication appear here.", "applicants": "Applications", "uH": "User Management", "uSub": "Search and manage platform user accounts.", "tabCands": "Candidates", "tabEmps": "Employers", "uSearch": "Search by name or email", "uSearchE": "Search by name, company or email", "colName": "Candidate Name", "colRegd": "Registration Date", "colAcct": "Account Status", "colEmp": "Employer / Contact Name", "uInfo": "Account", "uPct": "Profile completion", "uPvis": "Profile visibility", "uCvis": "CV visibility", "visOn": "Visible to employers", "visOff": "Hidden", "cvOn": "Employers can view", "cvOff": "Private", "uPrivacy": "Contact details and CV files are not shown here. Open them only through a logged, reasoned request when it is necessary.", "uActive": "Active jobs", "uApps": "Total applications", "uCountry": "Country", "suspend": "Suspend account", "restore": "Restore account", "viewAcct": "View account", "suspBanner": "This account is suspended", "suspReason": "Reason shown to the account holder", "suH": "Suspend this account?", "suSub": "The user cannot sign in to use the platform while suspended. Their history, jobs and applications are kept.", "suSubE": "Published jobs are hidden from Job Search while suspended. Jobs, applicants and history are kept.", "suPh": "For example: repeated reports of misleading job posts.", "suGo": "Suspend account", "reH": "Restore this account?", "reSub": "The user can use the platform again. Earlier history is kept.", "reNote": "Note (optional)", "reGo": "Restore account", "tSusp": "{n} is suspended.", "tRest": "{n} is active again.", "noDelete": "Accounts are never deleted here. Use suspend and restore. Legal erasure requests go through a separate, authorised process.", "emptyU": "No accounts match", "aH": "Audit Log", "aSub": "A complete record of sensitive admin activity. Entries cannot be edited or deleted.", "aLock": "Append-only. No one can edit, delete or re-date an entry, including admins.", "aSearch": "Search by target, record ID or reason", "aAllAct": "All actions", "aAllAdm": "All admins", "aAllType": "All target types", "colTime": "Date & Time", "colAdmin": "Admin", "colAction": "Action", "colTType": "Target Type", "colTarget": "Target Name / Record ID", "colReason": "Reason", "colResult": "Result", "evH": "Audit event", "evId": "Event ID", "evPrev": "Previous state", "evNext": "New state", "evRef": "Related record", "evIp": "Network", "evOpen": "Open record", "r_success": "Success", "r_failed": "Failed", "r_blocked": "Blocked", "tt_company": "Company", "tt_job": "Job", "tt_candidate": "Candidate", "tt_employer": "Employer", "tt_document": "Document", "tt_session": "Session", "a_company.approve": "Company approved", "a_company.reject": "Company rejected", "a_company.more": "Additional documents requested", "a_doc.view": "Private document viewed", "a_doc.download": "Private document downloaded", "a_job.approve": "Job approved", "a_job.reject": "Job rejected", "a_job.changes": "Job returned for changes", "a_candidate.suspend": "Candidate account suspended", "a_employer.suspend": "Employer account suspended", "a_candidate.restore": "Candidate account restored", "a_employer.restore": "Employer account restored", "a_login.success": "Admin login", "a_login.failed": "Failed login attempt", "a_2fa.success": "2FA verified", "a_2fa.failed": "2FA failed", "a_logout": "Admin logout", "a_session.expired": "Session expired", "a_access.denied": "Access denied", "emptyA": "No audit entries match"}, "th": {"brand": "THAI THERAPIST JOBS", "portal": "ระบบผู้ดูแล", "navDash": "แดชบอร์ด", "navCos": "ยืนยันบริษัท", "navJobs": "ตรวจประกาศงาน", "navUsers": "จัดการผู้ใช้", "navAudit": "บันทึกการดำเนินการ", "role": "ผู้ดูแลระบบ", "menu": "เมนู", "closeMenu": "ปิดเมนู", "acctMenu": "เมนูบัญชี", "twofaOn": "เปิดการยืนยันสองขั้นตอนแล้ว", "lastLogin": "เข้าสู่ระบบวันนี้ เวลา {t}", "logout": "ออกจากระบบอย่างปลอดภัย", "bell": "งานที่รอตรวจ", "bellCos": "บริษัทรอยืนยัน {n} แห่ง", "bellJobs": "ประกาศงานรอตรวจ {n} รายการ", "bellNone": "ไม่มีงานที่รอตรวจ", "protoNote": "ต้นแบบ: การเข้าสู่ระบบ 2FA สิทธิ์ ไฟล์ส่วนตัว และบันทึกการดำเนินการเป็นการจำลอง ระบบจริงต้องตรวจที่เซิร์ฟเวอร์", "skip": "ข้ามไปยังเนื้อหา", "lgH": "เข้าสู่ระบบผู้ดูแล", "lgSub": "สำหรับเจ้าหน้าที่ Thai Therapist Jobs ที่ได้รับอนุญาตเท่านั้น", "email": "อีเมลที่ทำงาน", "password": "รหัสผ่าน", "show": "แสดงรหัสผ่าน", "hide": "ซ่อนรหัสผ่าน", "forgot": "ลืมรหัสผ่าน?", "signIn": "ดำเนินการต่อ", "checking": "กำลังตรวจสอบ…", "noReg": "บัญชีผู้ดูแลสร้างโดยทีมงานเท่านั้น ไม่มีการสมัครจากหน้าเว็บ", "eEmail": "กรุณากรอกอีเมลที่ทำงาน", "eEmailBad": "รูปแบบอีเมลไม่ถูกต้อง", "ePw": "กรุณากรอกรหัสผ่าน", "eCred": "อีเมลหรือรหัสผ่านไม่ถูกต้อง หากผิด 5 ครั้ง บัญชีจะถูกล็อก 15 นาที", "demoCred": "ต้นแบบ: ใช้ {e} และรหัสผ่านอะไรก็ได้ ยกเว้น “wrongpass”", "fH": "กรอกรหัสยืนยัน", "fSub": "เปิดแอปยืนยันตัวตน แล้วกรอกรหัส 6 หลักของ Thai Therapist Jobs Admin", "fCode": "รหัสยืนยัน", "fVerify": "ยืนยันและเข้าสู่ระบบ", "fVerifying": "กำลังยืนยัน…", "fBack": "ใช้บัญชีอื่น", "fResend": "ส่งรหัสใหม่", "fWait": "ส่งรหัสใหม่ได้ใน {s} วินาที", "fSent": "ส่งรหัสใหม่แล้ว รหัสใช้ได้ 5 นาที", "fEmpty": "กรุณากรอกรหัส 6 หลัก", "fBad": "รหัสไม่ถูกต้องหรือหมดอายุแล้ว ลองอีกครั้งหรือขอรหัสใหม่", "fDemo": "ต้นแบบ: ใช้ตัวเลข 6 หลักอะไรก็ได้ ยกเว้น 000000 (ผิด) และ 999999 (หมดอายุ)", "fExpired": "รหัสนี้หมดอายุแล้ว กรุณาขอรหัสใหม่", "okH": "เข้าสู่ระบบแล้ว", "okSub": "กำลังพาไปที่แดชบอร์ดผู้ดูแล…", "okGo": "ไปที่แดชบอร์ด", "outH": "ออกจากระบบแล้ว", "outSub": "เซสชันผู้ดูแลบนอุปกรณ์นี้สิ้นสุดแล้ว", "expH": "เซสชันหมดอายุ", "expSub": "เพื่อความปลอดภัย เซสชันผู้ดูแลจะหมดอายุเมื่อไม่มีการใช้งาน 30 นาที กรุณาเข้าสู่ระบบอีกครั้ง", "denH": "ไม่มีสิทธิ์เข้าถึง", "denSub": "หน้านี้สำหรับผู้ดูแลระบบที่เข้าสู่ระบบแล้วเท่านั้น คำขอของคุณไม่ถูกดำเนินการ", "denGo": "ไปหน้าเข้าสู่ระบบผู้ดูแล", "denHome": "กลับไปเว็บไซต์หลัก", "resetH": "ตั้งรหัสผ่านใหม่", "resetSub": "รหัสผ่านผู้ดูแลต้องรีเซ็ตโดยทีมความปลอดภัย ติดต่อ security@thaitherapistjobs.example จากอีเมลที่ทำงาน", "resetBack": "กลับไปหน้าเข้าสู่ระบบ", "search": "ค้นหา", "all": "ทั้งหมด", "view": "ดูรายละเอียด", "review": "ตรวจ", "back": "ย้อนกลับ", "prev": "ก่อนหน้า", "next": "ถัดไป", "pageOf": "หน้า {p} จาก {n}", "showing": "แสดง {a}–{b} จาก {n}", "sortNew": "ใหม่สุดก่อน", "sortOld": "เก่าสุดก่อน", "sort": "เรียง", "cancel": "ยกเลิก", "close": "ปิด", "noRes": "ไม่พบรายการที่ตรงกับการค้นหา", "noResD": "ลองคำค้นอื่นหรือล้างตัวกรอง", "clear": "ล้างตัวกรอง", "reasonReq": "เหตุผล (บังคับ)", "reasonEmpty": "กรุณากรอกเหตุผลก่อนดำเนินการต่อ", "reasonShort": "กรุณาเขียนอย่างน้อย 10 ตัวอักษรเพื่อให้เหตุผลชัดเจน", "reasonVisible": "{who}จะเห็นเหตุผลนี้", "whoEmp": "นายจ้าง", "whoCand": "ผู้สมัคร", "whoUser": "เจ้าของบัญชี", "logged": "การดำเนินการนี้จะถูกบันทึกใน Audit Log พร้อมชื่อของคุณ เวลา และเหตุผล", "working": "กำลังบันทึก…", "date": "วันที่", "any": "ทุกช่วงเวลา", "d7": "7 วันที่ผ่านมา", "d30": "30 วันที่ผ่านมา", "d90": "90 วันที่ผ่านมา", "today": "วันนี้", "evtLink": "ดูใน Audit Log", "none": "—", "st_none": "ยังไม่ส่ง", "st_pending": "รอตรวจสอบ", "st_verified": "ยืนยันแล้ว", "st_rejected": "ไม่ผ่าน", "st_moreinfo": "ขอเอกสารเพิ่ม", "st_published": "เผยแพร่แล้ว", "st_changes": "ต้องแก้ไข", "st_closed": "ปิดรับแล้ว", "st_active": "ใช้งานอยู่", "st_suspended": "ถูกระงับ", "dH": "แดชบอร์ดผู้ดูแล", "dSub": "ติดตามความเคลื่อนไหวของแพลตฟอร์มและจัดการงานที่รอตรวจ", "mCands": "ผู้หางานทั้งหมด", "mEmps": "นายจ้างทั้งหมด", "mCos": "บริษัทรอยืนยัน", "mJobs": "ประกาศงานรอตรวจ", "mCandsD": "บัญชีที่ลงทะเบียน", "mEmpsD": "บัญชีบริษัท", "mCosD": "เปิดคิว", "mJobsD": "เปิดคิว", "pCosH": "บริษัทที่รอการยืนยัน", "pJobsH": "ประกาศงานที่รอตรวจ", "seeAll": "ดูทั้งหมด", "colCo": "ชื่อบริษัท", "colSub": "วันที่ส่ง", "colVer": "สถานะการยืนยัน", "colAct": "การดำเนินการ", "colJob": "ตำแหน่งงาน", "colRev": "สถานะการตรวจ", "reviewJob": "ตรวจประกาศ", "emptyCos": "ไม่มีบริษัทที่รอการยืนยัน", "emptyJobs": "ไม่มีประกาศงานที่รอตรวจ", "actH": "การดำเนินการล่าสุดของผู้ดูแล", "actAll": "เปิด Audit Log", "cH": "ยืนยันบริษัท", "cSub": "ตรวจเอกสารจดทะเบียนบริษัทที่นายจ้างส่งมา", "cSearch": "ค้นหาจากชื่อบริษัท", "colContact": "ผู้ติดต่อ", "colEmail": "อีเมล", "ciH": "ข้อมูลบริษัท", "ciType": "ประเภทธุรกิจ", "ciCountry": "ประเทศ", "ciAddr": "ที่อยู่ธุรกิจ", "ciWeb": "เว็บไซต์", "ciReg": "ลงทะเบียนในแพลตฟอร์ม", "ciId": "รหัสรายการ", "bt0": "เดย์สปา", "bt1": "สปาและศูนย์สุขภาพ", "bt2": "สปาในโรงแรมหรือรีสอร์ต", "bt3": "คลินิกนวด", "docH": "เอกสารที่ส่งมา", "docPriv": "ไฟล์ส่วนตัว การเปิดดูหรือดาวน์โหลดแต่ละครั้งต้องระบุเหตุผลและถูกบันทึก", "docReg": "หนังสือรับรองการจดทะเบียนธุรกิจ", "docExtra": "เอกสารประกอบ", "docUp": "อัปโหลดเมื่อ {d}", "docPreview": "ดูตัวอย่าง", "docDownload": "ดาวน์โหลด", "docNone": "ยังไม่มีการส่งเอกสาร", "accH": "เหตุผลในการเปิดไฟล์ส่วนตัว", "accHdl": "เหตุผลในการดาวน์โหลดไฟล์ส่วนตัว", "accSub": "เปิดไฟล์ส่วนตัวได้เฉพาะเมื่อมีเหตุผลด้านงาน ชื่อของคุณ ไฟล์ เวลา และเหตุผลนี้จะถูกบันทึกใน Audit Log", "acc0": "ตรวจสอบการจดทะเบียนบริษัท", "acc1": "ตรวจความถูกต้องหรือวันหมดอายุของเอกสาร", "acc2": "ตรวจสอบเรื่องที่ถูกรายงาน", "acc3": "อื่น ๆ (ระบุด้านล่าง)", "accOther": "ระบุเหตุผล", "accPick": "กรุณาเลือกเหตุผล", "accGo": "บันทึกการเข้าถึงและเปิดไฟล์", "accGoDl": "บันทึกการเข้าถึงและดาวน์โหลด", "pvH": "ดูตัวอย่างแบบปลอดภัย", "pvWm": "เอกสารลับ · {n} · {t}", "pvNote": "ตัวอย่างจำลอง ระบบจริงจะเปิดไฟล์ผ่านลิงก์ชั่วคราวที่มีลายเซ็น และไม่เปิดเผย URL ถาวร", "dlDone": "บันทึกการเข้าถึงแล้ว ในระบบจริงการดาวน์โหลดจะเริ่มจากลิงก์ที่หมดอายุใน 5 นาที", "vaH": "ผลการตรวจ", "approveCo": "อนุมัติบริษัท", "rejectCo": "ไม่อนุมัติบริษัท", "moreCo": "ขอเอกสารเพิ่มเติม", "vaDone": "บริษัทนี้ยืนยันแล้ว สถานะจะเปลี่ยนได้เมื่อนายจ้างส่งเอกสารใหม่และมีการตรวจอีกครั้งเท่านั้น", "vaWait": "รอให้นายจ้างส่งเอกสาร", "vaWaitR": "รอให้นายจ้างส่งเอกสารใหม่ นายจ้างเห็นเหตุผลด้านล่างนี้", "lastReason": "เหตุผลที่แจ้งนายจ้าง", "histH": "ประวัติ", "histNone": "ยังไม่มีการดำเนินการของผู้ดูแล", "apH": "อนุมัติบริษัทนี้?", "apSub": "บริษัทจะมีสถานะยืนยันแล้ว และนายจ้างส่งประกาศงานเพื่อเผยแพร่ได้", "apCheck": "ฉันตรวจข้อมูลบริษัทและเอกสารที่ส่งมาแล้ว", "apCheckErr": "กรุณายืนยันว่าตรวจข้อมูลแล้ว", "apGo": "อนุมัติบริษัท", "rjH": "ไม่อนุมัติบริษัทนี้?", "rjSub": "นายจ้างจะเห็นเหตุผลและส่งเอกสารใหม่ได้", "rjPh": "เช่น หนังสือรับรองหมดอายุ กรุณาอัปโหลดฉบับปัจจุบัน", "rjGo": "ไม่อนุมัติบริษัท", "mrH": "ขอเอกสารเพิ่มเติม", "mrSub": "ระบุให้ชัดว่าต้องการเอกสารหรือการแก้ไขอะไร แล้วนายจ้างจะส่งใหม่ได้", "mrPh": "เช่น กรุณาเพิ่มใบอนุญาตประกอบกิจการสปาจากเทศบาล", "mrGo": "ส่งคำขอ", "tApproved": "{n} ยืนยันแล้ว แจ้งนายจ้างเรียบร้อย", "tRejected": "ไม่อนุมัติ {n} แล้ว นายจ้างเห็นเหตุผล", "tMore": "ส่งคำขอไปยัง {n} แล้ว", "tFail": "ดำเนินการไม่สำเร็จ ไม่มีข้อมูลใดถูกเปลี่ยน", "emptyList": "ไม่มีบริษัทในสถานะนี้", "emptyListD": "เมื่อนายจ้างส่งเอกสาร รายการจะแสดงที่นี่", "liveTag": "ข้อมูลเดียวกับฝั่งนายจ้างในเดโม", "jH": "ตรวจประกาศงาน", "jSub": "ตรวจประกาศงานของนายจ้างก่อนเผยแพร่", "jSearch": "ค้นหาจากตำแหน่งงานหรือบริษัท", "colLoc": "สถานที่", "colType": "ประเภทการจ้าง", "colSal": "ช่วงเงินเดือน", "allLoc": "ทุกสถานที่", "jCoH": "บริษัท", "jCoVer": "การยืนยันบริษัท", "jCoOpen": "เปิดข้อมูลบริษัท", "jInfoH": "ตัวอย่างประกาศงาน", "jPrevNote": "ผู้หางานจะเห็นประกาศแบบนี้หลังเผยแพร่", "jCat": "หมวดงาน", "jHours": "เวลาทำงาน", "jBen": "สวัสดิการ", "jDesc": "รายละเอียดงาน", "jReq": "คุณสมบัติ", "jDl": "วันปิดรับสมัคร", "jApply": "การตั้งค่าการสมัคร", "jSal": "เงินเดือน", "approveJob": "อนุมัติและเผยแพร่", "rejectJob": "ไม่อนุมัติ", "changesJob": "ขอให้แก้ไข", "jBlocked": "บริษัทนี้ยังไม่ผ่านการยืนยัน จึงเผยแพร่ประกาศไม่ได้จนกว่าบริษัทจะผ่านการยืนยัน", "jDoneP": "ประกาศนี้เผยแพร่แล้ว นายจ้างปิดรับได้ แต่ข้อมูลจะไม่ถูกลบ", "jWait": "ส่งกลับไปให้นายจ้างแล้ว จะกลับมาที่นี่เมื่อนายจ้างส่งใหม่", "jaH": "อนุมัติและเผยแพร่ประกาศนี้?", "jaSub": "ประกาศเดิมจะเปลี่ยนเป็นเผยแพร่แล้ว และแสดงในหน้าหางานของผู้หางาน", "jaCheck": "ฉันตรวจเนื้อหา เงินเดือน และคุณสมบัติของประกาศนี้แล้ว", "jaGo": "อนุมัติและเผยแพร่", "jrH": "ไม่อนุมัติประกาศนี้?", "jrSub": "นายจ้างจะเห็นเหตุผล ประกาศจะถูกเก็บไว้และไม่เผยแพร่", "jrPh": "เช่น เงินเดือนไม่สมเหตุสมผลกับตำแหน่งนี้", "jrGo": "ไม่อนุมัติประกาศ", "jcH": "ขอให้แก้ไข", "jcSub": "ประกาศจะกลับไปให้นายจ้างแก้ไข ระบบแก้ไขประกาศเดิม ไม่สร้างสำเนาใหม่", "jcPh": "เช่น กรุณาระบุระยะเวลาสัญญาและมีที่พักให้หรือไม่", "jcGo": "ส่งกลับให้นายจ้าง", "tjApproved": "“{n}” เผยแพร่แล้ว และแสดงในหน้าหางาน", "tjRejected": "ไม่อนุมัติ “{n}” แล้ว นายจ้างเห็นเหตุผล", "tjChanges": "ส่ง “{n}” กลับให้นายจ้างแก้ไขแล้ว", "tjBlocked": "ไม่เผยแพร่: บริษัทยังไม่ผ่านการยืนยัน ระบบบันทึกความพยายามนี้แล้ว", "emptyJ": "ไม่มีประกาศงานในสถานะนี้", "emptyJD": "ประกาศที่นายจ้างส่งเพื่อเผยแพร่จะแสดงที่นี่", "applicants": "ใบสมัคร", "uH": "จัดการผู้ใช้", "uSub": "ค้นหาและจัดการบัญชีผู้ใช้ของแพลตฟอร์ม", "tabCands": "ผู้หางาน", "tabEmps": "นายจ้าง", "uSearch": "ค้นหาจากชื่อหรืออีเมล", "uSearchE": "ค้นหาจากชื่อ บริษัท หรืออีเมล", "colName": "ชื่อผู้หางาน", "colRegd": "วันที่ลงทะเบียน", "colAcct": "สถานะบัญชี", "colEmp": "นายจ้าง / ผู้ติดต่อ", "uInfo": "บัญชี", "uPct": "ความครบของโปรไฟล์", "uPvis": "การแสดงโปรไฟล์", "uCvis": "การแสดง CV", "visOn": "นายจ้างเห็นได้", "visOff": "ซ่อนอยู่", "cvOn": "นายจ้างดูได้", "cvOff": "ส่วนตัว", "uPrivacy": "ไม่แสดงข้อมูลติดต่อและไฟล์ CV ที่นี่ เปิดดูได้ผ่านคำขอที่มีเหตุผลและถูกบันทึกเมื่อจำเป็นเท่านั้น", "uActive": "ประกาศที่เปิดอยู่", "uApps": "ใบสมัครทั้งหมด", "uCountry": "ประเทศ", "suspend": "ระงับบัญชี", "restore": "คืนสถานะบัญชี", "viewAcct": "ดูบัญชี", "suspBanner": "บัญชีนี้ถูกระงับ", "suspReason": "เหตุผลที่แจ้งเจ้าของบัญชี", "suH": "ระงับบัญชีนี้?", "suSub": "ผู้ใช้จะใช้งานแพลตฟอร์มไม่ได้ระหว่างถูกระงับ ประวัติ ประกาศงาน และใบสมัครยังถูกเก็บไว้ทั้งหมด", "suSubE": "ระหว่างถูกระงับ ประกาศที่เผยแพร่จะถูกซ่อนจากหน้าหางาน แต่ประกาศ ผู้สมัคร และประวัติยังถูกเก็บไว้", "suPh": "เช่น ถูกรายงานซ้ำว่าลงประกาศงานที่ทำให้เข้าใจผิด", "suGo": "ระงับบัญชี", "reH": "คืนสถานะบัญชีนี้?", "reSub": "ผู้ใช้จะกลับมาใช้งานได้ ประวัติเดิมยังอยู่ครบ", "reNote": "หมายเหตุ (ไม่บังคับ)", "reGo": "คืนสถานะบัญชี", "tSusp": "ระงับ {n} แล้ว", "tRest": "{n} กลับมาใช้งานได้แล้ว", "noDelete": "ไม่มีการลบบัญชีจากหน้านี้ ใช้การระงับและคืนสถานะแทน คำขอลบข้อมูลตามกฎหมายต้องผ่านกระบวนการแยกที่ได้รับอนุญาต", "emptyU": "ไม่พบบัญชีที่ตรงกัน", "aH": "บันทึกการดำเนินการ (Audit Log)", "aSub": "บันทึกการดำเนินการสำคัญของผู้ดูแลทั้งหมด แก้ไขหรือลบไม่ได้", "aLock": "เพิ่มได้อย่างเดียว ไม่มีใครแก้ไข ลบ หรือเปลี่ยนเวลาของรายการได้ รวมถึงผู้ดูแล", "aSearch": "ค้นหาจากเป้าหมาย รหัสรายการ หรือเหตุผล", "aAllAct": "ทุกการดำเนินการ", "aAllAdm": "ผู้ดูแลทุกคน", "aAllType": "ทุกประเภทเป้าหมาย", "colTime": "วันและเวลา", "colAdmin": "ผู้ดูแล", "colAction": "การดำเนินการ", "colTType": "ประเภทเป้าหมาย", "colTarget": "เป้าหมาย / รหัสรายการ", "colReason": "เหตุผล", "colResult": "ผลลัพธ์", "evH": "รายการบันทึก", "evId": "รหัสรายการ", "evPrev": "สถานะก่อนหน้า", "evNext": "สถานะใหม่", "evRef": "รายการที่เกี่ยวข้อง", "evIp": "เครือข่าย", "evOpen": "เปิดรายการ", "r_success": "สำเร็จ", "r_failed": "ไม่สำเร็จ", "r_blocked": "ถูกบล็อก", "tt_company": "บริษัท", "tt_job": "ประกาศงาน", "tt_candidate": "ผู้หางาน", "tt_employer": "นายจ้าง", "tt_document": "เอกสาร", "tt_session": "เซสชัน", "a_company.approve": "อนุมัติบริษัท", "a_company.reject": "ไม่อนุมัติบริษัท", "a_company.more": "ขอเอกสารเพิ่มเติม", "a_doc.view": "เปิดดูเอกสารส่วนตัว", "a_doc.download": "ดาวน์โหลดเอกสารส่วนตัว", "a_job.approve": "อนุมัติประกาศงาน", "a_job.reject": "ไม่อนุมัติประกาศงาน", "a_job.changes": "ส่งประกาศกลับให้แก้ไข", "a_candidate.suspend": "ระงับบัญชีผู้หางาน", "a_employer.suspend": "ระงับบัญชีนายจ้าง", "a_candidate.restore": "คืนสถานะบัญชีผู้หางาน", "a_employer.restore": "คืนสถานะบัญชีนายจ้าง", "a_login.success": "ผู้ดูแลเข้าสู่ระบบ", "a_login.failed": "เข้าสู่ระบบไม่สำเร็จ", "a_2fa.success": "ยืนยัน 2FA สำเร็จ", "a_2fa.failed": "ยืนยัน 2FA ไม่สำเร็จ", "a_logout": "ผู้ดูแลออกจากระบบ", "a_session.expired": "เซสชันหมดอายุ", "a_access.denied": "ปฏิเสธการเข้าถึง", "emptyA": "ไม่พบรายการที่ตรงกัน"}};
+    const en = st.lang === 'en', L = en ? T.en : T.th;
+    const f = (x, o) => String(x || '').replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+    const MON = en ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const ds = (d) => (Array.isArray(d) && d.length >= 3 ? d[0] + ' ' + MON[d[1]] + ' ' + d[2] : L.none);
+    const tm = (d) => (Array.isArray(d) && d.length >= 5 ? ('0' + d[3]).slice(-2) + ':' + ('0' + d[4]).slice(-2) : '');
+    const dts = (d) => ds(d) + (tm(d) ? ', ' + tm(d) : '');
+    const ts = (d) => (Array.isArray(d) ? new Date(d[2], d[1], d[0], d[3] || 0, d[4] || 0).getTime() : 0);
+    const NOW = new Date(2026, 11, 16, 23, 59).getTime();
+    const age = (d) => (NOW - ts(d)) / 86400000;
+    const setLang = (lg) => () => { self.setState({ lang: lg }); if (!self.admFresh) { try { const m = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; m.admLang = lg; localStorage.setItem('mt-proto-v1', JSON.stringify(m)); } catch (x) {} } };
+    const langOn = 'height: 34px; min-width: 34px; padding: 0 6px; border: 0; border-radius: 8px; background: transparent; color: #0B2D5B; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer';
+    const langOff = langOn.replace('color: #0B2D5B', 'color: #64748B').replace('font-weight: 800', 'font-weight: 500');
+    const toast = (msg, kind) => { self.setState({ toast: msg, toastKind: kind || 'ok' }); clearTimeout(self.tToast); self.tToast = setTimeout(() => self.setState({ toast: '' }), 6000); };
+    const go = (href, open) => () => { if (open && !self.admFresh) { try { const m = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; m.adm = m.adm || {}; m.adm.open = open; localStorage.setItem('mt-proto-v1', JSON.stringify(m)); } catch (x) {} } };
+    const BADGE = { none: ['#F1F5F9', '#334155', '#CBD5E1'], pending: ['#EFF6FF', '#1D4ED8', '#BFDBFE'], verified: ['#F0FDFA', '#0F766E', '#99F6E4'], published: ['#F0FDFA', '#0F766E', '#99F6E4'],
+      rejected: ['#FEF2F2', '#B91C1C', '#FECACA'], moreinfo: ['#FFFBEB', '#92400E', '#FDE68A'], changes: ['#FFFBEB', '#92400E', '#FDE68A'], closed: ['#F1F5F9', '#475569', '#CBD5E1'],
+      active: ['#F0FDFA', '#0F766E', '#99F6E4'], suspended: ['#FEF2F2', '#B91C1C', '#FECACA'], success: ['#F0FDFA', '#0F766E', '#99F6E4'], failed: ['#FEF2F2', '#B91C1C', '#FECACA'], blocked: ['#FFFBEB', '#92400E', '#FDE68A'] };
+    const badge = (k) => { const c = BADGE[k] || BADGE.none; return 'display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; background: ' + c[0] + '; color: ' + c[1] + '; border: 1px solid ' + c[2]; };
+    const dot = (k) => 'width: 7px; height: 7px; border-radius: 50%; background: ' + (BADGE[k] || BADGE.none)[1];
+    const stl = (k) => L['st_' + k] || k;
+    const base = {
+      t: L, htmlLang: en ? 'en' : 'th', setEn: setLang('en'), setTh: setLang('th'), enStyle: en ? langOn : langOff, thStyle: en ? langOff : langOn,
+      enPressed: en ? 'true' : 'false', thPressed: en ? 'false' : 'true', toast: L[st.toast] || st.toast, hasToast: !!st.toast,
+      toastStyle: 'display: flex; align-items: flex-start; gap: 10px; max-width: 460px; padding: 14px 16px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 16px 40px rgba(15,23,42,0.18); '
+        + (st.toastKind === 'warn' ? 'background: #FFFBEB; color: #78350F; border: 1px solid #FDE68A' : 'background: #0B2D5B; color: #FFFFFF; border: 1px solid #0B2D5B'),
+      toastOk: st.toastKind !== 'warn', toastWarn: st.toastKind === 'warn', hideToast: () => self.setState({ toast: '' })
+    };
+    const page = st.page;
+    // ================= LOGIN =================
+    if (page === 'login') {
+      const me = this.admMe();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email.trim());
+      const eEmail = !st.email.trim() ? L.eEmail : !emailOk ? L.eEmailBad : '', ePw = !st.pw ? L.ePw : '';
+      const showE = st.tried && !!eEmail, showP = st.tried && !!ePw;
+      const fld = (bad) => 'width: 100%; height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid ' + (bad ? '#DC2626' : '#CBD5E1') + '; background: #FFFFFF; font: inherit; font-size: 16px; color: #0F172A; box-sizing: border-box';
+      const startCool = () => { self.setState({ cool: 30 }); clearInterval(self.tCool); self.tCool = setInterval(() => { const c = S().cool - 1; self.setState({ cool: Math.max(0, c) }); if (c <= 0) clearInterval(self.tCool); }, 1000); };
+      const submit = (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const s = S(); if (s.busy) return;
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim()) && !!s.pw;
+        if (!ok) { self.setState({ tried: true, credErr: false }); return; }
+        self.setState({ busy: true, credErr: false });
+        self.tBusy = setTimeout(() => {
+          if (S().pw === 'wrongpass') { if (!self.admFresh) self.admAuthEvent('login.failed', 'failed', 'Incorrect password for ' + S().email.trim()); self.setState({ busy: false, credErr: true }); return; }
+          if (!self.admFresh) { self.admAuthEvent('login.success'); self.admSessionWrite({ stage: '2fa', email: S().email.trim() }); }
+          self.setState({ busy: false, step: '2fa', code: '', codeErr: '', tried: false }); startCool();
+        }, 800);
+      };
+      const verify = (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const s = S(); if (s.busy) return;
+        const c = s.code.replace(/\D/g, '');
+        if (c.length !== 6) { self.setState({ codeErr: L.fEmpty }); return; }
+        self.setState({ busy: true, codeErr: '' });
+        self.tBusy = setTimeout(() => {
+          if (c === '000000' || c === '999999') { if (!self.admFresh) self.admAuthEvent('2fa.failed', 'failed', c === '999999' ? 'Expired code' : 'Incorrect code'); self.setState({ busy: false, codeErr: c === '999999' ? L.fExpired : L.fBad }); return; }
+          if (!self.admFresh) { self.admAuthEvent('2fa.success'); self.admSessionWrite({ stage: 'ok', email: me.email, at: [16, 11, 2026, 9, 2] }); }
+          self.setState({ busy: false, step: 'ok' });
+          if (!self.admFresh) self.tGo = setTimeout(() => { try { window.location.href = 'AdminDashboard.dc.html'; } catch (x) {} }, 1400);
+        }, 800);
+      };
+      const cells = []; const cd = st.code.replace(/\D/g, '');
+      for (let i = 0; i < 6; i++) cells.push({ d: cd[i] || '', style: 'width: 48px; height: 56px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #0B2D5B; box-sizing: border-box; '
+        + (st.codeErr ? 'border: 1.5px solid #DC2626; background: #FEF2F2' : cd.length === i ? 'border: 2px solid #14BBA6; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(20,187,166,0.15)' : 'border: 1.5px solid #CBD5E1; background: #FFFFFF') });
+      return Object.assign(base, {
+        sCred: st.step === 'cred', s2fa: st.step === '2fa', sOk: st.step === 'ok', sForgot: st.step === 'forgot',
+        nOut: st.step === 'cred' && st.notice === 'out', nExp: st.step === 'cred' && st.notice === 'expired', nDen: st.step === 'cred' && st.notice === 'denied',
+        email: st.email, pw: st.pw, onEmail: (e) => self.setState({ email: e.target.value, credErr: false }), onPw: (e) => self.setState({ pw: e.target.value, credErr: false }),
+        pwType: st.showPw ? 'text' : 'password', pwToggle: () => self.setState({ showPw: !S().showPw }), pwLabel: st.showPw ? L.hide : L.show, pwShown: st.showPw, pwHidden: !st.showPw,
+        emailErr: showE ? eEmail : '', pwErr: showP ? ePw : '', emailInv: showE ? 'true' : 'false', pwInv: showP ? 'true' : 'false', emailStyle: fld(showE), pwStyle: fld(showP) + '; padding-right: 56px',
+        credErr: st.credErr, submit, busy: st.busy, notBusy: !st.busy, signLabel: st.busy ? L.checking : L.signIn, demoCred: f(L.demoCred, { e: me.email }),
+        code: cd, onCode: (e) => self.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 6), codeErr: '' }), cells, codeErr: L[st.codeErr] || st.codeErr, hasCodeErr: !!st.codeErr, codeInv: st.codeErr ? 'true' : 'false',
+        verify, verifyLabel: st.busy ? L.fVerifying : L.fVerify, cool: st.cool > 0, notCool: st.cool <= 0, coolText: f(L.fWait, { s: st.cool }), resent: st.resent,
+        resend: () => { self.setState({ resent: true, code: '', codeErr: '' }); startCool(); },
+        backCred: () => { if (!self.admFresh) self.admSessionWrite(null); self.setState({ step: 'cred', code: '', codeErr: '', pw: '', resent: false }); },
+        forgot: () => self.setState({ step: 'forgot' }), backLogin: () => self.setState({ step: 'cred' }), sentTo: st.email.trim() || me.email
+      });
+    }
+    // ================= SIGNED-IN PAGES =================
+    if (!st.authed) return Object.assign(base, { denied: true, authed: false });
+    const s = this.admState();
+    const me = this.admMe();
+    const cos = this.admCompanies(s), jobs = this.admJobs(s), cands = this.admCands(s), audit = (s.adm.audit || []).slice().reverse();
+    const counts = this.admCounts(s);
+    const coById = {}; cos.forEach((c) => { coById[c.id] = c; });
+    const refresh = () => self.setState({ rev: S().rev + 1 });
+    const NAV = [['dash', 'navDash', 'AdminDashboard.dc.html', ''], ['cos', 'navCos', 'AdminCompanies.dc.html', counts.coPending], ['jobs', 'navJobs', 'AdminJobs.dc.html', counts.jobPending],
+      ['users', 'navUsers', 'AdminUsers.dc.html', ''], ['audit', 'navAudit', 'AdminAudit.dc.html', '']];
+    const nav = NAV.map((n) => ({ label: L[n[1]], href: n[2], cur: page === n[0] ? 'page' : 'false', on: page === n[0], count: n[3] ? String(n[3]) : '', hasCount: !!n[3],
+      ['i_' + n[0]]: true, style: 'display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: ' + (page === n[0] ? 700 : 500) + '; '
+        + (page === n[0] ? 'background: rgba(20,187,166,0.16); color: #FFFFFF; box-shadow: inset 3px 0 0 #14BBA6' : 'color: #CBD5E1; background: transparent') }));
+    nav.forEach((n, i) => { ['dash', 'cos', 'jobs', 'users', 'audit'].forEach((k, j) => { n['i_' + k] = i === j; }); });
+    const logout = () => { if (!self.admFresh) { self.admAuthEvent('logout'); self.admSessionWrite(null); try { const m = JSON.parse(localStorage.getItem('mt-proto-v1') || '{}') || {}; m.adm = m.adm || {}; m.adm.notice = 'out'; localStorage.setItem('mt-proto-v1', JSON.stringify(m)); } catch (x) {} } };
+    const shell = {
+      authed: true, denied: false, nav, meName: me.name, meRole: L.role, meEmail: me.email, meIni: 'NG', lastLogin: f(L.lastLogin, { t: tm((s.adm.session && s.adm.session.at) || [16, 11, 2026, 9, 2]) || '09:02' }),
+      menu: st.menu, menuAttr: st.menu ? 'true' : 'false', toggleMenu: () => self.setState({ menu: !S().menu, acct: false, bell: false }), closeMenu: () => self.setState({ menu: false }),
+      acct: st.acct, acctAttr: st.acct ? 'true' : 'false', toggleAcct: () => self.setState({ acct: !S().acct, bell: false }), logout,
+      bell: st.bell, bellAttr: st.bell ? 'true' : 'false', toggleBell: () => self.setState({ bell: !S().bell, acct: false }), bellN: String(counts.coPending + counts.jobPending), hasBell: counts.coPending + counts.jobPending > 0,
+      bellCos: f(L.bellCos, { n: counts.coPending }), bellJobs: f(L.bellJobs, { n: counts.jobPending }), bellHasCos: counts.coPending > 0, bellHasJobs: counts.jobPending > 0, bellNone: !(counts.coPending + counts.jobPending),
+      goCosPending: go('AdminCompanies.dc.html', { page: 'cos', f: 'pending' }), goJobsPending: go('AdminJobs.dc.html', { page: 'jobs', f: 'pending' }),
+      closeAll: () => self.setState({ acct: false, bell: false, menu: false })
+    };
+    // ---- shared list helpers
+    const PER = 8;
+    const pager = (list) => {
+      const n = list.length, pages = Math.max(1, Math.ceil(n / PER)), p = Math.min(st.pg, pages);
+      const rows = list.slice((p - 1) * PER, p * PER);
+      return { rows, info: n ? f(L.showing, { a: (p - 1) * PER + 1, b: (p - 1) * PER + rows.length, n }) : '', pageText: f(L.pageOf, { p, n: pages }), many: pages > 1,
+        canPrev: p > 1, noPrev: p <= 1, canNext: p < pages, noNext: p >= pages, prev: () => self.setState({ pg: Math.max(1, p - 1) }), nextP: () => self.setState({ pg: Math.min(pages, p + 1) }), empty: n === 0, has: n > 0 };
+    };
+    const chip = (on) => 'display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: ' + (on ? 700 : 500) + '; cursor: pointer; white-space: nowrap; '
+      + (on ? 'background: #0B2D5B; color: #FFFFFF; border: 1.5px solid #0B2D5B' : 'background: #FFFFFF; color: #334155; border: 1.5px solid #CBD5E1');
+    const chipN = (on) => 'display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 12px; font-weight: 800; ' + (on ? 'background: rgba(255,255,255,0.2); color: #FFFFFF' : 'background: #F1F5F9; color: #475569');
+    const chips = (defs, cur) => defs.map((d) => ({ label: d[1], n: String(d[2]), on: cur === d[0], pressed: cur === d[0] ? 'true' : 'false', style: chip(cur === d[0]), nStyle: chipN(cur === d[0]), pick: () => self.setState({ f: d[0], pg: 1, id: '' }) }));
+    const ctl = { q: st.q, onQ: (e) => self.setState({ q: e.target.value, pg: 1 }), clearQ: () => self.setState({ q: '', pg: 1 }), hasQ: !!st.q,
+      sortVal: st.sort, onSort: (e) => self.setState({ sort: e.target.value, pg: 1 }), sortNewSel: st.sort === 'new', sortOldSel: st.sort === 'old',
+      dtVal: st.dt, onDt: (e) => self.setState({ dt: e.target.value, pg: 1 }), clearAll: () => self.setState({ q: '', f: 'all', loc: '', dt: 'any', act: '', adm: '', tt: '', pg: 1 }) };
+    const dtOk = (d) => st.dt === 'any' || (st.dt === 'd7' ? age(d) <= 7 : st.dt === 'd30' ? age(d) <= 30 : st.dt === 'd90' ? age(d) <= 90 : st.dt === 'today' ? age(d) <= 1 : true);
+    const sorter = (key) => (a, b) => (st.sort === 'old' ? 1 : -1) * (ts(a[key]) - ts(b[key]));
+    const qMatch = (...xs) => { const q = st.q.trim().toLowerCase(); return !q || xs.some((x) => String(x || '').toLowerCase().indexOf(q) >= 0); };
+    // ---- modal (shared by every page)
+    const MOD = {
+      coApprove: ['apH', 'apSub', 'apGo', false, 'apCheck'], coReject: ['rjH', 'rjSub', 'rjGo', true, '', 'rjPh', 'whoEmp'], coMore: ['mrH', 'mrSub', 'mrGo', true, '', 'mrPh', 'whoEmp'],
+      jobApprove: ['jaH', 'jaSub', 'jaGo', false, 'jaCheck'], jobReject: ['jrH', 'jrSub', 'jrGo', true, '', 'jrPh', 'whoEmp'], jobChanges: ['jcH', 'jcSub', 'jcGo', true, '', 'jcPh', 'whoEmp'],
+      suspend: ['suH', 'suSub', 'suGo', true, '', 'suPh', 'whoUser'], restore: ['reH', 'reSub', 'reGo', false, ''], docView: ['accH', 'accSub', 'accGo', false, ''], docDl: ['accHdl', 'accSub', 'accGoDl', false, '']
+    };
+    const md = MOD[st.modal] || null;
+    const isDoc = st.modal === 'docView' || st.modal === 'docDl';
+    const rTxt = st.mReason.trim();
+    const reasonErr = md && md[3] && st.mTried ? (!rTxt ? L.reasonEmpty : rTxt.length < 10 ? L.reasonShort : '') : '';
+    const checkErr = md && md[4] && st.mTried && !st.mCheck ? L.apCheckErr : '';
+    const docErr = isDoc && st.mTried ? (st.mPick < 0 ? L.accPick : st.mPick === 3 && rTxt.length < 5 ? L.reasonEmpty : '') : '';
+    const openModal = (k, extra) => () => self.setState(Object.assign({ modal: k, mReason: '', mPick: -1, mCheck: false, mTried: false, busy: false, acct: false, bell: false }, extra || {}));
+    const closeModal = () => self.setState({ modal: '', busy: false });
+    const ACC = [L.acc0, L.acc1, L.acc2, L.acc3];
+    const confirmModal = () => {
+      const s2 = S(), k = s2.modal, m = MOD[k]; if (!m || s2.busy) return;
+      const r = s2.mReason.trim();
+      if (m[3] && r.length < 10) { self.setState({ mTried: true }); return; }
+      if (m[4] && !s2.mCheck) { self.setState({ mTried: true }); return; }
+      if ((k === 'docView' || k === 'docDl') && (s2.mPick < 0 || (s2.mPick === 3 && r.length < 5))) { self.setState({ mTried: true }); return; }
+      self.setState({ busy: true });
+      self.tBusy = setTimeout(() => {
+        const s3 = S(); let res = { ok: false }, msg = '', kind = 'ok';
+        const co = coById[s3.id] || {}, job = jobs.find((j) => j.id === s3.id) || {};
+        if (k === 'coApprove' || k === 'coReject' || k === 'coMore') {
+          const kk = k === 'coApprove' ? 'approve' : k === 'coReject' ? 'reject' : 'more';
+          res = self.admCompanyAction(s3.id, kk, r); msg = f(L[kk === 'approve' ? 'tApproved' : kk === 'reject' ? 'tRejected' : 'tMore'], { n: co.name });
+        } else if (k === 'jobApprove' || k === 'jobReject' || k === 'jobChanges') {
+          const kk = k === 'jobApprove' ? 'approve' : k === 'jobReject' ? 'reject' : 'changes';
+          res = self.admJobAction(s3.id, kk, r);
+          msg = res.err === 'unverified' ? L.tjBlocked : f(L[kk === 'approve' ? 'tjApproved' : kk === 'reject' ? 'tjRejected' : 'tjChanges'], { n: job.title });
+          if (res.err === 'unverified') kind = 'warn';
+        } else if (k === 'suspend' || k === 'restore') {
+          const type = s3.tab === 'emps' ? 'employer' : 'candidate';
+          const nm = type === 'employer' ? (coById[s3.id] || {}).name : (cands.find((c) => c.id === s3.id) || {}).name;
+          res = self.admUserAction(type, s3.id, k, r); msg = f(L[k === 'suspend' ? 'tSusp' : 'tRest'], { n: nm });
+        } else if (isDocK(k)) {
+          const d = s3.mDoc || {}; const why = s3.mPick === 3 ? r : ACC[s3.mPick] + (r ? ' — ' + r : '');
+          res = self.admDocAccess(s3.id, d.id, d.name, k === 'docDl' ? 'download' : 'view', why);
+          if (res.ok && k === 'docView') { self.setState({ modal: '', busy: false, preview: { name: d.name, at: res.ev.at } }); refresh(); return; }
+          msg = L.dlDone;
+        }
+        if (!res.ok && !res.err) { msg = L.tFail; kind = 'warn'; }
+        self.setState({ modal: '', busy: false }); refresh(); toast(msg, kind);
+      }, 700);
+    };
+    function isDocK(k) { return k === 'docView' || k === 'docDl'; }
+    const modal = {
+      mOpen: !!md, mTitle: md ? L[md[0]] : '', mSub: md ? L[md[1]] : '', mGo: md ? (st.busy ? L.working : L[md[2]]) : '', mNeedsReason: !!(md && md[3]), mCheckOn: !!(md && md[4]), mCheckText: md && md[4] ? L[md[4]] : '',
+      mIsDoc: isDoc, mIsRestore: st.modal === 'restore', mPh: md && md[5] ? L[md[5]] : '', mWho: md && md[6] ? f(L.reasonVisible, { who: L[md[6]] }) : '', mHasWho: !!(md && md[6]),
+      mReason: st.mReason, onReason: (e) => self.setState({ mReason: e.target.value }), mReasonErr: reasonErr || (st.modal === 'restore' ? '' : ''), mHasReasonErr: !!reasonErr, mReasonInv: reasonErr ? 'true' : 'false',
+      mReasonStyle: 'width: 100%; min-height: 112px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid ' + (reasonErr ? '#DC2626' : '#CBD5E1') + '; font: inherit; font-size: 15px; line-height: 1.5; color: #0F172A; box-sizing: border-box; resize: vertical',
+      mCount: st.mReason.length + ' / 500', mCheck: st.mCheck, mCheckAttr: st.mCheck ? 'true' : 'false', togCheck: () => self.setState({ mCheck: !S().mCheck }), mCheckErr: checkErr, mHasCheckErr: !!checkErr,
+      mCheckBox: 'flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; ' + (st.mCheck ? 'background: #0B2D5B; color: #FFFFFF' : 'background: #FFFFFF; border: 2px solid ' + (checkErr ? '#DC2626' : '#94A3B8')),
+      mDocName: st.mDoc ? st.mDoc.name : '', mPicks: ACC.map((x, i) => ({ label: x, on: st.mPick === i, checked: st.mPick === i ? 'true' : 'false', pick: () => self.setState({ mPick: i }),
+        style: 'display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; text-align: left; font: inherit; font-size: 15px; color: #0F172A; cursor: pointer; box-sizing: border-box; '
+          + (st.mPick === i ? 'background: #F0FDFA; border: 1.5px solid #14BBA6' : 'background: #FFFFFF; border: 1.5px solid #E2E8F0'),
+        ring: 'flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; ' + (st.mPick === i ? 'border: 6px solid #0F766E; background: #FFFFFF' : 'border: 2px solid #94A3B8; background: #FFFFFF') })),
+      mOther: st.mPick === 3, mDocErr: docErr, mHasDocErr: !!docErr, closeModal, confirmModal, mBusy: st.busy, mNotBusy: !st.busy,
+      mGoStyle: 'display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border: 0; border-radius: 999px; font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; color: #FFFFFF; background: '
+        + (['coReject', 'jobReject', 'suspend'].indexOf(st.modal) >= 0 ? '#B91C1C' : ['coMore', 'jobChanges'].indexOf(st.modal) >= 0 ? '#B45309' : st.modal === 'docView' || st.modal === 'docDl' || st.modal === 'restore' ? '#0B2D5B' : '#0F766E'),
+      preview: !!st.preview, pvName: st.preview ? st.preview.name : '', pvWm: st.preview ? f(L.pvWm, { n: me.name, t: dts(st.preview.at) }) : '', closePreview: () => self.setState({ preview: null })
+    };
+    const histFor = (id) => audit.filter((e) => e.tid === id || e.ref === id).slice(0, 6).map((e) => ({ action: L['a_' + e.action] || e.action, when: dts(e.at), admin: e.admin, reason: e.reason, hasReason: !!e.reason,
+      open: go('AdminAudit.dc.html', { page: 'audit', id: e.id }) }));
+    const out = Object.assign(base, shell, ctl, modal, { pDash: page === 'dash', pCos: page === 'cos', pJobs: page === 'jobs', pUsers: page === 'users', pAudit: page === 'audit' });
+    const BT = (b) => L['bt' + b] || L.none;
+    // ================= DASHBOARD =================
+    if (page === 'dash') {
+      const pc = cos.filter((c) => c.status === 'pending').sort((a, b) => ts(a.submittedAt) - ts(b.submittedAt));
+      const pj = jobs.filter((j) => j.status === 'pending').sort((a, b) => ts(a.submittedAt) - ts(b.submittedAt));
+      const metric = (k, d, n, href, open) => ({ label: L[k], desc: L[d], n: String(n), href, go: go(href, open) });
+      return Object.assign(out, {
+        metrics: [metric('mCands', 'mCandsD', counts.cands, 'AdminUsers.dc.html', { page: 'users', tab: 'cands' }), metric('mEmps', 'mEmpsD', counts.emps, 'AdminUsers.dc.html', { page: 'users', tab: 'emps' }),
+          metric('mCos', 'mCosD', counts.coPending, 'AdminCompanies.dc.html', { page: 'cos', f: 'pending' }), metric('mJobs', 'mJobsD', counts.jobPending, 'AdminJobs.dc.html', { page: 'jobs', f: 'pending' })]
+          .map((m, i) => Object.assign(m, { m0: i === 0, m1: i === 1, m2: i === 2, m3: i === 3, warn: (i === 2 && counts.coPending > 0) || (i === 3 && counts.jobPending > 0) })),
+        pCos: pc.slice(0, 5).map((c) => ({ name: c.name, sub: ds(c.submittedAt), status: stl(c.status), badge: badge(c.status), dot: dot(c.status), live: !!c.live, open: go('AdminCompanies.dc.html', { page: 'cos', id: c.id }) })),
+        pCosHas: pc.length > 0, pCosNone: pc.length === 0, pJobsL: pj.slice(0, 5).map((j) => ({ title: j.title, co: (coById[j.coId] || {}).name, sub: ds(j.submittedAt), status: stl(j.status), badge: badge(j.status), dot: dot(j.status), live: !!j.live,
+          open: go('AdminJobs.dc.html', { page: 'jobs', id: j.id }) })), pJobsHas: pj.length > 0, pJobsNone: pj.length === 0,
+        acts: audit.filter((e) => e.ttype !== 'session').slice(0, 7).map((e) => ({ admin: e.admin, action: L['a_' + e.action] || e.action, target: e.tname, when: dts(e.at), result: L['r_' + e.result], rBadge: badge(e.result), ok: e.result === 'success', notOk: e.result !== 'success',
+          ini: e.admin.split(' ').map((w) => w[0]).join('').slice(0, 2), open: go('AdminAudit.dc.html', { page: 'audit', id: e.id }) }))
+      });
+    }
+    // ================= COMPANY VERIFICATION =================
+    if (page === 'cos') {
+      const FS = [['all', L.all], ['none', L.st_none], ['pending', L.st_pending], ['moreinfo', L.st_moreinfo], ['verified', L.st_verified], ['rejected', L.st_rejected]];
+      const filtered = cos.filter((c) => (st.f === 'all' || c.status === st.f) && qMatch(c.name)).sort((a, b) => (st.sort === 'old' ? 1 : -1) * ((ts(a.submittedAt) || ts(a.regAt)) - (ts(b.submittedAt) || ts(b.regAt))));
+      const pgr = pager(filtered);
+      const open = (id) => () => { self.setState({ id, preview: null }); self.top(); };
+      const c = st.id ? coById[st.id] : null;
+      const det = c ? {
+        name: c.name, status: stl(c.status), badge: badge(c.status), dot: dot(c.status), live: !!c.live, rid: c.id, type: BT(c.btype), country: c.country, city: c.city, addr: c.addr, web: c.web || L.none,
+        hasWeb: !!c.web, contact: c.contact, email: c.email, reg: ds(c.regAt), sub: ds(c.submittedAt),
+        docs: c.docs.map((d) => ({ name: d.name, kind: d.kind === 'reg' ? L.docReg : L.docExtra, meta: d.type + ' · ' + d.size + ' · ' + f(L.docUp, { d: ds(d.at) }),
+          view: openModal('docView', { mDoc: d }), dl: openModal('docDl', { mDoc: d }), vLabel: L.docPreview + ': ' + d.name, dLabel: L.docDownload + ': ' + d.name })),
+        hasDocs: c.docs.length > 0, noDocs: c.docs.length === 0,
+        canDecide: c.status === 'pending', isVerified: c.status === 'verified', isWaitR: c.status === 'rejected' || c.status === 'moreinfo', isNone: c.status === 'none',
+        reason: c.reason, hasReason: !!c.reason && (c.status === 'rejected' || c.status === 'moreinfo'),
+        approve: openModal('coApprove'), reject: openModal('coReject'), more: openModal('coMore'),
+        hist: histFor(c.id), hasHist: histFor(c.id).length > 0, noHist: histFor(c.id).length === 0, acctSusp: c.acct === 'suspended'
+      } : null;
+      return Object.assign(out, {
+        list: !c, detail: !!c, d: det || {}, back: () => self.setState({ id: '', preview: null }),
+        chips: chips(FS.map((x) => [x[0], x[1], x[0] === 'all' ? cos.length : cos.filter((c2) => c2.status === x[0]).length]), st.f),
+        rows: pgr.rows.map((r) => ({ name: r.name, contact: r.contact, email: r.email, sub: r.submittedAt ? ds(r.submittedAt) : L.none, status: stl(r.status), badge: badge(r.status), dot: dot(r.status), live: !!r.live,
+          open: open(r.id), label: (r.status === 'pending' ? L.review : L.view) + ': ' + r.name, act: r.status === 'pending' ? L.review : L.view, isPending: r.status === 'pending', notPending: r.status !== 'pending' })),
+        pg: pgr, emptyF: pgr.empty && (st.q || st.f !== 'all') && !!st.q, emptyS: pgr.empty && !st.q, noRes: pgr.empty && !!st.q
+      });
+    }
+    // ================= JOB REVIEW =================
+    if (page === 'jobs') {
+      const FS = [['all', L.all], ['pending', L.st_pending], ['published', L.st_published], ['rejected', L.st_rejected], ['changes', L.st_changes]];
+      const locs = []; jobs.forEach((j) => { if (j.city && locs.indexOf(j.city) < 0) locs.push(j.city); }); locs.sort();
+      const filtered = jobs.filter((j) => (st.f === 'all' || j.status === st.f) && (!st.loc || j.city === st.loc) && dtOk(j.submittedAt) && qMatch(j.title, (coById[j.coId] || {}).name)).sort(sorter('submittedAt'));
+      const pgr = pager(filtered);
+      const open = (id) => () => { self.setState({ id }); self.top(); };
+      const j = st.id ? jobs.find((x) => x.id === st.id) : null;
+      const co = j ? coById[j.coId] || {} : {};
+      const det = j ? {
+        title: j.title, status: stl(j.status), badge: badge(j.status), dot: dot(j.status), live: !!j.live, rid: j.id, co: co.name, coStatus: stl(co.status), coBadge: badge(co.status), coDot: dot(co.status),
+        coLoc: [co.city, co.country].filter(Boolean).join(', '), coType: BT(co.btype), coWeb: co.web || L.none, coIni: String(co.name || '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+        coOpen: go('AdminCompanies.dc.html', { page: 'cos', id: co.id }), cat: j.cat, loc: [j.city, j.country].filter(Boolean).join(', '), etype: j.etype, salary: j.salary, hours: j.hours || L.none,
+        benefits: (j.benefits || []).map((x) => ({ x })), hasBen: (j.benefits || []).length > 0, desc: j.desc || L.none, reqs: (j.reqs || []).map((x) => ({ x })), dl: j.deadline ? ds(j.deadline.split('-').map((x, i) => (i === 1 ? +x - 1 : +x)).reverse()) : L.none,
+        apply: j.apply, sub: ds(j.submittedAt), canDecide: j.status === 'pending', isPub: j.status === 'published' || j.status === 'closed', isWait: j.status === 'rejected' || j.status === 'changes',
+        reason: j.reason, hasReason: !!j.reason && (j.status === 'rejected' || j.status === 'changes'), blocked: co.status !== 'verified' && j.status === 'pending', coOk: co.status === 'verified',
+        approve: openModal('jobApprove'), reject: openModal('jobReject'), changes: openModal('jobChanges'), hist: histFor(j.id), hasHist: histFor(j.id).length > 0, noHist: histFor(j.id).length === 0
+      } : null;
+      return Object.assign(out, {
+        list: !j, detail: !!j, d: det || {}, back: () => self.setState({ id: '' }),
+        chips: chips(FS.map((x) => [x[0], x[1], x[0] === 'all' ? jobs.length : jobs.filter((q) => q.status === x[0]).length]), st.f),
+        locs: locs.map((x) => ({ x, sel: st.loc === x })), locVal: st.loc, onLoc: (e) => self.setState({ loc: e.target.value, pg: 1 }), allLocSel: !st.loc,
+        dtAny: st.dt === 'any', dt7: st.dt === 'd7', dt30: st.dt === 'd30', dt90: st.dt === 'd90',
+        rows: pgr.rows.map((r) => ({ title: r.title, co: (coById[r.coId] || {}).name, loc: [r.city, r.country].filter(Boolean).join(', '), etype: r.etype, salary: r.salary, sub: ds(r.submittedAt),
+          status: stl(r.status), badge: badge(r.status), dot: dot(r.status), live: !!r.live, open: open(r.id), label: (r.status === 'pending' ? L.review : L.view) + ': ' + r.title, act: r.status === 'pending' ? L.review : L.view, isPending: r.status === 'pending', notPending: r.status !== 'pending' })),
+        pg: pgr, emptyS: pgr.empty && !st.q && !st.loc && st.dt === 'any', noRes: pgr.empty && !!(st.q || st.loc || st.dt !== 'any')
+      });
+    }
+    // ================= USERS =================
+    if (page === 'users') {
+      const emp = st.tab === 'emps';
+      const FS = [['all', L.all], ['active', L.st_active], ['suspended', L.st_suspended]];
+      const base2 = emp ? cos : cands;
+      const filtered = base2.filter((u) => (st.f === 'all' || u.acct === st.f) && dtOk(u.regAt) && (emp ? qMatch(u.contact, u.name, u.email) : qMatch(u.name, u.email))).sort(sorter('regAt'));
+      const pgr = pager(filtered);
+      const open = (id) => () => { self.setState({ id }); self.top(); };
+      const u = st.id ? base2.find((x) => x.id === st.id) : null;
+      const det = u ? {
+        name: emp ? u.contact : u.name, company: u.name, email: u.email, reg: ds(u.regAt), acct: stl(u.acct), acctBadge: badge(u.acct), acctDot: dot(u.acct), rid: u.id, live: !!u.live,
+        pct: (u.pct || 0) + '%', pctBar: 'display: block; height: 100%; width: ' + (u.pct || 0) + '%; background: #14BBA6; border-radius: 999px', pvis: u.profile ? L.visOn : L.visOff, cvis: u.cv ? L.cvOn : L.cvOff,
+        pvisBadge: badge(u.profile ? 'verified' : 'none'), cvisBadge: badge(u.cv ? 'verified' : 'none'), country: u.country || L.none,
+        ver: stl(u.status), verBadge: badge(u.status), verDot: dot(u.status), jobsN: String(u.jobs || 0), appsN: String(u.applications || 0),
+        susp: u.acct === 'suspended', active: u.acct !== 'suspended', reason: u.suspReason, suspend: openModal('suspend'), restore: openModal('restore'),
+        hist: histFor(u.id), hasHist: histFor(u.id).length > 0, noHist: histFor(u.id).length === 0, isEmp: emp, isCand: !emp, ini: String(emp ? u.contact : u.name).split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+        coOpen: go('AdminCompanies.dc.html', { page: 'cos', id: u.id })
+      } : null;
+      const tabSt = (on) => 'display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border: 0; border-bottom: 3px solid ' + (on ? '#14BBA6' : 'transparent') + '; background: transparent; font: inherit; font-size: 15.5px; font-weight: ' + (on ? 800 : 500) + '; color: ' + (on ? '#0B2D5B' : '#64748B') + '; cursor: pointer';
+      return Object.assign(out, {
+        list: !u, detail: !!u, d: det || {}, back: () => self.setState({ id: '' }), isEmp: emp, isCand: !emp,
+        tabC: () => self.setState({ tab: 'cands', id: '', pg: 1, f: 'all', q: '' }), tabE: () => self.setState({ tab: 'emps', id: '', pg: 1, f: 'all', q: '' }),
+        tabCStyle: tabSt(!emp), tabEStyle: tabSt(emp), tabCSel: !emp ? 'true' : 'false', tabESel: emp ? 'true' : 'false', nC: String(cands.length), nE: String(cos.length),
+        chips: chips(FS.map((x) => [x[0], x[1], x[0] === 'all' ? base2.length : base2.filter((q) => q.acct === x[0]).length]), st.f),
+        uSearchPh: emp ? L.uSearchE : L.uSearch, dtAny: st.dt === 'any', dt30: st.dt === 'd30', dt90: st.dt === 'd90',
+        rows: pgr.rows.map((r) => ({ name: emp ? r.contact : r.name, company: r.name, email: r.email, reg: ds(r.regAt), acct: stl(r.acct), acctBadge: badge(r.acct), acctDot: dot(r.acct),
+          ver: stl(r.status), verBadge: badge(r.status), verDot: dot(r.status), live: !!r.live, open: open(r.id), label: L.viewAcct + ': ' + (emp ? r.contact : r.name) })),
+        pg: pgr, emptyS: pgr.empty && !st.q, noRes: pgr.empty && !!st.q
+      });
+    }
+    // ================= AUDIT =================
+    if (page === 'audit') {
+      const actions = []; audit.forEach((e) => { if (actions.indexOf(e.action) < 0) actions.push(e.action); });
+      const admins = []; audit.forEach((e) => { if (admins.indexOf(e.admin) < 0) admins.push(e.admin); });
+      const types = ['company', 'job', 'document', 'employer', 'candidate', 'session'];
+      const filtered = audit.filter((e) => (!st.act || e.action === st.act) && (!st.adm || e.admin === st.adm) && (!st.tt || e.ttype === st.tt) && dtOk(e.at) && qMatch(e.tname, e.tid, e.reason, e.id))
+        .sort((a, b) => (st.sort === 'old' ? 1 : -1) * (ts(a.at) - ts(b.at) || (a.id < b.id ? -1 : 1)));
+      const pgr = pager(filtered);
+      const e = st.id ? audit.find((x) => x.id === st.id) : null;
+      const recHref = (x) => (x.ttype === 'company' || x.ttype === 'document' ? ['AdminCompanies.dc.html', { page: 'cos', id: x.ttype === 'document' ? x.ref : x.tid }]
+        : x.ttype === 'job' ? ['AdminJobs.dc.html', { page: 'jobs', id: x.tid }] : x.ttype === 'employer' ? ['AdminUsers.dc.html', { page: 'users', tab: 'emps', id: x.tid }]
+        : x.ttype === 'candidate' ? ['AdminUsers.dc.html', { page: 'users', tab: 'cands', id: x.tid }] : null);
+      const SL = (v) => (v ? (L['st_' + v] || v) : L.none);
+      const det = e ? (() => { const rh = recHref(e); return {
+        id: e.id, admin: e.admin, adminId: e.admin === me.name ? me.id : 'adm-02', action: L['a_' + e.action] || e.action, code: e.action, ttype: L['tt_' + e.ttype] || e.ttype, target: e.tname, tid: e.tid,
+        prev: SL(e.prev), next: SL(e.next), hasState: !!(e.prev || e.next), reason: e.reason || L.none, when: dts(e.at), result: L['r_' + e.result], rBadge: badge(e.result), ref: e.ref || e.tid, ip: e.ip || '10.0.4.27',
+        hasRec: !!rh, recHref: rh ? rh[0] : '#', recGo: rh ? go(rh[0], rh[1]) : () => {} }; })() : null;
+      return Object.assign(out, {
+        list: !e, detail: !!e, d: det || {}, back: () => self.setState({ id: '' }),
+        actOpts: actions.map((a) => ({ v: a, label: L['a_' + a] || a, sel: st.act === a })), admOpts: admins.map((a) => ({ v: a, label: a, sel: st.adm === a })), ttOpts: types.map((x) => ({ v: x, label: L['tt_' + x], sel: st.tt === x })),
+        onAct: (ev) => self.setState({ act: ev.target.value, pg: 1 }), onAdm: (ev) => self.setState({ adm: ev.target.value, pg: 1 }), onTt: (ev) => self.setState({ tt: ev.target.value, pg: 1 }),
+        actAll: !st.act, admAll: !st.adm, ttAll: !st.tt, dtAny: st.dt === 'any', dtToday: st.dt === 'today', dt7: st.dt === 'd7', dt30: st.dt === 'd30',
+        rows: pgr.rows.map((x) => ({ id: x.id, when: dts(x.at), admin: x.admin, action: L['a_' + x.action] || x.action, ttype: L['tt_' + x.ttype] || x.ttype, target: x.tname, tid: x.tid, reason: x.reason || L.none,
+          result: L['r_' + x.result], rBadge: badge(x.result), open: () => { self.setState({ id: x.id }); self.top(); }, label: L.evH + ' ' + x.id })),
+        pg: pgr, noRes: pgr.empty, total: String(audit.length)
+      });
+    }
+    return out;
+  }
+}
+
+</script>
+</body>
+</html>

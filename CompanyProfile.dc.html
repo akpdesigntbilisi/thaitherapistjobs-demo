@@ -150,11 +150,13 @@ class Component extends DCLogic {
     if (this.state && this.state.verOverride) v = Object.assign({}, v, { status: this.state.verOverride });
     let k = v.status || 'none';
     if (k === 'draft' || k === 'resubmit') k = 'none';
+    const more = k === 'moreinfo'; if (more) k = 'rejected';
+    const why = String(v.rejText || v.reqText || '').trim(), enL = !!(this.state && this.state.lang === 'en');
     const C = { none: ['#F1F5F9', '#475569', '#E2E8F0'], pending: ['#EFF6FF', '#1D4ED8', '#BFDBFE'], verified: ['#F0FDFA', '#0F766E', '#99F6E4'], rejected: ['#FEF2F2', '#B91C1C', '#FECACA'] }[k];
     const cap = k.charAt(0).toUpperCase() + k.slice(1);
     const me = this.empMe(!!(this.state && this.state.fresh));
     return { kind: k, none: k === 'none', pending: k === 'pending', verified: k === 'verified', rejected: k === 'rejected',
-      label: L['vs' + cap], desc: L['vs' + cap + 'D'], badge: 'background: ' + C[0] + '; color: ' + C[1],
+      label: more ? (enL ? 'More documents needed' : 'ต้องส่งเอกสารเพิ่มเติม') : L['vs' + cap], desc: k === 'rejected' && why ? why : L['vs' + cap + 'D'], more, why, badge: 'background: ' + C[0] + '; color: ' + C[1],
       card: 'background: ' + C[0] + '; border: 1px solid ' + C[2], color: 'color: ' + C[1], raw: v, meName: me.meName, meEmail: me.meEmail, bell: this.empBell(k) };
   }
   // ---------- The employer account holder (one shared record, edited in Employer Account Settings)
@@ -207,6 +209,13 @@ class Component extends DCLogic {
       if (n >= 0 && n <= 30) L.push({ id: 'b-dl-' + j.id + '-' + n, cat: 'jobs', at: today, text: n === 0 ? f(T.closingToday, { t: j.title }) : f(T.closing, { t: j.title, n }), href: 'ManageJobs.dc.html', go: put((x) => { x.mjOpen = j.id; }) });
     });
     if (pref.ver && kind !== 'none') { const v = e.ver || {}; L.push({ id: 'b-ver-' + kind, cat: 'ver', at: kind === 'pending' ? (v.submittedAt || today) : (v.reviewedAt || today), text: T['v' + kind], href: 'CompanyVerification.dc.html', go: () => {} }); }
+    if (pref.jobs) jobs.filter((j) => j.reviewedAt && (j.status === 'rejected' || j.status === 'changes' || j.status === 'published')).forEach((j) => {
+      const r = String(j.reviewReason || '').trim();
+      const tx = j.status === 'published' ? (en ? '“{t}” was approved and is now published.' : 'ประกาศ “{t}” ได้รับอนุมัติและเผยแพร่แล้ว')
+        : j.status === 'rejected' ? (en ? '“{t}” was not approved: {r}' : 'ประกาศ “{t}” ไม่ผ่านการตรวจ: {r}') : (en ? 'Changes requested for “{t}”: {r}' : 'ทีมงานขอให้แก้ไขประกาศ “{t}”: {r}');
+      L.push({ id: 'b-rev-' + j.id + '-' + j.status + '-' + (j.reviewedAt || []).join('-'), cat: 'jobs', at: j.reviewedAt, text: f(tx, { t: j.title, r }), href: 'ManageJobs.dc.html', go: put((x) => { x.mjOpen = j.id; }) });
+    });
+    if (e.susp) L.push({ id: 'b-susp-' + (e.susp.at || []).join('-'), cat: 'sec', at: e.susp.at || today, text: (en ? 'Your employer account is suspended: ' : 'บัญชีนายจ้างของคุณถูกระงับ: ') + e.susp.reason, href: 'EmployerDashboard.dc.html', go: () => {} });
     if (pref.news) L.push({ id: 'b-news-1', cat: 'news', at: [10, 11, 2026], text: T.news, href: 'Applicants.dc.html', go: () => {} });
     // security messages are always shown
     if (a.pwChangedAt && tt - this.jobTime(a.pwChangedAt) < 7 * 86400000 && !(a.pwChangedAt[0] === 2 && a.pwChangedAt[1] === 8)) L.push({ id: 'b-pw-' + a.pwChangedAt.join('-'), cat: 'sec', at: a.pwChangedAt, text: f(T.pw, { d: ds(a.pwChangedAt) }), href: 'EmployerSettings.dc.html', go: put((x) => { x.esSec = 'password'; }) });
